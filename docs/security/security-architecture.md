@@ -152,6 +152,7 @@ Public messages use the OpenAI-compatible error envelope in `docs/api/error-resp
 | Store and retrieve secrets | Infrastructure secret adapter |
 | Persist tenant-scoped data | Repository adapters |
 | Record security events | Audit service |
+| Apply telemetry redaction | Observability and security infrastructure |
 | Define threat model | Architecture and security reviews |
 
 Security is cross-cutting. It must not become one large security aggregate.
@@ -191,3 +192,6 @@ Security tests must never use real production credentials.
 - `docs/architecture/rate-limiting-and-concurrency.md`
 - `docs/api/error-responses.md`
 - `docs/architecture/dependency-inversion-and-ports.md`
+- `docs/operations/observability-architecture.md`
+- `docs/operations/observability-security.md`
+- `docs/operations/runbook.md`

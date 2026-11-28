@@ -387,7 +387,7 @@ Recommended diagnostic fields:
 | http_status | External or gateway status |
 | duration_ms | Operation duration |
 
-Sensitive request content and credentials must not be included by default.
+Sensitive request content and credentials must not be included by default. These fields feed structured logs and traces, not high-cardinality metric labels. See `docs/operations/structured-logging.md`, `docs/operations/distributed-tracing.md`, and `docs/operations/metrics-catalog.md`.
 
 ## 10. Error Handling Rules
 
@@ -456,3 +456,7 @@ Sensitive request content and credentials must not be included by default.
 - `docs/architecture/provider-port-contracts.md`
 - `docs/architecture/provider-error-mapping.md`
 - `docs/architecture/provider-streaming.md`
+- `docs/operations/structured-logging.md`
+- `docs/operations/distributed-tracing.md`
+- `docs/operations/metrics-catalog.md`
+- `docs/operations/alerting-strategy.md`

@@ -43,6 +43,8 @@ Log useful metadata instead:
 
 Identifiers are illustrative. Production logs must use appropriately protected identifiers and avoid unnecessary personal data.
 
+Operational logs are for diagnosis. Security-sensitive actions belong in the dedicated audit trail defined below. Observability-specific redaction, access, and retention controls are in `docs/operations/observability-security.md` (DEC-018-10).
+
 ## 4. Event Payload Protection
 
 Integration events must not contain:
@@ -132,6 +134,7 @@ Use safe gateway-owned templates. See `docs/api/error-responses.md`.
 |---|---|---|
 | DEC-015-14 | Never log credentials or sensitive request content by default | Proposed |
 | DEC-015-15 | Maintain security audit records | Proposed |
+| DEC-018-10 | Redact sensitive observability content by default | Proposed |
 
 ## 11. Related Documents
 
@@ -142,3 +145,6 @@ Use safe gateway-owned templates. See `docs/api/error-responses.md`.
 - `docs/api/error-responses.md`
 - `docs/architecture/event-driven-communication.md`
 - `docs/architecture/error-handling.md`
+- `docs/operations/observability-security.md`
+- `docs/operations/structured-logging.md`
+- `docs/operations/runbook.md`

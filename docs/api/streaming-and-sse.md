@@ -182,7 +182,24 @@ See `docs/security/data-protection-and-audit.md`.
 | DEC-016-10 | Normalize provider streaming events | Proposed |
 | DEC-017-12 | Normalize provider streaming events before application presentation | Proposed |
 
-## 11. Related Documents
+## 11. Streaming Observability
+
+Track stream lifecycle with dedicated metrics:
+
+| Metric | Purpose |
+|---|---|
+| `gateway_streams_started_total` | Streams initiated |
+| `gateway_streams_completed_total` | Streams completed |
+| `gateway_streams_interrupted_total` | Streams interrupted |
+| `gateway_stream_time_to_first_token_seconds` | First-token latency |
+| `gateway_stream_duration_seconds` | Total stream duration |
+| `gateway_stream_active` | Active streams |
+
+Record structured events for client cancellation, provider disconnection, idle timeout, stream parsing failure, completion without expected termination, and failure after the HTTP response has started.
+
+Do not log every generated token. See `docs/operations/metrics-catalog.md`, `docs/operations/distributed-tracing.md`, and `docs/operations/runbook.md`.
+
+## 12. Related Documents
 
 - `docs/api/api-architecture.md`
 - `docs/api/chat-completions-api.md`
@@ -192,3 +209,6 @@ See `docs/security/data-protection-and-audit.md`.
 - `docs/architecture/provider-streaming.md`
 - `docs/architecture/provider-port-contracts.md`
 - `docs/architecture/provider-testing-strategy.md`
+- `docs/operations/metrics-catalog.md`
+- `docs/operations/distributed-tracing.md`
+- `docs/operations/runbook.md`

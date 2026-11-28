@@ -258,7 +258,7 @@ Metrics:
 | `event_duplicate_deliveries_total` | Duplicate deliveries |
 | `event_dlq_messages` | Dead-lettered events |
 
-Metric labels must use bounded values. Do not use request IDs, inference IDs, or event IDs as metric labels because they create high cardinality.
+Metric labels must use bounded values. Do not use request IDs, inference IDs, or event IDs as metric labels because they create high cardinality. The full metric catalog is in `docs/operations/metrics-catalog.md`.
 
 Alerts:
 
@@ -267,6 +267,8 @@ Alerts:
 - Consumer processing latency increases.
 - Dead-letter queue receives unexpected volume.
 - Usage events are delayed beyond the billing SLA.
+
+Alert routing, severity, and multi-window policy are defined in `docs/operations/alerting-strategy.md`.
 
 ### 9.4 Security and Audit
 
@@ -361,3 +363,7 @@ These decisions are candidates for Architecture Decision Records. They must be v
 - `docs/security/secrets-management.md`
 - `docs/02-domain-discovery/integration-contracts.md`
 - `docs/architecture/error-handling.md`
+- `docs/operations/metrics-catalog.md`
+- `docs/operations/alerting-strategy.md`
+- `docs/operations/distributed-tracing.md`
+- `docs/operations/runbook.md`

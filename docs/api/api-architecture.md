@@ -75,6 +75,8 @@ Administrative APIs use the authorization model in `docs/security/authorization-
 
 Health endpoints must not expose secrets, internal topology, or detailed dependency errors publicly.
 
+`GET /metrics` is a restricted Prometheus endpoint. Metric names, types, and bounded labels are defined in `docs/operations/metrics-catalog.md`.
+
 ## 6. DTO Mapping Flow
 
 ```text
@@ -131,6 +133,8 @@ Application Use Case
 Response Mapping
 ```
 
+Request ID and trace context are established in API middleware and propagated through application, routing, provider, and worker instrumentation. See `docs/operations/structured-logging.md` and `docs/operations/distributed-tracing.md`.
+
 Coarse abuse protection may run before authentication, while organization-specific quotas require an authenticated principal.
 
 For streaming, middleware must not buffer the complete response.
@@ -186,6 +190,10 @@ This is a logical target structure. The API crate must depend on application int
 
 - `docs/api/openai-compatibility.md`
 - `docs/api/chat-completions-api.md`
+- `docs/operations/observability-architecture.md`
+- `docs/operations/metrics-catalog.md`
+- `docs/operations/structured-logging.md`
+- `docs/operations/distributed-tracing.md`
 - `docs/api/streaming-and-sse.md`
 - `docs/api/versioning-and-compatibility.md`
 - `docs/api/api-contract-testing.md`
