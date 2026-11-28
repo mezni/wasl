@@ -446,3 +446,6 @@ Sensitive request content and credentials must not be included by default.
 - `docs/03-domain-modeling/aggregate-invariants.md`
 - `docs/03-domain-modeling/integration-events.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
+- `docs/application/application-layer.md`
+- `docs/application/use-cases.md`
+- `docs/architecture/dependency-inversion-and-ports.md`

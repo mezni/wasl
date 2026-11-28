@@ -197,6 +197,8 @@ Possible strategies:
 
 Do not use eventual consistency for a safety-critical admission or budget decision without an explicit enforcement strategy.
 
+Transaction ownership and multi-transaction workflows are defined in `docs/application/transaction-management.md`.
+
 ## 7. Routing Decision
 
 A routing decision is an immutable result of evaluating a routing policy against a request and the available candidates.

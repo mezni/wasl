@@ -140,7 +140,7 @@ Potential domain services:
 - AttemptEligibilityPolicy
 - RequestOutcomePolicy
 
-These should contain genuine domain decisions rather than infrastructure operations.
+These should contain genuine domain decisions rather than infrastructure operations. See `docs/domain/domain-services.md`.
 
 ## 9. Domain Events
 

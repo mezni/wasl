@@ -119,7 +119,7 @@ Potential services:
 - RetryEligibilityPolicy
 - FallbackEligibilityPolicy
 
-These are conceptual candidates. Some may become methods on domain objects or application services.
+These are conceptual candidates. Some may become methods on domain objects or application services. See `docs/domain/domain-services.md`.
 
 ## 8. Domain Events
 

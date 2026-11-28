@@ -29,7 +29,7 @@ Repositories provide a persistence abstraction for aggregate roots. They allow t
 | `ProviderRepository` | `Provider` | Load and save provider configurations |
 | `ModelRepository` | `Model` | Load and save model metadata |
 
-These are conceptual ports. Their final location and signatures will be established during application-layer design.
+These are conceptual ports. Their location and signatures are developed in `docs/application/application-layer.md` and `docs/architecture/dependency-inversion-and-ports.md`.
 
 ## 4. Repository Responsibilities
 
