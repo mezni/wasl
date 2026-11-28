@@ -193,15 +193,19 @@ pub enum ProviderPortError {
     Timeout,
     ConnectionFailed,
     AuthenticationFailed,
-    ModelNotFound,
-    InvalidRequest,
-    Unknown,
+    ModelUnavailable,
+    UnsupportedCapability,
+    InvalidRequest {
+        code: Option<String>,
+    },
+    ProtocolError,
+    Internal,
 }
 ```
 
-The application port owns this contract.
+The application port owns this contract (DEC-017-09). Provider adapters translate their internal errors into it. This is the only provider error type exposed through `LlmProvider`; earlier `ModelNotFound` and `Unknown` variants are represented by `ModelUnavailable` and `Internal`.
 
-Provider adapters translate their internal errors into it.
+Mapping to gateway categories, retryability, and public codes is defined in `docs/architecture/provider-error-mapping.md`.
 
 ### 4.5 API Layer
 
@@ -308,11 +312,11 @@ pub type ApplicationResult<T> =
 Application ports should define their own errors.
 
 ```rust
-pub trait LlmProviderPort {
-    async fn create_completion(
+pub trait LlmProvider {
+    async fn execute(
         &self,
-        request: CompletionRequest,
-    ) -> Result<CompletionResponse, ProviderPortError>;
+        request: ProviderRequest,
+    ) -> Result<ProviderExecution, ProviderPortError>;
 }
 ```
 
@@ -341,7 +345,7 @@ The former concerns gateway-to-provider credentials; the latter concerns client-
 
 ## 8. Retry and Fallback Integration
 
-Retry and fallback decisions belong to the Routing bounded context.
+Retry and fallback decisions belong to the Routing bounded context (DEC-017-10). Provider adapters only classify failures.
 
 The error model provides:
 
@@ -449,3 +453,6 @@ Sensitive request content and credentials must not be included by default.
 - `docs/application/application-layer.md`
 - `docs/application/use-cases.md`
 - `docs/architecture/dependency-inversion-and-ports.md`
+- `docs/architecture/provider-port-contracts.md`
+- `docs/architecture/provider-error-mapping.md`
+- `docs/architecture/provider-streaming.md`

@@ -143,7 +143,27 @@ Routing does not:
 
 Inference executes requests. Provider Management owns provider configuration. Model Catalog owns model registration. Usage & Billing owns cost calculation.
 
-## 10. Open Questions
+## 10. Capabilities, Health, and Eligibility
+
+Routing consumes provider and model capability information to evaluate `ProviderEligibility` and `ModelCompatibility`. Capabilities must be explicit and model-aware (DEC-017-08). A request requiring an unsupported capability is rejected before provider execution.
+
+Provider health is maintained by Provider Management and consumed as health evidence (DEC-017-13). Health is distinct from capability and eligibility: a healthy provider can be ineligible for a specific request.
+
+```text
+ModelDescriptor capabilities
+        +
+ProviderCapabilities
+        +
+Provider health
+        v
+ProviderEligibility / ModelCompatibility
+        v
+RoutingCandidate
+```
+
+Routing does not implement provider request mappings, hold credentials, or retry/fallback inside provider adapters. Retry and fallback remain routing/application policy (DEC-017-10). See `docs/architecture/provider-capabilities.md` and `docs/architecture/provider-error-mapping.md`.
+
+## 11. Open Questions
 
 - Should routing policies be organization-specific, project-specific, or both?
 - How are conflicting policies resolved?

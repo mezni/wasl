@@ -109,6 +109,27 @@ pub trait SecretStore: Send + Sync {
 
 The application depends on the abstraction. Infrastructure implements it using the selected secrets provider.
 
+### Provider Adapter Resolution
+
+A provider adapter resolves its credential only when executing a provider request (DEC-017-11):
+
+```text
+ProviderConfiguration.credential_reference
+        |
+        v
+SecretStore::get_secret
+        |
+        v
+Provider client
+        |
+        v
+Provider API
+```
+
+The adapter must not place the resolved value in the `LlmProvider` contract, domain entity, `Debug` output, error message, log, event, or outbox payload. Cache resolved secrets only where an explicit policy defines the maximum lifetime and invalidation path.
+
+See `docs/architecture/provider-integration-architecture.md`.
+
 `SecretValue` is a sensitive type:
 
 - Avoid `Debug` output containing its value.
@@ -219,6 +240,7 @@ Use generated test credentials. Never use real provider credentials in automated
 | DEC-015-07 | Store provider credentials outside ordinary provider configuration | Proposed |
 | DEC-015-08 | Introduce a SecretStore port | Proposed |
 | DEC-015-09 | Use managed key management for production encryption | Proposed |
+| DEC-017-11 | Resolve provider credentials through `SecretStore` | Proposed |
 
 ## 13. Related Documents
 
@@ -228,3 +250,5 @@ Use generated test credentials. Never use real provider credentials in automated
 - `docs/architecture/persistence-strategy.md`
 - `docs/architecture/dependency-inversion-and-ports.md`
 - `docs/02-domain-discovery/anti-corruption-layers.md`
+- `docs/architecture/provider-integration-architecture.md`
+- `docs/architecture/provider-testing-strategy.md`

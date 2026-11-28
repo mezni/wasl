@@ -187,6 +187,12 @@ Conceptual fields:
 - status
 - evaluated_at
 
+### Provider Execution Boundary
+
+Provider execution is an application-owned port contract, not another inter-context event. `LlmProvider` accepts a provider identifier, provider model identifier, normalized request, deadline, and correlation identifier. It returns normalized output, optional usage, optional provider request identifier, a stream, or a normalized `ProviderPortError`. See `docs/architecture/provider-port-contracts.md`.
+
+Capability and health inputs remain described by IC-003 `ProviderEligibility` and IC-004 `ModelDescriptor`. The provider execution contract must never contain credentials, raw provider JSON, or provider SDK types.
+
 ## 4. Event Design
 
 Events should represent facts that have already happened.
@@ -225,3 +231,10 @@ For asynchronous delivery:
 - Which events require durable delivery?
 - What event schema format should be used?
 - How will contract compatibility be tested?
+
+## 8. Related Documents
+
+- `docs/architecture/provider-port-contracts.md`
+- `docs/architecture/provider-capabilities.md`
+- `docs/architecture/provider-error-mapping.md`
+- `docs/03-domain-modeling/integration-events.md`

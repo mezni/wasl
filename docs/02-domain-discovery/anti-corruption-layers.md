@@ -35,6 +35,12 @@ The boundary translates between gateway-owned contracts and provider-specific co
 - Handle provider authentication through credential references.
 - Isolate provider SDK and HTTP client dependencies.
 
+### Provider Adapter as the ACL
+
+Each provider adapter is an implementation of this ACL and of the application-owned `LlmProvider` port. The adapter contains request, response, error, capability, and streaming mappers. Provider protocols stay inside the adapter (DEC-017-03).
+
+See `docs/architecture/provider-integration-architecture.md` for the adapter layout and `docs/architecture/provider-port-contracts.md` for the gateway-owned contracts.
+
 ## 3. Example Translation
 
 Conceptual flow:
@@ -94,3 +100,11 @@ Each ACL should have:
 ## 7. Future Considerations
 
 Adding a new provider should primarily require a new provider adapter and its tests, rather than changes throughout the core inference domain.
+
+## 8. Related Documents
+
+- `docs/architecture/provider-integration-architecture.md`
+- `docs/architecture/provider-port-contracts.md`
+- `docs/architecture/provider-error-mapping.md`
+- `docs/architecture/provider-streaming.md`
+- `docs/architecture/provider-testing-strategy.md`

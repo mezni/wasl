@@ -54,7 +54,7 @@ sequenceDiagram
     participant Client as API Client
     participant API as HTTP API
     participant UseCase as Streaming Use Case
-    participant Gateway as Provider Gateway
+    participant Gateway as LlmProvider adapter
     participant Provider as Provider
 
     loop Generated chunks
@@ -104,7 +104,28 @@ This is an illustrative starting model. A complete contract must address tool-ca
 
 `LogicalRequestId` is the canonical internal identifier for one inference request. The public response uses the gateway completion identifier.
 
-## 6. Failure Handling
+## 6. Provider Stream Mapping
+
+Provider-native streams are translated inside provider adapters before events reach the application.
+
+```text
+ProviderStreamEvent
+        |
+        v
+Adapter normalization
+        |
+        v
+InferenceStreamEvent
+        |
+        v
+OpenAI-compatible SSE chunk
+```
+
+Adapters accumulate partial tool-call arguments, translate finish reasons, normalize usage, and map provider failures into `ProviderPortError`. Unknown provider events are either safely ignored when forward-compatible or normalized as a protocol failure.
+
+Do not perform transparent fallback after partial content has been delivered to the client. See `docs/architecture/provider-streaming.md` and DEC-017-12.
+
+## 7. Failure Handling
 
 Streaming introduces additional operational challenges:
 
@@ -129,7 +150,7 @@ Required behavior:
 
 Do not assume a disconnected client means the provider has stopped generating.
 
-## 7. Security and Data Protection
+## 8. Security and Data Protection
 
 - Do not stream credentials or provider error bodies.
 - Sanitize error details after stream initiation.
@@ -139,7 +160,7 @@ Do not assume a disconnected client means the provider has stopped generating.
 
 See `docs/security/data-protection-and-audit.md`.
 
-## 8. Testing Strategy
+## 9. Testing Strategy
 
 | Level | What to verify |
 |---|---|
@@ -153,17 +174,21 @@ See `docs/security/data-protection-and-audit.md`.
 | Integration | Concurrency permit release on all paths |
 | Observability | Correlation propagation |
 
-## 9. Decisions
+## 10. Decisions
 
 | ID | Decision | Status |
 |---|---|---|
 | DEC-016-09 | Support SSE for streaming Chat Completions | Proposed |
 | DEC-016-10 | Normalize provider streaming events | Proposed |
+| DEC-017-12 | Normalize provider streaming events before application presentation | Proposed |
 
-## 10. Related Documents
+## 11. Related Documents
 
 - `docs/api/api-architecture.md`
 - `docs/api/chat-completions-api.md`
 - `docs/api/api-contract-testing.md`
 - `docs/api/error-responses.md`
 - `docs/architecture/rate-limiting-and-concurrency.md`
+- `docs/architecture/provider-streaming.md`
+- `docs/architecture/provider-port-contracts.md`
+- `docs/architecture/provider-testing-strategy.md`

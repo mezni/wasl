@@ -55,7 +55,7 @@ The endpoint layout and middleware pipeline are defined in `docs/api/api-archite
 | `ProviderRepository` | Application | Load provider configuration |
 | `ModelCatalogPort` | Application | Resolve model descriptors |
 | `ProviderSelector` | Application | Request an eligible routing candidate |
-| `ProviderGateway` | Application | Execute a provider request |
+| `LlmProvider` | Application | Execute a provider request |
 | `PolicyPort` | Application | Evaluate authorization and quota policies |
 | `ApiKeyAuthenticator` | Application | Authenticate presented client credentials |
 | `AuthorizationService` | Application | Authorize principal, permission, and resource |
@@ -89,11 +89,13 @@ pub trait InferenceRepository: Send + Sync {
 
 ```rust
 #[async_trait::async_trait]
-pub trait ProviderGateway: Send + Sync {
+pub trait LlmProvider: Send + Sync {
     async fn execute(
         &self,
         request: ProviderRequest,
-    ) -> Result<ProviderResponse, ProviderPortError>;
+    ) -> Result<ProviderExecution, ProviderPortError>;
+
+    fn capabilities(&self) -> ProviderCapabilities;
 }
 ```
 
@@ -135,8 +137,8 @@ These contracts are proposed. Native async traits, boxed futures, and exact life
 |---|---|---|
 | PostgreSQL repository | Repository ports | Make business decisions |
 | Unit of work adapter | `TransactionProvider` | Leak SQLx types into use cases |
-| OpenAI adapter | `ProviderGateway` | Define gateway domain rules |
-| Anthropic adapter | `ProviderGateway` | Expose provider SDK error types |
+| OpenAI adapter | `LlmProvider` | Define gateway domain rules |
+| Anthropic adapter | `LlmProvider` | Expose provider SDK error types |
 | Routing service adapter | `ProviderSelector` | Call provider APIs directly |
 | Policy adapter | `PolicyPort` | Own authorization business rules |
 | Outbox adapter | `OutboxWriter` | Publish to a broker directly |
@@ -163,24 +165,9 @@ The outbox worker publishes after commit; the application use case only appends 
 
 Each port owns its error contract.
 
-```rust
-#[derive(Debug, thiserror::Error)]
-pub enum ProviderPortError {
-    #[error("Provider is rate limited")]
-    RateLimited,
+The canonical `ProviderPortError` variants are defined in `docs/architecture/error-handling.md`. Provider adapters map provider-specific failures into that type; routing and application policy decide retry and fallback behavior.
 
-    #[error("Provider is unavailable")]
-    Unavailable,
-
-    #[error("Provider request timed out")]
-    Timeout,
-
-    #[error("Provider request is invalid")]
-    InvalidRequest,
-}
-```
-
-Infrastructure adapters translate technical errors into port errors. Application use cases translate port and domain errors into application errors. See `docs/architecture/error-handling.md`.
+Infrastructure adapters translate technical errors into port errors. Application use cases translate port and domain errors into application errors. See `docs/architecture/provider-error-mapping.md`.
 
 ## 8. Testing with Test Doubles
 
@@ -190,7 +177,7 @@ Ports allow use cases to be tested without real infrastructure.
 |---|---|
 | `InferenceRepository` | Return configured aggregate or not found |
 | `ProviderSelector` | Return configured candidate or routing error |
-| `ProviderGateway` | Return configured response or failure |
+| `LlmProvider` | Return configured response, stream, or failure |
 | `TransactionProvider` | Record commit and rollback calls |
 | `OutboxWriter` | Capture appended events |
 | `PolicyPort` | Return configured decisions |
@@ -202,6 +189,7 @@ Test doubles should preserve the port contract. A fake that returns provider SDK
 | ID | Decision | Status |
 |---|---|---|
 | DEC-013-04 | Application depends on ports, not adapters | Proposed |
+| DEC-017-01 | Use an application-owned `LlmProvider` port | Proposed |
 
 ## 10. Related Documents
 
@@ -217,3 +205,9 @@ Test doubles should preserve the port contract. A fake that returns provider SDK
 - `docs/api/api-architecture.md`
 - `docs/api/openai-compatibility.md`
 - `docs/api/chat-completions-api.md`
+- `docs/architecture/provider-integration-architecture.md`
+- `docs/architecture/provider-port-contracts.md`
+- `docs/architecture/provider-capabilities.md`
+- `docs/architecture/provider-error-mapping.md`
+- `docs/architecture/provider-streaming.md`
+- `docs/architecture/provider-testing-strategy.md`

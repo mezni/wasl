@@ -134,7 +134,7 @@ Use in-process interfaces initially. Introduce messaging or separately deployed 
 
 - Should API key authentication be a separate context or part of Identity & Access?
 - Should rate limiting be part of Routing or a separate Policy Management context?
-- Should provider health be owned by Provider Management or Observability?
+- Provider health is owned by Provider Management (DEC-017-13); Observability consumes health events.
 - Should model pricing be owned by Model Catalog or Usage & Billing?
 - Which integrations need durable asynchronous delivery?
 - Which contexts require independent deployment in futur?

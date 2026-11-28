@@ -182,7 +182,19 @@ Public identifiers such as `chatcmpl-*` belong to the API response. `LogicalRequ
 
 Endpoint details are defined in `docs/api/chat-completions-api.md` and `docs/api/openai-compatibility.md`. This section intentionally does not duplicate the HTTP request, response, or error contracts.
 
-## 12. Open Questions
+## 12. Provider Integration Boundary
+
+The Inference domain stays provider-neutral. Provider-specific requests, responses, streaming events, and errors are translated at the infrastructure adapter boundary.
+
+```text
+NormalizedRequest -> LlmProvider -> NormalizedResponse
+```
+
+The domain does not contain provider JSON schemas, provider SDK types, provider model identifiers chosen by adapters, or `ProviderPortError` variants. Public model aliases are resolved before execution; provider-native model identifiers are carried in the application-level `ProviderRequest` (DEC-017-06, DEC-017-07, DEC-017-15).
+
+See `docs/architecture/provider-port-contracts.md` and `docs/architecture/provider-integration-architecture.md`.
+
+## 13. Open Questions
 
 - Should request states be persisted individually?
 - Should a streaming request have an explicit Streaming state?

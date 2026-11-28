@@ -61,7 +61,7 @@ ExecuteInferenceResult
 2. Verify the aggregate can execute.
 3. Resolve the model and applicable routing policy through ports.
 4. Ask the routing context for an eligible provider candidate.
-5. Execute the request through a provider gateway port.
+5. Execute the request through the application-owned `LlmProvider` port.
 6. Apply retry or fallback decisions according to routing rules.
 7. Normalize the provider response into a gateway-owned result.
 8. Transition the aggregate to its completed or failed state.
@@ -95,7 +95,7 @@ pub struct ExecuteInferenceResult {
 pub struct ExecuteInferenceUseCase {
     inference_repository: Arc<dyn InferenceRepository>,
     provider_selector: Arc<dyn ProviderSelector>,
-    provider_gateway: Arc<dyn ProviderGateway>,
+    llm_provider: Arc<dyn LlmProvider>,
     transaction_provider: Arc<dyn TransactionProvider>,
     outbox: Arc<dyn OutboxWriter>,
 }
@@ -119,7 +119,7 @@ impl ExecuteInferenceUseCase {
 
         let provider_request = inference.to_provider_request(&selected_provider);
         let provider_response = self
-            .provider_gateway
+            .llm_provider
             .execute(provider_request)
             .await?;
 
@@ -183,7 +183,7 @@ sequenceDiagram
     participant UseCase as ExecuteInference
     participant Repo as InferenceRepository
     participant Selector as ProviderSelector
-    participant Gateway as ProviderGateway
+    participant Gateway as LlmProvider
     participant DB as Database
     participant Outbox as Outbox
 

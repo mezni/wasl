@@ -149,7 +149,7 @@ A modular monolith with clearly separated modules and explicit interfaces is a r
 
 - Should Organization Management and Identity and Access remain separate?
 - Should Rate Limiting be its own context or part of Policy Management?
-- Should Provider Health belong to Provider Management or Observability?
+- Provider Health belongs to Provider Management (DEC-017-13); Observability consumes health events.
 - Should budgets belong to Usage and Billing?
 - Which contexts need synchronous communication?
 - Which interactions can use asynchronous events?
