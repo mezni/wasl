@@ -29,7 +29,7 @@ Repositories provide a persistence abstraction for aggregate roots. They allow t
 | `ProviderRepository` | `Provider` | Load and save provider configurations |
 | `ModelRepository` | `Model` | Load and save model metadata |
 
-These are conceptual ports. Their location and signatures are developed in `docs/application/application-layer.md` and `docs/architecture/dependency-inversion-and-ports.md`.
+These are conceptual ports. Their location and signatures are developed in `docs/architecture/repository-pattern.md`, `docs/architecture/persistence-strategy.md`, and `docs/architecture/dependency-inversion-and-ports.md`.
 
 ## 4. Repository Responsibilities
 
@@ -170,3 +170,12 @@ The following implementation decisions remain for later steps:
 - Which read models require a separate query layer.
 
 These should be decided when designing the application layer and persistence architecture, not prematurely in the domain model.
+
+## 10. Related Documents
+
+- `docs/architecture/repository-pattern.md`
+- `docs/architecture/persistence-strategy.md`
+- `docs/architecture/transaction-management.md`
+- `docs/infrastructure/database-migrations-and-testing.md`
+- `docs/application/application-layer.md`
+- `docs/03-domain-modeling/aggregate-design.md`

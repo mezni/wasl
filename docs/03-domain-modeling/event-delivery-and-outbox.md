@@ -72,6 +72,8 @@ The transaction boundary is controlled by the application unit of work and imple
 
 The outbox is a reliability mechanism, not a replacement for domain events.
 
+The outbox and inbox tables belong to the `messaging` schema described in `docs/architecture/persistence-strategy.md`.
+
 ## 4. Outbox Schema
 
 Recommended initial schema:
@@ -373,5 +375,8 @@ These choices belong in infrastructure and deployment design.
 - `docs/domain/domain-events.md`
 - `docs/03-domain-modeling/integration-events.md`
 - `docs/architecture/event-driven-communication.md`
+- `docs/architecture/persistence-strategy.md`
+- `docs/architecture/transaction-management.md`
+- `docs/infrastructure/database-migrations-and-testing.md`
 - `docs/02-domain-discovery/communication-strategy.md`
 - `docs/03-domain-modeling/aggregate-design.md`

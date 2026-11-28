@@ -142,7 +142,80 @@ A provider call can succeed while the subsequent local commit fails. This workfl
 - Make transaction ownership visible in the use case.
 - Log transaction failures with correlation identifiers, not sensitive payloads.
 
-## 9. Testing Strategy
+## 9. SQLx Unit of Work
+
+A PostgreSQL implementation can expose a transaction-scoped execution helper.
+
+```rust
+pub struct PostgresUnitOfWork {
+    pool: sqlx::PgPool,
+}
+
+impl PostgresUnitOfWork {
+    pub async fn execute<T, F>(
+        &self,
+        operation: F,
+    ) -> Result<T, TransactionError>
+    where
+        F: for<'a> FnOnce(
+            &'a mut sqlx::Transaction<'_, sqlx::Postgres>
+        ) -> futures::future::BoxFuture<
+            'a,
+            Result<T, TransactionError>
+        >,
+    {
+        todo!()
+    }
+}
+```
+
+This is a conceptual interface, not drop-in production Rust. The concrete implementation must handle transaction lifetimes and error conversion correctly.
+
+A simpler alternative is to expose a transaction-scoped context to the application service and construct repositories around that context. Both designs keep transaction boundaries visible in the use case and SQL inside infrastructure.
+
+## 10. Optimistic Concurrency Control
+
+Multiple application instances may update the same aggregate concurrently:
+
+- Worker A loads version 4.
+- Worker B loads version 4.
+- Worker A commits version 5.
+- Worker B attempts to update using stale version 4.
+
+Without concurrency control, Worker B could overwrite Worker A's changes.
+
+Use a conditional update:
+
+```sql
+UPDATE inference.inferences
+SET
+    status = $1,
+    updated_at = NOW(),
+    version = version + 1
+WHERE
+    id = $2
+    AND version = $3;
+```
+
+If zero rows are updated, the aggregate changed after it was read.
+
+```rust
+#[derive(Debug, thiserror::Error)]
+pub enum RepositoryError {
+    #[error("Aggregate not found")]
+    NotFound,
+
+    #[error("Aggregate was modified concurrently")]
+    ConcurrencyConflict,
+
+    #[error("Persistence operation failed")]
+    PersistenceFailure,
+}
+```
+
+The application decides whether to reload, retry, or return a conflict. Do not automatically retry every conflict; retry must respect idempotency and business semantics.
+
+## 11. Testing Strategy
 
 | Level | What to verify |
 |---|---|
@@ -155,20 +228,25 @@ A provider call can succeed while the subsequent local commit fails. This workfl
 | Integration | Crash recovery uses explicit lifecycle states |
 | Observability | Transaction failures and duration are observable |
 
-## 10. Decisions
+## 12. Decisions
 
 | ID | Decision | Status |
 |---|---|---|
 | DEC-013-06 | Transactions are defined per consistency boundary | Proposed |
 | DEC-013-07 | Provider network calls occur outside DB transactions | Proposed |
 | DEC-013-08 | Long-running workflows use explicit lifecycle states | Proposed |
+| DEC-014-06 | Application defines transaction boundary; infrastructure manages SQL transaction | Proposed |
+| DEC-014-07 | Use optimistic versioning where concurrent updates are possible | Proposed |
 
-## 11. Related Documents
+## 13. Related Documents
 
 - `docs/application/application-layer.md`
 - `docs/application/use-cases.md`
 - `docs/application/commands-and-queries.md`
 - `docs/architecture/dependency-inversion-and-ports.md`
+- `docs/architecture/repository-pattern.md`
+- `docs/architecture/persistence-strategy.md`
+- `docs/infrastructure/database-migrations-and-testing.md`
 - `docs/03-domain-modeling/repository-boundaries.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/03-domain-modeling/aggregate-design.md`

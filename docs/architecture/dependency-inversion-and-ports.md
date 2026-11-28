@@ -192,7 +192,7 @@ Test doubles should preserve the port contract. A fake that returns provider SDK
 
 - `docs/application/application-layer.md`
 - `docs/application/use-cases.md`
-- `docs/application/transaction-management.md`
+- `docs/architecture/transaction-management.md`
 - `docs/03-domain-modeling/repository-boundaries.md`
 - `docs/02-domain-discovery/anti-corruption-layers.md`
 - `docs/architecture/error-handling.md`

@@ -119,7 +119,7 @@ Recommended fields for such commands:
 - `causation_id`: optional cause of the command.
 - `tenant_id` or organization scope where applicable.
 
-The idempotency record and the state change should be committed atomically when they must remain consistent. See `docs/application/transaction-management.md`.
+The idempotency record and the state change should be committed atomically when they must remain consistent. See `docs/architecture/transaction-management.md`.
 
 ## 7. Query Models
 
@@ -160,7 +160,7 @@ Do not use a dashboard read model as the source of truth for security-sensitive 
 
 - `docs/application/application-layer.md`
 - `docs/application/use-cases.md`
-- `docs/application/transaction-management.md`
+- `docs/architecture/transaction-management.md`
 - `docs/domain/domain-events.md`
 - `docs/03-domain-modeling/repository-boundaries.md`
 - `docs/architecture/error-handling.md`

@@ -82,7 +82,7 @@ CQS separates state-changing operations from reads. It does not require separate
 | Concern | Document |
 |---|---|
 | Port and adapter contracts | `docs/architecture/dependency-inversion-and-ports.md` |
-| Transaction boundaries and Unit of Work | `docs/application/transaction-management.md` |
+| Transaction boundaries and Unit of Work | `docs/architecture/transaction-management.md` |
 | Repository ports | `docs/03-domain-modeling/repository-boundaries.md` |
 | Application errors | `docs/architecture/error-handling.md` |
 | Domain and integration events | `docs/domain/domain-events.md` |
@@ -154,7 +154,7 @@ Application tests must not require PostgreSQL, Redis, or real provider APIs. Dom
 
 - `docs/application/use-cases.md`
 - `docs/application/commands-and-queries.md`
-- `docs/application/transaction-management.md`
+- `docs/architecture/transaction-management.md`
 - `docs/architecture/dependency-inversion-and-ports.md`
 - `docs/domain/domain-services.md`
 - `docs/domain/domain-events.md`

@@ -204,7 +204,7 @@ The diagram is a simplified successful path.
 
 The provider request happens outside the database transaction. The inference outcome and outbox record commit together.
 
-Transaction design is documented in `docs/application/transaction-management.md`.
+Transaction design is documented in `docs/architecture/transaction-management.md`.
 
 ## 8. Failure Model
 
@@ -254,7 +254,7 @@ Test domain rules independently. Application tests prove orchestration, not ever
 
 - `docs/application/application-layer.md`
 - `docs/application/commands-and-queries.md`
-- `docs/application/transaction-management.md`
+- `docs/architecture/transaction-management.md`
 - `docs/architecture/dependency-inversion-and-ports.md`
 - `docs/domain/domain-services.md`
 - `docs/domain/domain-events.md`
