@@ -268,6 +268,19 @@ Alerts:
 - Dead-letter queue receives unexpected volume.
 - Usage events are delayed beyond the billing SLA.
 
+### 9.4 Security and Audit
+
+Integration events are cross-context contracts and must not become a path for sensitive data leakage.
+
+- Never include credentials, authorization headers, or raw provider secrets.
+- Avoid raw prompts and completion contents in event payloads.
+- Include tenant identifiers for tenant-scoped events.
+- Sanitize error information before publishing it.
+- Protect outbox and inbox storage with access controls and retention policies.
+- Record security-relevant actions in the audit trail rather than relying on application logs.
+
+See `docs/security/data-protection-and-audit.md` and `docs/security/secrets-management.md`.
+
 ## 10. Technology Decisions
 
 Do not introduce a message broker prematurely.
@@ -344,5 +357,7 @@ These decisions are candidates for Architecture Decision Records. They must be v
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/02-domain-discovery/communication-strategy.md`
 - `docs/02-domain-discovery/context-map.md`
+- `docs/security/data-protection-and-audit.md`
+- `docs/security/secrets-management.md`
 - `docs/02-domain-discovery/integration-contracts.md`
 - `docs/architecture/error-handling.md`

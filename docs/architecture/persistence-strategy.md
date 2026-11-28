@@ -214,7 +214,34 @@ Mapping examples are in `docs/architecture/repository-pattern.md`.
 - Define retention policies for usage records, attempts, outbox records, and inbox records.
 - Treat migrations that touch sensitive data as reviewed security changes.
 
-## 11. Decisions
+## 11. Security-Related Persistence
+
+The `identity.api_keys` table stores metadata and a verifier, never a plaintext client key.
+
+| Field | Purpose |
+|---|---|
+| `id` | Internal API key identifier |
+| `organization_id` | Owning organization |
+| `key_prefix` | Public lookup prefix |
+| `key_hash` | Cryptographic verifier |
+| `status` | Active, revoked, or expired |
+| `expires_at` | Optional expiration |
+| `last_used_at` | Last successful use |
+
+The recommended verifier is HMAC-SHA-256 with the HMAC key held outside the database. See `docs/security/api-key-management.md`.
+
+Tenant isolation must be explicit in persistence:
+
+- Organization-owned tables include `organization_id`.
+- Repository methods accept organization context from the authenticated principal.
+- Indexes support tenant-scoped access patterns.
+- PostgreSQL Row-Level Security may add defense in depth.
+
+See `docs/security/authorization-and-tenant-isolation.md` for tenant-scoped contracts and RLS requirements.
+
+Provider credentials are stored outside ordinary provider configuration and resolved through a secret store. See `docs/security/secrets-management.md`.
+
+## 12. Decisions
 
 | ID | Decision | Status |
 |---|---|---|
@@ -223,7 +250,7 @@ Mapping examples are in `docs/architecture/repository-pattern.md`.
 | DEC-014-05 | Persistence mapping is explicit | Proposed |
 | DEC-014-10 | Domain has no SQLx or SQL dependencies | Proposed |
 
-## 12. Related Documents
+## 13. Related Documents
 
 - `docs/architecture/repository-pattern.md`
 - `docs/architecture/transaction-management.md`
@@ -232,3 +259,6 @@ Mapping examples are in `docs/architecture/repository-pattern.md`.
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/02-domain-discovery/context-map.md`
 - `docs/03-domain-modeling/aggregate-design.md`
+- `docs/security/api-key-management.md`
+- `docs/security/authorization-and-tenant-isolation.md`
+- `docs/security/secrets-management.md`

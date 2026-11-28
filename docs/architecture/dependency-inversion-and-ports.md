@@ -46,6 +46,10 @@ The application layer defines the contracts it needs. Infrastructure supplies im
 | `ProviderSelector` | Application | Request an eligible routing candidate |
 | `ProviderGateway` | Application | Execute a provider request |
 | `PolicyPort` | Application | Evaluate authorization and quota policies |
+| `ApiKeyAuthenticator` | Application | Authenticate presented client credentials |
+| `AuthorizationService` | Application | Authorize principal, permission, and resource |
+| `SecretStore` | Application | Resolve provider credentials |
+| `AdmissionPolicy` | Application | Enforce rate limits, quotas, and concurrency |
 | `TransactionProvider` | Application | Begin a transaction-scoped context |
 | `OutboxWriter` | Application | Append integration events to the outbox |
 | `EventDispatcher` | Application | Dispatch in-process domain events |
@@ -197,3 +201,5 @@ Test doubles should preserve the port contract. A fake that returns provider SDK
 - `docs/02-domain-discovery/anti-corruption-layers.md`
 - `docs/architecture/error-handling.md`
 - `docs/architecture/event-driven-communication.md`
+- `docs/architecture/rate-limiting-and-concurrency.md`
+- `docs/security/security-architecture.md`

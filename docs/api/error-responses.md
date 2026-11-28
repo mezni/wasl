@@ -373,6 +373,22 @@ Messages must be generated from safe gateway-owned templates.
 
 Internal diagnostics must be stored separately.
 
+### Authentication and Authorization Semantics
+
+| Internal condition | Public response |
+|---|---|
+| Missing API key | 401 Unauthorized |
+| Invalid API key | 401 Unauthorized |
+| Revoked API key | 401 Unauthorized |
+| Expired API key | 401 Unauthorized |
+| Insufficient permission | 403 Forbidden |
+| Resource inaccessible within tenant | 404 or 403, according to disclosure policy |
+| Rate limit exceeded | 429 Too Many Requests |
+
+Do not disclose whether a particular API key exists, which organization owns it, or why credential verification failed.
+
+Authentication and authorization are separate controls. See `docs/security/security-architecture.md` and `docs/security/authorization-and-tenant-isolation.md`.
+
 ## 12. API Compatibility Requirements
 
 The gateway aims to maintain compatibility with OpenAI-compatible clients.
@@ -443,3 +459,7 @@ Verify that:
 - `docs/02-domain-discovery/integration-contracts.md`
 - `docs/02-domain-discovery/anti-corruption-layers.md`
 - `docs/03-domain-modeling/routing-domain-model.md`
+- `docs/security/security-architecture.md`
+- `docs/security/api-key-management.md`
+- `docs/security/authorization-and-tenant-isolation.md`
+- `docs/architecture/rate-limiting-and-concurrency.md`
