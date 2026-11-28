@@ -34,6 +34,17 @@ The domain layer must not depend on:
 
 The application layer defines the contracts it needs. Infrastructure supplies implementations.
 
+### Inbound Adapter Boundary
+
+The HTTP API is an inbound adapter. It translates public DTOs into application commands and application results back into HTTP responses.
+
+- Public DTOs are owned by the API layer.
+- Domain aggregates are not serialized as API request or response bodies.
+- Provider-native request and response types do not enter the API layer.
+- The OpenAI-compatible contract is external to the domain model (DEC-016-03).
+
+The endpoint layout and middleware pipeline are defined in `docs/api/api-architecture.md`. The public contract is described in `docs/api/openai-compatibility.md`.
+
 ## 3. Port Catalog
 
 | Port | Owner | Purpose |
@@ -203,3 +214,6 @@ Test doubles should preserve the port contract. A fake that returns provider SDK
 - `docs/architecture/event-driven-communication.md`
 - `docs/architecture/rate-limiting-and-concurrency.md`
 - `docs/security/security-architecture.md`
+- `docs/api/api-architecture.md`
+- `docs/api/openai-compatibility.md`
+- `docs/api/chat-completions-api.md`

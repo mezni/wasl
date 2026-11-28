@@ -74,6 +74,18 @@ The gateway uses the following status mappings.
 
 HTTP status selection is based on the gateway's public error semantics, not necessarily the original provider HTTP status.
 
+### Model Availability Failures
+
+Use the existing gateway codes for model-related failures:
+
+| Condition | Public code | HTTP |
+|---|---|---:|
+| Public model is unknown | `resource_not_found` | 404 |
+| Model exists but organization cannot use it | `permission_denied` | 403 |
+| Model is enabled but no eligible provider exists | `no_provider_available` | 503 |
+
+Do not introduce a competing `model_not_available` code. Select the existing code that matches the actual failure semantics. This reuses the established taxonomy (DEC-016-11).
+
 ## 5. Error Response Examples
 
 ### 5.1 Invalid Request
@@ -463,3 +475,9 @@ Verify that:
 - `docs/security/api-key-management.md`
 - `docs/security/authorization-and-tenant-isolation.md`
 - `docs/architecture/rate-limiting-and-concurrency.md`
+- `docs/api/api-architecture.md`
+- `docs/api/openai-compatibility.md`
+- `docs/api/chat-completions-api.md`
+- `docs/api/streaming-and-sse.md`
+- `docs/api/versioning-and-compatibility.md`
+- `docs/api/api-contract-testing.md`

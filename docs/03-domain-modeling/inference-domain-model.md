@@ -169,7 +169,20 @@ The Inference domain must not depend on:
 
 The application layer will coordinate infrastructure through ports and adapters.
 
-## 11. Open Questions
+## 11. Public API Boundary
+
+The OpenAI-compatible API is a public presentation contract, not a copy of this domain model.
+
+```text
+ChatCompletionRequest -> ExecuteInferenceCommand -> LogicalRequest
+ExecuteInferenceResult <- application use case <- LogicalRequest
+```
+
+Public identifiers such as `chatcmpl-*` belong to the API response. `LogicalRequestId` is the canonical internal identifier. Public model identifiers may map to different provider models through routing.
+
+Endpoint details are defined in `docs/api/chat-completions-api.md` and `docs/api/openai-compatibility.md`. This section intentionally does not duplicate the HTTP request, response, or error contracts.
+
+## 12. Open Questions
 
 - Should request states be persisted individually?
 - Should a streaming request have an explicit Streaming state?
