@@ -130,6 +130,8 @@ Candidate events:
 - ProviderFallbackSelected
 - RoutingFailed
 
+Canonical event naming and ownership are defined in `docs/domain/domain-events.md`. The assignment of `ProviderAttempt*` events to Routing is an open decision recorded as DEC-012-12.
+
 ## 9. Important Design Boundaries
 
 Routing does not:

@@ -6,13 +6,16 @@ Define how `llm-gateway` persists, publishes, consumes, retries, and deduplicate
 
 The primary reliability objective is to prevent committed business changes from losing their corresponding integration events.
 
+Event contracts are defined in `docs/03-domain-modeling/integration-events.md`. Domain event concepts are defined in `docs/domain/domain-events.md`.
+
 ## 2. The Dual-Write Problem
 
-Consider an inference attempt that fails.
+Consider an inference that completes.
 
-The system needs to:
-1. Persist the failed attempt.
-2. Publish an event so Routing and Observability can react.
+The gateway performs two operations:
+
+1. Save inference status to PostgreSQL.
+2. Publish `InferenceCompleted` to a message transport.
 
 Without a transactional outbox, these operations can fail independently.
 
@@ -23,90 +26,223 @@ Without a transactional outbox, these operations can fail independently.
 | Failure | Success | Event describes uncommitted state |
 | Failure | Failure | No committed change |
 
+A failure in Usage & Billing must not affect inference completion, and a completed inference must not silently lose its usage event.
+
 ## 3. Transactional Outbox
 
 Write the aggregate change and its outbox record in the same database transaction.
 
 ```text
+                 PostgreSQL
+                      |
+             Database Transaction
+                      |
+              +-------+-------+
+              |               |
+              v               v
+        Inference Table   Outbox Table
+              |               |
+              +-------+-------+
+                      |
+                 COMMIT
+                      |
+                      v
+                Outbox Worker
+                      |
+                      v
+              Message Transport
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+       Usage & Billing     Analytics
+```
+
+```text
 BEGIN TRANSACTION
 
-1. Update ProviderAttempt.
-2. Insert integration event into outbox.
+1. Update LogicalRequest state.
+2. Build the integration event.
+3. Insert the event into integration_outbox.
 
 COMMIT
 ```
 
-A background publisher reads pending outbox records and publishes them.
+The transaction boundary is controlled by the application unit of work and implemented by infrastructure.
 
 The outbox is a reliability mechanism, not a replacement for domain events.
 
-## 4. Outbox Record
+## 4. Outbox Schema
 
-Suggested fields:
+Recommended initial schema:
 
-| Field | Purpose |
-|---|---|
-| `id` | Unique outbox record ID |
-| `event_id` | Stable integration event ID |
-| `event_type` | Event name |
-| `event_version` | Contract version |
-| `producer` | Producing context |
-| `payload` | Serialized integration event |
-| `occurred_at` | Business occurrence time |
-| `created_at` | Outbox insertion time |
-| `published_at` | Successful publication time |
-| `attempt_count` | Number of publishing attempts |
-| `next_attempt_at` | Earliest retry time |
-| `last_error_code` | Sanitized failure category |
+```sql
+CREATE TABLE integration_outbox (
+    event_id UUID PRIMARY KEY,
 
-Do not store raw secrets or unnecessary sensitive inference content in the outbox.
+    event_type VARCHAR(255) NOT NULL,
+    event_version INTEGER NOT NULL,
 
-## 5. Publisher Workflow
+    producer VARCHAR(100) NOT NULL,
 
-1. Find unpublished records eligible for delivery.
-2. Claim a bounded batch safely.
-3. Publish each event.
-4. Wait for the transport's required acknowledgment.
-5. Mark acknowledged records as published.
-6. On failure, increment the attempt count and schedule a retry.
-7. Alert on events that remain pending for too long.
-8. Retain or archive published records according to the retention policy.
+    tenant_id VARCHAR(255),
+    aggregate_id VARCHAR(255),
+    aggregate_version BIGINT,
 
-The publisher must handle multiple workers safely. Use database locking or an explicit lease/claim strategy so workers do not continuously process the same records.
+    correlation_id VARCHAR(255) NOT NULL,
+    causation_id VARCHAR(255),
 
-## 6. Delivery Guarantee
+    payload JSONB NOT NULL,
 
-The initial design assumes at-least-once delivery.
+    occurred_at TIMESTAMPTZ NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-This means:
-- An event may be delivered more than once.
-- Consumers must be idempotent.
-- A publisher may retry after uncertain delivery outcomes.
-- Exactly-once effects must not be assumed across a database and an external broker.
+    published_at TIMESTAMPTZ,
+
+    attempts INTEGER NOT NULL DEFAULT 0,
+    next_attempt_at TIMESTAMPTZ,
+
+    status VARCHAR(30) NOT NULL DEFAULT 'pending',
+
+    claimed_by VARCHAR(100),
+    claim_expires_at TIMESTAMPTZ,
+
+    last_error_code VARCHAR(100)
+);
+
+CREATE INDEX idx_outbox_pending
+    ON integration_outbox (
+        status,
+        next_attempt_at,
+        created_at
+    );
+```
+
+Suggested status values: `pending`, `in_flight`, `published`, `failed`, `dead_letter`.
+
+Additional production policies must define:
+
+- Claim ownership and lease expiration.
+- Maximum retry count and backoff strategy.
+- Cleanup and archival policy.
+- Database retention policy.
+- Operator-controlled replay procedure.
+
+Do not store raw secrets or unnecessary sensitive inference content in outbox payloads.
+
+## 5. Transaction Flow
+
+Conceptual Rust application flow:
+
+```rust
+pub async fn complete_inference(
+    request: CompletionRequest,
+    tx: &mut Transaction<'_, Postgres>,
+) -> Result<(), ApplicationError> {
+    let state = persist_completion(tx, request).await?;
+    let event = build_inference_completed_v1(&state)?;
+    insert_into_outbox(tx, event).await?;
+
+    Ok(())
+}
+```
+
+The commit happens outside this function, in the application unit of work.
+
+Both the business state and outbox insertion must use the same transaction.
+
+## 6. Outbox Publisher Workflow
+
+A background worker:
+
+1. Finds eligible `pending` or expired `in_flight` records.
+2. Claims a bounded batch safely using a lease.
+3. Publishes each event to the transport.
+4. Waits for the transport's required acknowledgment.
+5. Marks acknowledged records as published.
+6. On transient failure, increments attempts and schedules a retry.
+7. Moves permanently failing events to an operational dead-letter state.
+8. Retains or archives published records according to the retention policy.
+
+Multiple workers must be safe. Use database locking or an explicit lease so workers do not continuously process the same records.
+
+Publishing to the transport and updating PostgreSQL are not one atomic transaction.
+
+If the transport accepts an event but the worker crashes before marking it published, the event can be published again. The outbox therefore provides reliable at-least-once delivery, not exactly-once delivery.
+
+Consumers must be idempotent.
 
 ## 7. Consumer Inbox and Idempotency
 
-Suggested inbox fields:
+Use a persistent inbox table.
 
-| Field | Purpose |
-|---|---|
-| `event_id` | Incoming event identifier |
-| `consumer_name` | Consumer identity |
-| `received_at` | First receipt time |
-| `processed_at` | Successful processing time |
-| `status` | Processing state |
+```sql
+CREATE TABLE integration_inbox (
+    consumer_name VARCHAR(150) NOT NULL,
+    event_id UUID NOT NULL,
+    processed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-Use a unique constraint on `(event_id, consumer_name)`.
+    PRIMARY KEY (consumer_name, event_id)
+);
+```
 
-For a consumer whose effect is a database update, record the deduplication marker and update the consumer's data in the same transaction.
+Consumer flow:
+
+```text
+Receive Event
+     |
+     v
+Check Inbox
+     |
+     +---- Already Processed ----> Acknowledge
+     |
+     v
+Begin Database Transaction
+     |
+     v
+Insert Event ID into Inbox
+     |
+     v
+Execute Business Operation
+     |
+     v
+Commit Transaction
+     |
+     v
+Acknowledge Transport Message
+```
+
+The inbox insertion and business operation must happen in the same database transaction. If processing fails, the rollback removes the inbox insertion.
+
+An illustrative consumer contract:
+
+```rust
+pub trait IntegrationEventHandler<E> {
+    async fn handle(
+        &self,
+        event: E,
+    ) -> Result<(), EventHandlingError>;
+}
+```
+
+The actual implementation must make the inbox check, insertion, and business operation transactionally safe. A check outside the transaction is not sufficient under concurrent duplicate delivery.
 
 For external side effects, use downstream idempotency support or a separate durable workflow.
+
+We aim for:
+
+- At-least-once message delivery.
+- Idempotent event processing.
+- Atomic consumer-side business updates.
+
+We do not claim globally exactly-once execution.
 
 ## 8. Retry and Poison Events
 
 Use bounded retries with backoff and jitter.
 
 Classify failures:
+
 - Transient transport failure.
 - Consumer temporarily unavailable.
 - Invalid payload.
@@ -116,6 +252,7 @@ Classify failures:
 Do not retry permanent failures indefinitely.
 
 Move repeatedly failing events to a dead-letter or quarantine workflow with:
+
 - Event identity.
 - Failure category.
 - Attempt history.
@@ -130,7 +267,8 @@ Replay must preserve the original `event_id` if it represents the same business 
 Do not assume global event ordering.
 
 Where ordering matters:
-- Include aggregate identity and aggregate version.
+
+- Include aggregate identity and aggregate version in the envelope.
 - Partition by aggregate identity where supported by the transport.
 - Reject or defer stale versions when appropriate.
 - Design consumers to tolerate delayed events.
@@ -140,27 +278,47 @@ For example, a consumer receiving provider configuration version 8 should not ov
 ## 10. Observability
 
 Monitor:
-- Number of pending outbox records.
+
+| Metric | Description |
+|---|---|
+| `outbox_pending_events` | Events waiting to be published |
+| `outbox_publish_failures_total` | Failed publication attempts |
+| `outbox_publish_duration_seconds` | Publication duration |
+| `event_consumer_failures_total` | Consumer failures |
+| `event_processing_duration_seconds` | Consumer processing duration |
+| `event_duplicate_deliveries_total` | Duplicate deliveries |
+| `event_dlq_messages` | Dead-lettered events |
+
+Also track:
+
 - Age of the oldest pending record.
 - Publish success and failure rates.
 - Retry counts.
-- Dead-letter event counts.
-- Consumer processing latency.
-- Duplicate event counts.
 - Event lag by consumer.
 
-Alert on sustained publishing failures and excessive outbox age.
+Metric labels must use bounded values. Do not use request IDs, inference IDs, or event IDs as metric labels because they create high cardinality.
+
+Alert on:
+
+- Outbox backlog exceeding a threshold.
+- Repeated publication failures.
+- Consumer processing latency increases.
+- Unexpected dead-letter volume.
+- Usage events delayed beyond the billing SLA.
 
 ## 11. Initial Architecture Decision
 
 Start with:
-- PostgreSQL-backed outbox.
-- Background publisher.
+
+- PostgreSQL-backed outbox and initial event storage.
+- Background publisher polling the outbox.
 - In-process integration event dispatch where suitable.
-- Idempotent consumers.
+- Idempotent consumers with an inbox.
 - No dedicated broker until justified by throughput, isolation, or operational needs.
 
-A broker can be introduced later without changing the domain event model if the event contracts and application ports are designed properly.
+Potential future transports: Redis Streams, RabbitMQ, Apache Kafka, NATS JetStream.
+
+Application and domain code must depend on event and messaging abstractions, not directly on a broker client. A broker can be introduced later without changing the domain event model if contracts and application ports are designed properly.
 
 ## 12. Important Consistency Exception: Budget Enforcement
 
@@ -170,7 +328,32 @@ It must not be the only mechanism preventing additional spending when hard budge
 
 Hard budget enforcement needs a synchronous admission, reservation, or quota decision using sufficiently current state. An asynchronously delivered event may arrive too late to prevent additional requests.
 
-## 13. Future Decisions
+## 13. Testing Strategy
+
+| Level | What to verify |
+|---|---|
+| Integration | Business state and outbox record commit together |
+| Integration | Outbox worker recovery after crash |
+| Integration | Broker accepts event but worker crashes before marking published |
+| Integration | Consumer crashes after processing but before acknowledgment |
+| Integration | Duplicate delivery is deduplicated |
+| Integration | Inbox insertion and business update share a transaction |
+| Integration | Unsupported event version is quarantined |
+| Integration | Out-of-order events do not overwrite newer state |
+| Integration | One consumer fails while other consumers succeed |
+| Security | Sensitive payloads are excluded from the outbox |
+| Observability | Correlation and trace propagation |
+
+## 14. Decisions
+
+| ID | Decision | Status |
+|---|---|---|
+| DEC-012-06 | Use Transactional Outbox | Proposed |
+| DEC-012-07 | Use at-least-once delivery | Proposed |
+| DEC-012-08 | Use consumer inbox deduplication | Proposed |
+| DEC-012-10 | Start with PostgreSQL outbox | Proposed |
+
+## 15. Future Decisions
 
 The following are intentionally deferred:
 
@@ -184,3 +367,11 @@ The following are intentionally deferred:
 - Multi-region event delivery.
 
 These choices belong in infrastructure and deployment design.
+
+## 16. Related Documents
+
+- `docs/domain/domain-events.md`
+- `docs/03-domain-modeling/integration-events.md`
+- `docs/architecture/event-driven-communication.md`
+- `docs/02-domain-discovery/communication-strategy.md`
+- `docs/03-domain-modeling/aggregate-design.md`

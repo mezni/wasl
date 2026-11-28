@@ -154,6 +154,8 @@ Candidate events:
 - LogicalRequestFailed
 - LogicalRequestCancelled
 
+Canonical event naming and ownership are defined in `docs/domain/domain-events.md`.
+
 ## 10. Important Design Boundaries
 
 The Inference domain must not depend on:
