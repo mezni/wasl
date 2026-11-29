@@ -71,8 +71,9 @@ The design covers:
 | `docs/12-deployment/` | Authoritative deployment architecture |
 | `docs/13-reliability/` | Failure behavior and resilience architecture |
 | `docs/14-performance/` | Performance and capacity architecture |
-| `docs/15-infrastructure/` | Runtime infrastructure concerns |
-| `docs/16-operations/` | Operational runbooks |
+| `docs/15-testing/` | Testing architecture and quality gates |
+| `docs/16-infrastructure/` | Runtime infrastructure concerns |
+| `docs/17-operations/` | Operational runbooks |
 
 ## 5. ADR Index
 
@@ -149,5 +150,5 @@ The design covers:
 - `docs/13-reliability/reliability-architecture.md`
 - `docs/14-performance/README.md`
 - `docs/14-performance/capacity-planning.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
-- `docs/16-operations/runbook.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
+- `docs/17-operations/runbook.md`

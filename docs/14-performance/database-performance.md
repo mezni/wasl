@@ -155,7 +155,7 @@ Transaction patterns are defined in `docs/06-architecture/transaction-management
 | Quota or financial approval | Use the primary unless an explicit safe model is documented |
 | Writes and idempotency claims | Primary only |
 
-Monitor replica lag as a first-class performance signal. Route away from lagging replicas using `docs/12-deployment/high-availability.md` and `docs/16-operations/runbook.md`.
+Monitor replica lag as a first-class performance signal. Route away from lagging replicas using `docs/12-deployment/high-availability.md` and `docs/17-operations/runbook.md`.
 
 ## 11. Metrics and Acceptance
 
@@ -177,6 +177,6 @@ Accepted database performance requires bounded pool waits, no N+1 inference path
 - `docs/09-configuration-management/configuration-snapshots.md`
 - `docs/12-deployment/capacity-planning.md`
 - `docs/13-reliability/database-resilience.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
 - `redis-performance.md`
 - `benchmarking-strategy.md`

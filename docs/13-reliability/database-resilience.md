@@ -131,7 +131,7 @@ Recovery steps:
 6. Restore admission only after consecutive successful health checks.
 7. Review failed transactions through correlation identifiers, not blind replay.
 
-Migration and schema recovery follow `docs/15-infrastructure/database-migrations-and-testing.md`. Operator procedures are recorded in `docs/16-operations/runbook.md`.
+Migration and schema recovery follow `docs/16-infrastructure/database-migrations-and-testing.md`. Operator procedures are recorded in `docs/17-operations/runbook.md`.
 
 ## 8. Error Mapping
 
@@ -168,7 +168,7 @@ Required state failures fail closed. Optional enrichment failures degrade with b
 - `docs/10-observability/metrics-strategy.md`
 - `docs/11-security/foundations/data-protection-and-audit.md`
 - `docs/12-deployment/health-checks-and-probes.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
-- `docs/16-operations/runbook.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
+- `docs/17-operations/runbook.md`
 - `backpressure.md`
 - `idempotency-and-deduplication.md`

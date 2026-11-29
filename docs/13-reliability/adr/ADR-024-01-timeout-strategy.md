@@ -55,4 +55,4 @@ A gateway request can wait on admission queues, policy checks, provider connecti
 - [`../cancellation-propagation.md`](../cancellation-propagation.md)
 - [`ADR-024-02: Retry Policy`](ADR-024-02-retry-policy.md)
 - [`ADR-024-05: Provider Failover`](ADR-024-05-provider-failover.md)
-- `docs/16-operations/slo-sli-error-budget.md`
+- `docs/17-operations/slo-sli-error-budget.md`

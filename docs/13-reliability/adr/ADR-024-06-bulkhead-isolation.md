@@ -54,4 +54,4 @@ Providers, tenants, administrative endpoints, background jobs, and long-lived st
 - [`../backpressure.md`](../backpressure.md)
 - [`ADR-024-07: Load Shedding`](ADR-024-07-load-shedding.md)
 - [`ADR-024-08: Streaming Resilience`](ADR-024-08-streaming-resilience.md)
-- `docs/16-operations/observability-architecture.md`
+- `docs/17-operations/observability-architecture.md`

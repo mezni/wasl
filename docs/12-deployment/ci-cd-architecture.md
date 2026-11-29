@@ -74,3 +74,5 @@ Run expensive checks on a schedule or pre-release cadence:
 - `artifact-versioning.md`
 - `release-management.md`
 - `docs/11-security/supply-chain-security.md`
+- `docs/15-testing/ci-testing-pipeline.md`
+- `docs/15-testing/security-testing.md`

@@ -15,7 +15,7 @@ A failure domain is the smallest unit whose failure must be contained independen
 | Provider endpoint | Timeouts, overload | Requests using that endpoint | `Unavailable`, `Timeout`, latency | Per-domain breaker, bulkhead, failover | Probe in `HALF_OPEN` |
 | Provider credential | Revoked or misconfigured credential | All traffic using that credential | `AuthenticationFailed` | Mark credential domain unavailable until config change | Administrative rotation and new config version |
 | Model family | Model retired or degraded | Requests for that family | `ModelUnavailable`, quality/latency signals | Model-family breaker and routing exclusion | Catalog/config update |
-| PostgreSQL | Writes or reads fail | Usage, admin, idempotency state | Error rate, connection pool saturation | Fail closed for billing/security state; bounded degraded mode elsewhere | Restore per `docs/15-infrastructure/database-migrations-and-testing.md` |
+| PostgreSQL | Writes or reads fail | Usage, admin, idempotency state | Error rate, connection pool saturation | Fail closed for billing/security state; bounded degraded mode elsewhere | Restore per `docs/16-infrastructure/database-migrations-and-testing.md` |
 | Redis | Rate limit or cache backend unavailable | Shared counters, cross-instance state | Timeout, connection errors | Explicit per-control fail posture, local fallback where allowed | Backend recovery |
 | Configuration snapshot | Watch stalls or invalid update | Future config decisions | Stale snapshot age, validation failure | Keep last valid snapshot | New valid version via `docs/09-configuration-management/` |
 | Telemetry backend | Export failures | Observability only | Export queue depth, dropped records | Bounded async export, drop with counters | Backend recovery |
@@ -88,7 +88,7 @@ Keys are derived from authenticated context and immutable config. They never con
 
 ## 8. Observability
 
-Track domain-scoped metrics with bounded labels: failure rate, normalized reason, breaker state, bulkhead saturation, budget rejection, and config snapshot age. Correlate with traces per `docs/10-observability/distributed-tracing.md` and alert through `docs/16-operations/alerting-strategy.md`.
+Track domain-scoped metrics with bounded labels: failure rate, normalized reason, breaker state, bulkhead saturation, budget rejection, and config snapshot age. Correlate with traces per `docs/10-observability/distributed-tracing.md` and alert through `docs/17-operations/alerting-strategy.md`.
 
 ## 9. Verification
 
@@ -117,6 +117,6 @@ Track domain-scoped metrics with bounded labels: failure rate, normalized reason
 - `docs/10-observability/README.md`
 - `docs/11-security/README.md`
 - `docs/12-deployment/high-availability.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
-- `docs/16-operations/runbook.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
+- `docs/17-operations/runbook.md`
 - `reliability-architecture.md`

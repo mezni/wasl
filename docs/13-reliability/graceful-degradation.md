@@ -93,7 +93,7 @@ Security posture is not an operator-tunable convenience where policy marks it fa
 | `gateway_telemetry_dropped_total` | Bounded telemetry loss |
 | `gateway_local_fallback_total` | Local fallback usage |
 
-Every degraded decision carries a bounded reason and correlation identifier suitable for the runbook in `docs/16-operations/runbook.md`.
+Every degraded decision carries a bounded reason and correlation identifier suitable for the runbook in `docs/17-operations/runbook.md`.
 
 ## 9. Testing and Acceptance
 
@@ -119,6 +119,6 @@ Graceful degradation is accepted when every control has one explicit posture, ev
 - `docs/11-security/foundations/security-architecture.md`
 - `docs/11-security/foundations/secrets-management.md`
 - `docs/12-deployment/health-checks-and-probes.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`
 - `database-resilience.md`
 - `redis-resilience.md`

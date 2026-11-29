@@ -105,7 +105,7 @@ A stream must not switch providers after the first public chunk, even if the new
 
 ## 8. Observability
 
-Record deadline budget at admission, remaining time at each attempt, timeout reason, and cancellation source. Use bounded labels and correlation IDs from `docs/10-observability/request-correlation.md`. Alert on deadline-expiry rate through `docs/16-operations/alerting-strategy.md`.
+Record deadline budget at admission, remaining time at each attempt, timeout reason, and cancellation source. Use bounded labels and correlation IDs from `docs/10-observability/request-correlation.md`. Alert on deadline-expiry rate through `docs/17-operations/alerting-strategy.md`.
 
 ## 9. Verification
 
@@ -134,6 +134,6 @@ Record deadline budget at admission, remaining time at each attempt, timeout rea
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/distributed-tracing.md`
 - `docs/12-deployment/graceful-shutdown-and-stream-draining.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`
 - `retry-policy.md`
 - `provider-failover.md`

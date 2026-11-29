@@ -61,8 +61,9 @@ The central principle is to optimize gateway overhead without confusing gateway 
 | `docs/12-deployment/` | Production topology, scaling, and probes |
 | `docs/13-reliability/` | Timeouts, backpressure, failover, and resilience |
 | `docs/14-performance/` | Authoritative performance and capacity architecture |
-| `docs/15-infrastructure/` | Persistence implementation and migration testing |
-| `docs/16-operations/` | Runbooks and operational dashboards |
+| `docs/15-testing/` | Load, performance regression, and quality-gate verification |
+| `docs/16-infrastructure/` | Persistence implementation and migration testing |
+| `docs/17-operations/` | Runbooks and operational dashboards |
 
 This directory extends the reliability, deployment, and observability architecture already defined elsewhere.
 
@@ -147,4 +148,4 @@ The brief lists ten governance decision IDs and five requested ADR files. The fi
 - `docs/10-observability/README.md`
 - `docs/12-deployment/README.md`
 - `docs/13-reliability/README.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`

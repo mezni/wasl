@@ -141,4 +141,4 @@ Publish bounded runtime signals through `performance-observability.md`: worker u
 - `../10-observability/performance-and-reliability.md`
 - `../12-deployment/README.md`
 - `../13-reliability/cancellation-propagation.md`
-- `../16-operations/runbook.md`
+- `../17-operations/runbook.md`

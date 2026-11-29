@@ -55,4 +55,4 @@ Multiple gateway instances must react to provider failures, tenant load, configu
 - [`../redis-resilience.md`](../redis-resilience.md)
 - [`ADR-024-04: Circuit Breaker`](ADR-024-04-circuit-breaker.md)
 - [`ADR-024-10: Redis Degraded Mode`](ADR-024-10-redis-degraded-mode.md)
-- `docs/15-infrastructure/database-migrations-and-testing.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`

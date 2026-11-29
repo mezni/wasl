@@ -110,8 +110,8 @@ Event `correlation_id` and `causation_id` complement trace context; they do not 
 Detailed design: `docs/10-observability/distributed-tracing.md`.
 
 - `docs/10-observability/distributed-tracing.md`
-- `docs/16-operations/observability-architecture.md`
-- `docs/16-operations/structured-logging.md`
-- `docs/16-operations/metrics-catalog.md`
+- `docs/17-operations/observability-architecture.md`
+- `docs/17-operations/structured-logging.md`
+- `docs/17-operations/metrics-catalog.md`
 - `docs/06-architecture/event-driven-communication.md`
 - `docs/04-api/streaming-and-sse.md`

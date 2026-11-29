@@ -97,7 +97,7 @@ The decision contains bounded identifiers only. It never carries credentials, pr
 
 ## 8. Observability
 
-Record normalized failure reason, from/to domain, gate failures, attempt index, and final outcome. Correlate with `docs/10-observability/distributed-tracing.md`, record metrics in `docs/16-operations/metrics-catalog.md`, and alert on excessive failover rate in `docs/16-operations/alerting-strategy.md`.
+Record normalized failure reason, from/to domain, gate failures, attempt index, and final outcome. Correlate with `docs/10-observability/distributed-tracing.md`, record metrics in `docs/17-operations/metrics-catalog.md`, and alert on excessive failover rate in `docs/17-operations/alerting-strategy.md`.
 
 ## 9. Verification
 
@@ -126,5 +126,5 @@ Record normalized failure reason, from/to domain, gate failures, attempt index, 
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/README.md`
 - `docs/11-security/README.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`
 - `provider-fallback-policy.md`

@@ -22,7 +22,7 @@ Telemetry standards are owned by `docs/10-observability/`; this document defines
 4. Use bounded enum labels only.
 5. Keep streaming metrics separate from non-streaming request metrics.
 6. Keep capacity signals visible before they become incidents.
-7. Link dashboards to `docs/16-operations/` runbooks.
+7. Link dashboards to `docs/17-operations/` runbooks.
 
 ## 4. Dashboard Groups
 
@@ -108,7 +108,7 @@ Rejected:
 gateway_http_requests_total{request_id="...",api_key="...",prompt="...",tenant_id="..."}
 ```
 
-Use traces, sampled logs, and access-controlled analytical storage for per-request investigation. Exemplars must not leak sensitive attributes. See `../10-observability/metrics-strategy.md` and `../16-operations/observability-security.md` where applicable.
+Use traces, sampled logs, and access-controlled analytical storage for per-request investigation. Exemplars must not leak sensitive attributes. See `../10-observability/metrics-strategy.md` and `../17-operations/observability-security.md` where applicable.
 
 ## 6. Alerting
 
@@ -121,7 +121,7 @@ Use traces, sampled logs, and access-controlled analytical storage for per-reque
 | RSS grows monotonically during steady load | Soak window | Trigger leak investigation |
 | Provider cost rate above budget | Rolling period | Review traffic, model mix, and policy |
 
-Alert on symptoms and sustained windows, not single samples. Link each alert to an operational runbook in `../16-operations/`.
+Alert on symptoms and sustained windows, not single samples. Link each alert to an operational runbook in `../17-operations/`.
 
 ## 7. Data Flow
 
@@ -159,4 +159,4 @@ flowchart LR
 - `../10-observability/README.md`
 - `../10-observability/performance-and-reliability.md`
 - `../13-reliability/reliability-observability.md`
-- `../16-operations/metrics-catalog.md`
+- `../17-operations/metrics-catalog.md`

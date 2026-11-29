@@ -246,7 +246,7 @@ The application decides whether to reload, retry, or return a conflict. Do not a
 - `docs/06-architecture/dependency-inversion-and-ports.md`
 - `docs/06-architecture/repository-pattern.md`
 - `docs/06-architecture/persistence-strategy.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
 - `docs/03-domain-modeling/repository-boundaries.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/03-domain-modeling/aggregate-design.md`

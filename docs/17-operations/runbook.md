@@ -237,10 +237,10 @@ Detailed design: `docs/10-observability/alerting-and-incidents.md`.
 Deployment-related investigation: `docs/12-deployment/deployment-observability.md`.
 
 - `docs/10-observability/alerting-and-incidents.md`
-- `docs/16-operations/alerting-strategy.md`
-- `docs/16-operations/slo-sli-error-budget.md`
-- `docs/16-operations/metrics-catalog.md`
-- `docs/16-operations/observability-security.md`
+- `docs/17-operations/alerting-strategy.md`
+- `docs/17-operations/slo-sli-error-budget.md`
+- `docs/17-operations/metrics-catalog.md`
+- `docs/17-operations/observability-security.md`
 - `docs/11-security/foundations/data-protection-and-audit.md`
 - `docs/12-deployment/deployment-observability.md`
 - `docs/12-deployment/graceful-shutdown-and-stream-draining.md`
@@ -250,3 +250,5 @@ Deployment-related investigation: `docs/12-deployment/deployment-observability.m
 - `docs/13-reliability/provider-failover.md`
 - `docs/14-performance/performance-observability.md`
 - `docs/14-performance/profiling-and-diagnostics.md`
+- `docs/15-testing/end-to-end-testing.md`
+- `docs/15-testing/resilience-testing.md`

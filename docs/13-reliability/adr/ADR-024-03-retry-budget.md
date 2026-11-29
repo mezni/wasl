@@ -55,4 +55,4 @@ Even correctly classified retries with jittered backoff can add substantial load
 - [`../load-shedding.md`](../load-shedding.md)
 - [`ADR-024-07: Load Shedding`](ADR-024-07-load-shedding.md)
 - [`ADR-024-11: Distributed Coordination`](ADR-024-11-distributed-coordination.md)
-- `docs/16-operations/alerting-strategy.md`
+- `docs/17-operations/alerting-strategy.md`

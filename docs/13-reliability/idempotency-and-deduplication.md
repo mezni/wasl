@@ -161,7 +161,7 @@ Errors use the standard envelope and stable messages. No raw key, prompt, comple
 - `docs/06-architecture/provider-port-contracts.md`
 - `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `docs/11-security/foundations/data-protection-and-audit.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
-- `docs/16-operations/runbook.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
+- `docs/17-operations/runbook.md`
 - `graceful-degradation.md`
 - `redis-resilience.md`

@@ -129,7 +129,7 @@ pub fn decide_retry(
 | Stream after first public chunk | Not retried | Output already partially delivered |
 | Usage or idempotency write | Retryable with idempotency key | Avoid duplicate records |
 
-Where duplicate execution could have business effects, use `docs/13-reliability/` idempotency design and `docs/15-infrastructure/database-migrations-and-testing.md` for persistence semantics.
+Where duplicate execution could have business effects, use `docs/13-reliability/` idempotency design and `docs/16-infrastructure/database-migrations-and-testing.md` for persistence semantics.
 
 ## 7. Configuration
 
@@ -164,7 +164,7 @@ Configuration is versioned through `docs/09-configuration-management/`. Changes 
 
 ## 9. Observability
 
-Emit one bounded event per retry decision with domain key, attempt index, normalized class, delay, and stop reason. Record metrics in `docs/10-observability/` and `docs/16-operations/metrics-catalog.md`. Never record prompts, completions, credentials, or raw provider error bodies.
+Emit one bounded event per retry decision with domain key, attempt index, normalized class, delay, and stop reason. Record metrics in `docs/10-observability/` and `docs/17-operations/metrics-catalog.md`. Never record prompts, completions, credentials, or raw provider error bodies.
 
 ## 10. Verification
 

@@ -112,7 +112,7 @@ streaming_slots   >= concurrent streams at peak with headroom
 | `gateway_provider_failover_total` | Count policy-approved failovers |
 | `gateway_provider_reserve_used` | Detect consumption of failover reserve |
 
-Metrics use bounded labels and never include credentials, prompt content, or completion content. See `docs/10-observability/provider-monitoring.md` and `docs/16-operations/metrics-catalog.md`.
+Metrics use bounded labels and never include credentials, prompt content, or completion content. See `docs/10-observability/provider-monitoring.md` and `docs/17-operations/metrics-catalog.md`.
 
 ## 9. Acceptance
 

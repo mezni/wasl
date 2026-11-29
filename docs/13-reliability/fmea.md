@@ -4,7 +4,7 @@
 
 Record the highest-risk failure modes for `llm-gateway`, their effects, existing controls, and residual risk.
 
-FMEA supports the architecture in `reliability-architecture.md` and the dependency boundaries in `failure-domain-analysis.md`. It does not replace security threat modeling in `docs/11-security/` or incident analysis in `docs/16-operations/runbook.md`.
+FMEA supports the architecture in `reliability-architecture.md` and the dependency boundaries in `failure-domain-analysis.md`. It does not replace security threat modeling in `docs/11-security/` or incident analysis in `docs/17-operations/runbook.md`.
 
 ## 2. Method
 
@@ -54,7 +54,7 @@ The numeric values are illustrative priorities for review, not measured producti
 |---|---|---|
 | Retry amplification | F-02, F-06 | `retry-policy.md`, `retry-budget.md` |
 | Streaming integrity | F-11 | `provider-failover.md`, `provider-fallback-policy.md`, `docs/04-api/streaming-and-sse.md` |
-| Dependency failure | F-08, F-09, F-10 | `failure-domain-analysis.md`, `docs/09-configuration-management/`, `docs/15-infrastructure/` |
+| Dependency failure | F-08, F-09, F-10 | `failure-domain-analysis.md`, `docs/09-configuration-management/`, `docs/16-infrastructure/` |
 | Capacity and fairness | F-01, F-12, F-14, F-15 | `bulkhead-pattern.md`, `docs/06-architecture/rate-limiting-and-concurrency.md` |
 | Policy bypass | F-16, F-17 | `docs/11-security/`, `provider-failover.md` |
 
@@ -83,7 +83,7 @@ Security-relevant FMEA rows use severity 5 by default. Authentication, authoriza
 | Load | F-12 and F-15 produce bounded latency and standardized errors |
 | Chaos | Dependency outages match predicted blast radius from `failure-domain-analysis.md` |
 
-Each control must have an observable signal in `docs/10-observability/` and an operator response in `docs/16-operations/alerting-strategy.md`.
+Each control must have an observable signal in `docs/10-observability/` and an operator response in `docs/17-operations/alerting-strategy.md`.
 
 ## 8. Decision
 
@@ -103,4 +103,4 @@ Each control must have an observable signal in `docs/10-observability/` and an o
 - `bulkhead-pattern.md`
 - `docs/04-api/error-responses.md`
 - `docs/11-security/README.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`

@@ -100,3 +100,4 @@ Never use production credentials in CI.
 - `docs/04-api/streaming-and-sse.md`
 - `docs/04-api/versioning-and-compatibility.md`
 - `docs/04-api/error-responses.md`
+- `docs/15-testing/api-contract-testing.md`

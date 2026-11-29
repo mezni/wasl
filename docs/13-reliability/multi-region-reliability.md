@@ -99,7 +99,7 @@ Lag is an operational SLI, not a hidden implementation detail. See `docs/09-conf
 5. Preserve usage records across failover; do not rebuild them from guesses.
 6. Keep per-tenant cost reporting in authorized analytical storage, not Prometheus labels.
 
-See `docs/16-operations/llm-usage-and-cost-monitoring.md`.
+See `docs/17-operations/llm-usage-and-cost-monitoring.md`.
 
 ## 9. Global Quotas
 
@@ -201,8 +201,8 @@ Labels are bounded enums and region names. Never add request identifiers, raw te
 - `docs/11-security/README.md`
 - `docs/12-deployment/disaster-recovery.md`
 - `docs/12-deployment/high-availability.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
-- `docs/16-operations/runbook.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
+- `docs/17-operations/runbook.md`
 - `configuration-recovery.md`
 - `distributed-coordination.md`
 - `reliability-sli-slo.md`

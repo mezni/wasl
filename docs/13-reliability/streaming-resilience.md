@@ -156,6 +156,6 @@ Streaming resilience is accepted when every stream has bounded buffers, bounded 
 - `docs/10-observability/metrics-strategy.md`
 - `docs/11-security/foundations/data-protection-and-audit.md`
 - `docs/12-deployment/graceful-shutdown-and-stream-draining.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`
 - `cancellation-propagation.md`
 - `concurrency-management.md`

@@ -56,4 +56,4 @@ Reliability designs are assumptions until they are exercised under failure. Unit
 - [`../reliability-sli-slo.md`](../reliability-sli-slo.md)
 - [`ADR-024-04: Circuit Breaker`](ADR-024-04-circuit-breaker.md)
 - [`ADR-024-10: Redis Degraded Mode`](ADR-024-10-redis-degraded-mode.md)
-- `docs/16-operations/alerting-strategy.md`
+- `docs/17-operations/alerting-strategy.md`

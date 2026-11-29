@@ -163,7 +163,7 @@ if observed_fence < lease.fence {
 - `docs/10-observability/circuit-breaker-monitoring.md`
 - `docs/11-security/README.md`
 - `docs/12-deployment/high-availability.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
-- `docs/16-operations/runbook.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
+- `docs/17-operations/runbook.md`
 - `configuration-recovery.md`
 - `multi-region-reliability.md`

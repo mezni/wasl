@@ -141,4 +141,4 @@ Trace sampling strategy is defined in `performance-and-reliability.md`. Metrics 
 - `request-correlation.md`
 - `opentelemetry-rust.md`
 - `llm-observability.md`
-- `docs/16-operations/distributed-tracing.md`
+- `docs/17-operations/distributed-tracing.md`

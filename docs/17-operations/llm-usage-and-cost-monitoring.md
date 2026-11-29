@@ -101,7 +101,7 @@ Dashboard read models are not sources of truth for authorization or hard budget 
 
 Cost anomalies should be alertable, for example when spend exceeds a budget threshold. Alerting uses usage records and budget status, not raw Prometheus labels.
 
-See `docs/16-operations/alerting-strategy.md`.
+See `docs/17-operations/alerting-strategy.md`.
 
 ## 9. Decisions
 
@@ -116,8 +116,8 @@ Detailed design: `docs/10-observability/token-and-cost-tracking.md`.
 
 - `docs/10-observability/token-and-cost-tracking.md`
 - `docs/10-observability/telemetry-data-architecture.md`
-- `docs/16-operations/metrics-catalog.md`
-- `docs/16-operations/observability-architecture.md`
+- `docs/17-operations/metrics-catalog.md`
+- `docs/17-operations/observability-architecture.md`
 - `docs/06-architecture/provider-port-contracts.md`
 - `docs/06-architecture/persistence-strategy.md`
 - `docs/01-discovery/business-processes/usage-and-cost-management.md`

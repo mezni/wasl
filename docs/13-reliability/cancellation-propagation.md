@@ -148,5 +148,5 @@ Cancellation propagation is accepted when no canceled request retains a permit, 
 - `docs/10-observability/request-correlation.md`
 - `docs/11-security/foundations/data-protection-and-audit.md`
 - `docs/12-deployment/graceful-shutdown-and-stream-draining.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`
 - `streaming-resilience.md`

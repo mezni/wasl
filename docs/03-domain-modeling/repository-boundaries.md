@@ -176,6 +176,6 @@ These should be decided when designing the application layer and persistence arc
 - `docs/06-architecture/repository-pattern.md`
 - `docs/06-architecture/persistence-strategy.md`
 - `docs/06-architecture/transaction-management.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
 - `docs/05-application/application-layer.md`
 - `docs/03-domain-modeling/aggregate-design.md`

@@ -161,4 +161,4 @@ Use bounded labels such as provider family and failure domain class. Never label
 - `../09-configuration-management/configuration-snapshots.md`
 - `../10-observability/provider-monitoring.md`
 - `../13-reliability/circuit-breaker-architecture.md`
-- `../15-infrastructure/database-migrations-and-testing.md`
+- `../16-infrastructure/database-migrations-and-testing.md`

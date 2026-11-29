@@ -150,7 +150,7 @@ Redis resilience is accepted when every key has a declared role, every role has 
 - `docs/10-observability/metrics-strategy.md`
 - `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `docs/12-deployment/high-availability.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
-- `docs/16-operations/runbook.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
+- `docs/17-operations/runbook.md`
 - `graceful-degradation.md`
 - `idempotency-and-deduplication.md`

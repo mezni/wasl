@@ -138,4 +138,4 @@ Commands are examples only. Record profiles in isolated environments with synthe
 - `regression-testing.md`
 - `../10-observability/distributed-tracing.md`
 - `../13-reliability/concurrency-management.md`
-- `../16-operations/runbook.md`
+- `../17-operations/runbook.md`

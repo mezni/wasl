@@ -112,7 +112,7 @@ Budget exhaustion is fail-closed for retries. It never causes a bypass of author
 | Retry cause distribution | Identify dominant failure class |
 | Failover debit count | Detect excessive routing churn |
 
-Correlate with traces in `docs/10-observability/distributed-tracing.md` and alert via `docs/16-operations/alerting-strategy.md`. Do not label metrics with tenant secrets, API keys, prompts, completions, or raw provider error bodies.
+Correlate with traces in `docs/10-observability/distributed-tracing.md` and alert via `docs/17-operations/alerting-strategy.md`. Do not label metrics with tenant secrets, API keys, prompts, completions, or raw provider error bodies.
 
 ## 9. Verification
 
@@ -139,7 +139,7 @@ Correlate with traces in `docs/10-observability/distributed-tracing.md` and aler
 - `docs/06-architecture/rate-limiting-and-concurrency.md`
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/README.md`
-- `docs/16-operations/metrics-catalog.md`
+- `docs/17-operations/metrics-catalog.md`
 - `timeout-and-deadline-management.md`
 - `retry-policy.md`
 - `circuit-breaker-architecture.md`

@@ -100,7 +100,7 @@ gateway_overhead        = observed_latency - mock_provider_latency - estimated_n
 3. Compare streaming and non-streaming runs with identical payloads and arrival rates.
 4. Attribute 429 and 503 responses to their owning limit using the metrics in `backpressure-and-queues.md`.
 5. Report p50, p95, and p99; include active streams, buffered bytes, pool waits, and queue depth.
-6. Correlate test windows with gateway metrics using `docs/16-operations/metrics-catalog.md`.
+6. Correlate test windows with gateway metrics using `docs/17-operations/metrics-catalog.md`.
 
 ## 7. Quota Measurement Mistakes
 
@@ -123,6 +123,8 @@ Load testing is accepted when scenarios cover streaming and non-streaming traffi
 - `docs/10-observability/performance-and-reliability.md`
 - `docs/12-deployment/capacity-planning.md`
 - `docs/13-reliability/load-shedding.md`
+- `docs/15-testing/testing-strategy.md`
+- `docs/15-testing/coverage-and-quality-metrics.md`
 - `benchmarking-strategy.md`
 - `capacity-planning.md`
 - `provider-concurrency.md`

@@ -119,7 +119,7 @@ Values are illustrative and require versioned configuration through `docs/09-con
 
 ## 9. Observability
 
-Track permit usage, acquire wait time, timeout rejections, queue depth, and cancellation releases with bounded labels. Use `docs/10-observability/`, `docs/16-operations/metrics-catalog.md`, and `docs/16-operations/alerting-strategy.md`. Never label with credentials, prompts, completions, or raw provider error bodies.
+Track permit usage, acquire wait time, timeout rejections, queue depth, and cancellation releases with bounded labels. Use `docs/10-observability/`, `docs/17-operations/metrics-catalog.md`, and `docs/17-operations/alerting-strategy.md`. Never label with credentials, prompts, completions, or raw provider error bodies.
 
 ## 10. Verification
 
@@ -149,5 +149,5 @@ Track permit usage, acquire wait time, timeout rejections, queue depth, and canc
 - `docs/10-observability/README.md`
 - `docs/11-security/README.md`
 - `docs/12-deployment/capacity-planning.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`
 - `failure-domain-analysis.md`

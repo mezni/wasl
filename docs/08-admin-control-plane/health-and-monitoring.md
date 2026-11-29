@@ -26,7 +26,7 @@ Admin views expose:
 5. Redis connectivity.
 6. Queue and outbox processing.
 
-These views consume existing operational telemetry under `docs/16-operations/`.
+These views consume existing operational telemetry under `docs/17-operations/`.
 
 ## 4. Provider Health
 
@@ -79,7 +79,7 @@ The public gateway also exposes `/health/live`, `/health/ready`, and `/metrics` 
 
 ## 8. Alerting Boundary
 
-Admin health views are diagnostic. Production alerting uses `docs/16-operations/alerting-strategy.md` and `docs/16-operations/slo-sli-error-budget.md`.
+Admin health views are diagnostic. Production alerting uses `docs/17-operations/alerting-strategy.md` and `docs/17-operations/slo-sli-error-budget.md`.
 
 1. Control-plane outages alert operators without failing inference.
 2. Configuration publication failures alert immediately.
@@ -111,8 +111,8 @@ Detailed design: `docs/10-observability/admin-dashboard-integration.md`.
 - `docs/10-observability/admin-dashboard-integration.md`
 - `docs/10-observability/provider-monitoring.md`
 - `docs/10-observability/circuit-breaker-monitoring.md`
-- `docs/16-operations/observability-architecture.md`
-- `docs/16-operations/metrics-catalog.md`
-- `docs/16-operations/alerting-strategy.md`
+- `docs/17-operations/observability-architecture.md`
+- `docs/17-operations/metrics-catalog.md`
+- `docs/17-operations/alerting-strategy.md`
 - `provider-and-model-management.md`
 - `configuration-publication.md`

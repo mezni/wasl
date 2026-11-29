@@ -161,3 +161,5 @@ Testcontainers can be introduced when local and CI environments need isolated Po
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/12-deployment/database-migration-strategy.md`
 - `docs/13-reliability/database-resilience.md`
+- `docs/15-testing/postgres-testing.md`
+- `docs/15-testing/redis-testing.md`

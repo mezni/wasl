@@ -133,5 +133,5 @@ Backpressure is accepted when every queue has a fixed bound, every wait has a de
 - `docs/10-observability/performance-and-reliability.md`
 - `docs/11-security/rate-limiting-and-abuse-prevention.md`
 - `docs/12-deployment/capacity-planning.md`
-- `docs/16-operations/metrics-catalog.md`
+- `docs/17-operations/metrics-catalog.md`
 - `load-shedding.md`

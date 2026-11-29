@@ -70,7 +70,7 @@ let pool = PgPoolOptions::new()
 5. Do not replace async pool calls with blocking calls under load.
 6. Size pools from `capacity-planning.md`, not from transient saturation.
 
-See `database-performance.md` and `../15-infrastructure/database-migrations-and-testing.md`.
+See `database-performance.md` and `../16-infrastructure/database-migrations-and-testing.md`.
 
 ## 6. Task Scheduling and Fairness
 
@@ -133,4 +133,4 @@ All spawned tasks have an owner, deadline, and terminal path. Unbounded fan-out 
 - `../09-configuration-management/configuration-snapshots.md`
 - `../10-observability/performance-and-reliability.md`
 - `../13-reliability/cancellation-propagation.md`
-- `../15-infrastructure/database-migrations-and-testing.md`
+- `../16-infrastructure/database-migrations-and-testing.md`

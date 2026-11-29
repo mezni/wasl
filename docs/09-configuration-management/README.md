@@ -108,8 +108,9 @@ Security design: `docs/11-security/secure-configuration-management.md`.
 - `docs/08-admin-control-plane/configuration-publication.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/06-architecture/persistence-strategy.md`
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`
 - `docs/12-deployment/environment-configuration.md`
 - `docs/12-deployment/adr/ADR-023-07-environment-configuration.md`
 - `docs/13-reliability/configuration-recovery.md`
 - `docs/13-reliability/distributed-coordination.md`
+- `docs/15-testing/configuration-testing.md`

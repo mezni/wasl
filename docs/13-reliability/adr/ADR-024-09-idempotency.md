@@ -55,4 +55,4 @@ Clients, gateways, and providers can lose acknowledgements after work has starte
 - [`../graceful-degradation.md`](../graceful-degradation.md)
 - [`ADR-024-02: Retry Policy`](ADR-024-02-retry-policy.md)
 - [`ADR-024-10: Redis Degraded Mode`](ADR-024-10-redis-degraded-mode.md)
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`

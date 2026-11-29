@@ -125,4 +125,4 @@ flowchart LR
 - `../10-observability/metrics-strategy.md`
 - `../12-deployment/graceful-shutdown-and-stream-draining.md`
 - `../13-reliability/chaos-engineering.md`
-- `../16-operations/runbook.md`
+- `../17-operations/runbook.md`

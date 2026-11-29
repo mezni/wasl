@@ -158,3 +158,6 @@ This directory extends `docs/11-security/foundations/`; it does not replace oper
 - `docs/11-security/container-and-infrastructure-security.md`
 - `docs/13-reliability/reliability-architecture.md`
 - `docs/13-reliability/graceful-degradation.md`
+- `docs/15-testing/security-testing.md`
+- `docs/15-testing/authentication-and-rbac-testing.md`
+- `docs/15-testing/multi-tenant-isolation-testing.md`

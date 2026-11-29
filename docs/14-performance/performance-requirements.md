@@ -55,7 +55,7 @@ Targets are reported by operation class, provider family, and streaming flag usi
 3. Provider SLOs use `provider.execution.duration`, TTFT, and inter-token latency reported by route class.
 4. Queue wait has its own budget because admission delay appears before provider execution.
 5. Streaming SLOs separate TTFT, inter-token latency, and total stream duration.
-6. Error budgets follow `../16-operations/slo-sli-error-budget.md`; overload rejection is measured but not hidden as success.
+6. Error budgets follow `../17-operations/slo-sli-error-budget.md`; overload rejection is measured but not hidden as success.
 7. Load shedding and timeouts follow `../13-reliability/README.md` and never bypass authentication or quota policy.
 
 ## 5. Requirements by Operation
@@ -119,5 +119,5 @@ Decision records are indexed in `README.md` and `adr/`.
 - `../10-observability/performance-and-reliability.md`
 - `../12-deployment/README.md`
 - `../13-reliability/README.md`
-- `../15-infrastructure/database-migrations-and-testing.md`
-- `../16-operations/slo-sli-error-budget.md`
+- `../16-infrastructure/database-migrations-and-testing.md`
+- `../17-operations/slo-sli-error-budget.md`

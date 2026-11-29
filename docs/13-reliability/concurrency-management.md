@@ -170,7 +170,7 @@ Concurrency management is accepted when every operation has a bounded ownership 
 - `docs/10-observability/metrics-strategy.md`
 - `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `docs/12-deployment/capacity-planning.md`
-- `docs/15-infrastructure/database-migrations-and-testing.md`
-- `docs/16-operations/runbook.md`
+- `docs/16-infrastructure/database-migrations-and-testing.md`
+- `docs/17-operations/runbook.md`
 - `backpressure.md`
 - `streaming-resilience.md`

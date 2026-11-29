@@ -56,4 +56,4 @@ Redis may back shared idempotency records, rate counters, caches, health signals
 - [`../distributed-coordination.md`](../distributed-coordination.md)
 - [`ADR-024-09: Idempotency`](ADR-024-09-idempotency.md)
 - [`ADR-024-11: Distributed Coordination`](ADR-024-11-distributed-coordination.md)
-- `docs/16-operations/runbook.md`
+- `docs/17-operations/runbook.md`

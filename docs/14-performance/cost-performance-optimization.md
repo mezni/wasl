@@ -125,4 +125,4 @@ flowchart LR
 - `regression-testing.md`
 - `../10-observability/token-and-cost-tracking.md`
 - `../12-deployment/capacity-planning.md`
-- `../16-operations/llm-usage-and-cost-monitoring.md`
+- `../17-operations/llm-usage-and-cost-monitoring.md`

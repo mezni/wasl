@@ -162,4 +162,5 @@ The adapter classifies the failure. Routing or the application decides whether t
 - `docs/06-architecture/provider-streaming.md`
 - `docs/06-architecture/dependency-inversion-and-ports.md`
 - `docs/05-application/use-cases.md`
+- `docs/15-testing/provider-adapter-testing.md`
 - `docs/03-domain-modeling/inference-domain-model.md`
