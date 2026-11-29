@@ -232,3 +232,5 @@ crates/
 - `docs/13-reliability/circuit-breaker-architecture.md`
 - `docs/13-reliability/provider-failover.md`
 - `docs/13-reliability/provider-fallback-policy.md`
+- `docs/14-performance/http-connection-pooling.md`
+- `docs/14-performance/provider-concurrency.md`

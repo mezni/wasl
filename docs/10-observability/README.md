@@ -140,3 +140,4 @@ The brief lists ten governance decision IDs and five requested ADR files. The fi
 - `docs/12-deployment/deployment-observability.md`
 - `docs/13-reliability/reliability-observability.md`
 - `docs/13-reliability/reliability-sli-slo.md`
+- `docs/14-performance/performance-observability.md`

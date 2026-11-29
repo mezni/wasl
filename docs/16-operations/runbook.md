@@ -248,3 +248,5 @@ Deployment-related investigation: `docs/12-deployment/deployment-observability.m
 - `docs/13-reliability/reliability-observability.md`
 - `docs/13-reliability/graceful-degradation.md`
 - `docs/13-reliability/provider-failover.md`
+- `docs/14-performance/performance-observability.md`
+- `docs/14-performance/profiling-and-diagnostics.md`

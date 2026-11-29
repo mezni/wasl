@@ -70,6 +70,7 @@ The design covers:
 | `docs/11-security/` | Security architecture |
 | `docs/12-deployment/` | Authoritative deployment architecture |
 | `docs/13-reliability/` | Failure behavior and resilience architecture |
+| `docs/14-performance/` | Performance and capacity architecture |
 | `docs/15-infrastructure/` | Runtime infrastructure concerns |
 | `docs/16-operations/` | Operational runbooks |
 
@@ -146,5 +147,7 @@ The design covers:
 - `docs/11-security/README.md`
 - `docs/13-reliability/README.md`
 - `docs/13-reliability/reliability-architecture.md`
+- `docs/14-performance/README.md`
+- `docs/14-performance/capacity-planning.md`
 - `docs/15-infrastructure/database-migrations-and-testing.md`
 - `docs/16-operations/runbook.md`

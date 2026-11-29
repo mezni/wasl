@@ -64,6 +64,7 @@ The gateway must fail predictably under partial failure, resource exhaustion, pr
 | `docs/11-security/` | Authentication, authorization, tenant isolation, abuse prevention |
 | `docs/12-deployment/` | Health checks, scaling, HA, and shutdown behavior |
 | `docs/13-reliability/` | Authoritative resilience and fault-tolerance architecture |
+| `docs/14-performance/` | Performance, capacity, and saturation behavior |
 | `docs/15-infrastructure/` | Database migration and persistence testing |
 | `docs/16-operations/` | Runbooks and operational monitoring |
 
@@ -156,4 +157,7 @@ This directory extends the routing, observability, security, and deployment arch
 - `docs/10-observability/README.md`
 - `docs/11-security/README.md`
 - `docs/12-deployment/README.md`
+- `docs/14-performance/README.md`
+- `docs/14-performance/backpressure-and-queues.md`
+- `docs/14-performance/capacity-planning.md`
 - `docs/16-operations/runbook.md`
