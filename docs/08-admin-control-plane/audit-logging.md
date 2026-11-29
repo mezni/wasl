@@ -53,7 +53,7 @@ Define the append-only audit trail for sensitive administrative operations.
 
 Audit records are a dedicated security trail. Operational logs are for diagnosis and may be sampled. Important audit events are never silently sampled.
 
-Use `AuditRecord` from `docs/security/data-protection-and-audit.md` as the canonical structure.
+Use `AuditRecord` from `docs/11-security/foundations/data-protection-and-audit.md` as the canonical structure.
 
 ## 6. API Mapping
 
@@ -107,7 +107,7 @@ Allowed metadata examples:
 
 ## 11. Related Documents
 
-- `docs/security/data-protection-and-audit.md`
-- `docs/operations/observability-security.md`
+- `docs/11-security/foundations/data-protection-and-audit.md`
+- `docs/13-operations/observability-security.md`
 - `authentication-and-sessions.md`
 - `rbac-and-permissions.md`

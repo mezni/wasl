@@ -92,4 +92,4 @@ A hostname allowlist alone is insufficient because DNS resolution can return a p
 
 - `network-security.md`
 - `input-validation.md`
-- `docs/architecture/provider-integration-architecture.md`
+- `docs/06-architecture/provider-integration-architecture.md`

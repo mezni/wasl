@@ -125,7 +125,7 @@ Where supported, attach exemplars linking histogram observations to trace IDs. E
 
 ## 13. Related Documents
 
-- `docs/operations/metrics-catalog.md`
+- `docs/13-operations/metrics-catalog.md`
 - `llm-observability.md`
 - `provider-monitoring.md`
 - `performance-and-reliability.md`

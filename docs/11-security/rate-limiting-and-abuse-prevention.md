@@ -75,5 +75,5 @@ Labels remain low-cardinality.
 ## 9. Related Documents
 
 - `security-principles.md`
-- `docs/architecture/rate-limiting-and-concurrency.md`
+- `docs/06-architecture/rate-limiting-and-concurrency.md`
 - `docs/10-observability/metrics-strategy.md`

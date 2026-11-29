@@ -110,4 +110,4 @@ Operators must be able to:
 - `configuration-publication.md`
 - `configuration-synchronization.md`
 - `configuration-rollback.md`
-- `docs/operations/runbook.md`
+- `docs/13-operations/runbook.md`

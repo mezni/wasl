@@ -141,4 +141,4 @@ CREATE INDEX idx_tenant_api_keys_tenant
 
 - `authentication-architecture.md`
 - `secrets-management.md`
-- `docs/security/api-key-management.md`
+- `docs/11-security/foundations/api-key-management.md`

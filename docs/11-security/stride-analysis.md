@@ -83,4 +83,4 @@ Systematically identify threats using Spoofing, Tampering, Repudiation, Informat
 - `threat-model.md`
 - `prompt-injection-boundaries.md`
 - `rate-limiting-and-abuse-prevention.md`
-- `docs/security/threat-model.md`
+- `docs/11-security/foundations/threat-model.md`

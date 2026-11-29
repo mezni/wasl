@@ -51,12 +51,12 @@ The gateway must provide visibility into:
 
 | Existing area | Role |
 |---|---|
-| `docs/operations/` | Operational runbooks and concise monitoring reference |
+| `docs/13-operations/` | Operational runbooks and concise monitoring reference |
 | `docs/08-admin-control-plane/` | Control-plane endpoints and admin application structure |
 | `docs/09-configuration-management/` | Versioned configuration and applied-version status |
 | `docs/10-observability/` | Authoritative detailed observability architecture |
 
-This directory extends, rather than replaces, `docs/operations/`.
+This directory extends, rather than replaces, `docs/13-operations/`.
 
 ## 4. Canonical Principles
 
@@ -131,8 +131,8 @@ The brief lists ten governance decision IDs and five requested ADR files. The fi
 
 ## 8. Related Documents
 
-- `docs/operations/observability-architecture.md`
-- `docs/operations/metrics-catalog.md`
-- `docs/operations/runbook.md`
+- `docs/13-operations/observability-architecture.md`
+- `docs/13-operations/metrics-catalog.md`
+- `docs/13-operations/runbook.md`
 - `docs/08-admin-control-plane/health-and-monitoring.md`
 - `docs/09-configuration-management/configuration-snapshots.md`

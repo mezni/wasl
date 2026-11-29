@@ -117,4 +117,4 @@ Credentials -> Authentication -> AuthenticatedIdentity
 - `security-principles.md`
 - `trust-boundaries.md`
 - `authentication-architecture.md`
-- `docs/security/security-architecture.md`
+- `docs/11-security/foundations/security-architecture.md`

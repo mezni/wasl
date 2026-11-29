@@ -122,7 +122,7 @@ Audit records never contain tokens or credentials.
 
 ## 12. Related Documents
 
-- `docs/security/security-architecture.md`
-- `docs/security/authorization-and-tenant-isolation.md`
+- `docs/11-security/foundations/security-architecture.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `rbac-and-permissions.md`
 - `audit-logging.md`

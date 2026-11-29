@@ -53,13 +53,13 @@ Security must be enforced across the full request lifecycle:
 
 | Existing area | Role |
 |---|---|
-| `docs/security/` | Existing security design and implementation guidance |
+| `docs/11-security/foundations/` | Existing security design and implementation guidance |
 | `docs/08-admin-control-plane/` | Admin API and application architecture |
 | `docs/09-configuration-management/` | Configuration versioning and publication |
 | `docs/10-observability/` | Telemetry, redaction, and investigation |
 | `docs/11-security/` | Authoritative detailed security architecture |
 
-This directory extends `docs/security/`; it does not replace operational guidance already recorded there.
+This directory extends `docs/11-security/foundations/`; it does not replace operational guidance already recorded there.
 
 ## 4. Architecture Invariants
 
@@ -148,8 +148,8 @@ This directory extends `docs/security/`; it does not replace operational guidanc
 
 ## 9. Related Documents
 
-- `docs/security/security-architecture.md`
-- `docs/security/threat-model.md`
+- `docs/11-security/foundations/security-architecture.md`
+- `docs/11-security/foundations/threat-model.md`
 - `docs/08-admin-control-plane/rbac-and-permissions.md`
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/README.md`

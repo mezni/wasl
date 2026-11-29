@@ -96,7 +96,7 @@ Never include secret values, authorization headers, raw provider error bodies, o
 
 ## 9. SecretStore Port
 
-Use the existing port defined in `docs/security/secrets-management.md`. The domain depends on the port, not Vault, AWS Secrets Manager, Azure Key Vault, or Google Secret Manager.
+Use the existing port defined in `docs/11-security/foundations/secrets-management.md`. The domain depends on the port, not Vault, AWS Secrets Manager, Azure Key Vault, or Google Secret Manager.
 
 Local development may use environment-injected secrets behind the same port. Production uses a managed secrets manager or Vault.
 
@@ -121,7 +121,7 @@ Local development may use environment-injected secrets behind the same port. Pro
 
 ## 12. Related Documents
 
-- `docs/security/secrets-management.md`
-- `docs/security/data-protection-and-audit.md`
+- `docs/11-security/foundations/secrets-management.md`
+- `docs/11-security/foundations/data-protection-and-audit.md`
 - `provider-and-model-management.md`
 - `audit-logging.md`

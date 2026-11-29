@@ -145,7 +145,7 @@ Detailed design: `docs/11-security/authorization-and-rbac.md`.
 
 - `docs/11-security/authorization-and-rbac.md`
 - `docs/11-security/admin-authentication.md`
-- `docs/security/authorization-and-tenant-isolation.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `authentication-and-sessions.md`
 - `organization-and-tenant-management.md`
 - `audit-logging.md`

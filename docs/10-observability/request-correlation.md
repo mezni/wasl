@@ -108,4 +108,4 @@ Operators can search by request ID or trace ID in the admin Observability module
 - `distributed-tracing.md`
 - `structured-logging.md`
 - `admin-dashboard-integration.md`
-- `docs/api/error-responses.md`
+- `docs/04-api/error-responses.md`

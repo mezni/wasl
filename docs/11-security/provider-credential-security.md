@@ -99,4 +99,4 @@ Creating a provider credential and publishing a production routing change should
 
 - `secrets-management.md`
 - `encryption-and-key-management.md`
-- `docs/security/secrets-management.md`
+- `docs/11-security/foundations/secrets-management.md`

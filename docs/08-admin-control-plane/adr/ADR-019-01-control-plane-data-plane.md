@@ -45,4 +45,4 @@ Negative:
 - `../admin-architecture.md`
 - `../configuration-publication.md`
 - `../deployment-architecture.md`
-- `docs/api/api-architecture.md`
+- `docs/04-api/api-architecture.md`

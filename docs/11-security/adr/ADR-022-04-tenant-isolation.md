@@ -50,4 +50,4 @@ Shared tables improve operability but require disciplined query scoping and defe
 ## 7. Related Documents
 
 - `docs/11-security/tenant-isolation.md`
-- `docs/security/authorization-and-tenant-isolation.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`

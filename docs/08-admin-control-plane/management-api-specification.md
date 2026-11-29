@@ -18,7 +18,7 @@ The earlier draft form `/api/admin/v1` is not canonical. All documented paths be
 | Scoping | Organization and tenant scope required where applicable |
 | Versioning | `/admin/v1`; additive compatible fields within `v1`; breaking changes in `/admin/v2` |
 | Validation | Serde + validator on all inputs |
-| Errors | Reuse `docs/api/error-responses.md` codes and envelope |
+| Errors | Reuse `docs/04-api/error-responses.md` codes and envelope |
 | Audit | Every sensitive write emits an audit event |
 | Documentation | OpenAPI generated from Axum route definitions |
 | Secrets | Never return stored secret values |
@@ -180,8 +180,8 @@ Generated key material is returned only in the create response and is never stor
 
 ## 15. Related Documents
 
-- `docs/api/api-architecture.md`
-- `docs/api/error-responses.md`
-- `docs/api/api-contract-testing.md`
+- `docs/04-api/api-architecture.md`
+- `docs/04-api/error-responses.md`
+- `docs/04-api/api-contract-testing.md`
 - `rbac-and-permissions.md`
 - `configuration-publication.md`

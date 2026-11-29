@@ -107,5 +107,5 @@ A tenant ID in a URL is a resource selector, not proof of authorization. Every a
 ## 12. Related Documents
 
 - `authorization-and-rbac.md`
-- `docs/security/authorization-and-tenant-isolation.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `docs/10-observability/tenant-observability.md`

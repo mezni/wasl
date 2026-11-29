@@ -126,7 +126,7 @@ Earlier discovery documents use `Project` as the sub-scope of an Organization. T
 
 ## 12. Related Documents
 
-- `docs/security/authorization-and-tenant-isolation.md`
-- `docs/architecture/persistence-strategy.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`
+- `docs/06-architecture/persistence-strategy.md`
 - `rbac-and-permissions.md`
 - `audit-logging.md`

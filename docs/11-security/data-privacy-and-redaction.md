@@ -80,4 +80,4 @@ Exact periods remain policy decisions. Direction:
 
 - `data-classification.md`
 - `docs/10-observability/telemetry-data-architecture.md`
-- `docs/security/data-protection-and-audit.md`
+- `docs/11-security/foundations/data-protection-and-audit.md`

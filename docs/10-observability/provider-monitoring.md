@@ -100,4 +100,4 @@ Provider operations carry request ID, trace ID, provider, model, and error categ
 - `distributed-tracing.md`
 - `circuit-breaker-monitoring.md`
 - `alerting-and-incidents.md`
-- `docs/architecture/provider-error-mapping.md`
+- `docs/06-architecture/provider-error-mapping.md`

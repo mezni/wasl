@@ -77,4 +77,4 @@ Sensitive workflows should require distinct permissions:
 - `security-architecture.md`
 - `authorization-and-rbac.md`
 - `data-privacy-and-redaction.md`
-- `docs/security/security-architecture.md`
+- `docs/11-security/foundations/security-architecture.md`

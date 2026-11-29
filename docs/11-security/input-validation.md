@@ -75,4 +75,4 @@ All external input is untrusted.
 
 - `ssrf-protection.md`
 - `secure-configuration-management.md`
-- `docs/api/chat-completions-api.md`
+- `docs/04-api/chat-completions-api.md`

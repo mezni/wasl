@@ -93,4 +93,4 @@ Provider-caused failures count when the gateway cannot complete the logical requ
 - `metrics-strategy.md`
 - `alerting-and-incidents.md`
 - `performance-and-reliability.md`
-- `docs/operations/slo-sli-error-budget.md`
+- `docs/13-operations/slo-sli-error-budget.md`

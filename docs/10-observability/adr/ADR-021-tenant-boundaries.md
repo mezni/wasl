@@ -50,4 +50,4 @@ Enforce tenant boundaries in the backend:
 
 - `docs/10-observability/tenant-observability.md`
 - `docs/10-observability/admin-dashboard-integration.md`
-- `docs/security/authorization-and-tenant-isolation.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`

@@ -197,7 +197,7 @@ Possible strategies:
 
 Do not use eventual consistency for a safety-critical admission or budget decision without an explicit enforcement strategy.
 
-Transaction ownership and multi-transaction workflows are defined in `docs/architecture/transaction-management.md`. Aggregate-to-table mapping is defined in `docs/architecture/persistence-strategy.md`.
+Transaction ownership and multi-transaction workflows are defined in `docs/06-architecture/transaction-management.md`. Aggregate-to-table mapping is defined in `docs/06-architecture/persistence-strategy.md`.
 
 ## 7. Routing Decision
 

@@ -46,5 +46,5 @@ Negative:
 ## Related
 
 - `../authentication-and-sessions.md`
-- `docs/security/security-architecture.md`
-- `docs/security/authorization-and-tenant-isolation.md`
+- `docs/11-security/foundations/security-architecture.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`

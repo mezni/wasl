@@ -44,5 +44,5 @@ Negative:
 ## Related
 
 - `../audit-logging.md`
-- `docs/security/data-protection-and-audit.md`
-- `docs/operations/observability-security.md`
+- `docs/11-security/foundations/data-protection-and-audit.md`
+- `docs/13-operations/observability-security.md`

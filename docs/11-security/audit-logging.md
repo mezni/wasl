@@ -91,5 +91,5 @@ Ordinary application logs are not the sole audit record.
 ## 9. Related Documents
 
 - `docs/10-observability/README.md`
-- `docs/security/data-protection-and-audit.md`
+- `docs/11-security/foundations/data-protection-and-audit.md`
 - `secure-configuration-management.md`

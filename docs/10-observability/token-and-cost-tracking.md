@@ -100,5 +100,5 @@ Usage records must not contain prompts, completions, credentials, or raw provide
 
 - `llm-observability.md`
 - `telemetry-data-architecture.md`
-- `docs/operations/llm-usage-and-cost-monitoring.md`
+- `docs/13-operations/llm-usage-and-cost-monitoring.md`
 - `docs/08-admin-control-plane/usage-and-analytics.md`

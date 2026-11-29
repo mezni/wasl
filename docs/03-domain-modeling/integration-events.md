@@ -6,7 +6,7 @@ Define the event contracts used to communicate committed business facts between 
 
 Integration events communicate business facts across context boundaries. They must not expose internal aggregate implementations or infrastructure types.
 
-Domain event concepts, naming, and in-context dispatch are defined in `docs/domain/domain-events.md`.
+Domain event concepts, naming, and in-context dispatch are defined in `docs/07-domain/domain-events.md`.
 
 ## 2. Design Principles
 
@@ -196,7 +196,7 @@ Example payload:
 }
 ```
 
-Failure categories must use the gateway-owned vocabulary in `docs/domain/error-taxonomy.md`. Consumers should use stable identifiers to retrieve authorized details when necessary.
+Failure categories must use the gateway-owned vocabulary in `docs/07-domain/error-taxonomy.md`. Consumers should use stable identifiers to retrieve authorized details when necessary.
 
 ## 8. Example Contract: ProviderDisabled
 
@@ -322,9 +322,9 @@ Start with PostgreSQL as the outbox and initial event storage. A dedicated messa
 
 ## 15. Related Documents
 
-- `docs/domain/domain-events.md`
+- `docs/07-domain/domain-events.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
-- `docs/architecture/event-driven-communication.md`
+- `docs/06-architecture/event-driven-communication.md`
 - `docs/02-domain-discovery/integration-contracts.md`
 - `docs/02-domain-discovery/bounded-contexts.md`
-- `docs/domain/error-taxonomy.md`
+- `docs/07-domain/error-taxonomy.md`

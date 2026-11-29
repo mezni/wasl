@@ -142,4 +142,4 @@ This prevents a revision from existing without durable publication intent.
 - `configuration-domain-model.md`
 - `configuration-versioning.md`
 - `configuration-publication.md`
-- `docs/architecture/persistence-strategy.md`
+- `docs/06-architecture/persistence-strategy.md`

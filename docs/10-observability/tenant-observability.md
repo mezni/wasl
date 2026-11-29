@@ -96,5 +96,5 @@ Audit events are append-only and are not sampled.
 
 - `admin-dashboard-integration.md`
 - `telemetry-data-architecture.md`
-- `docs/security/authorization-and-tenant-isolation.md`
-- `docs/security/data-protection-and-audit.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`
+- `docs/11-security/foundations/data-protection-and-audit.md`

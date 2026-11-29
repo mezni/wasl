@@ -105,10 +105,10 @@ Build the control plane incrementally. Do not implement all modules simultaneous
 
 ## 7. Related Documents
 
-- `docs/api/api-architecture.md`
-- `docs/security/security-architecture.md`
-- `docs/security/authorization-and-tenant-isolation.md`
-- `docs/security/secrets-management.md`
-- `docs/operations/observability-architecture.md`
+- `docs/04-api/api-architecture.md`
+- `docs/11-security/foundations/security-architecture.md`
+- `docs/11-security/foundations/authorization-and-tenant-isolation.md`
+- `docs/11-security/foundations/secrets-management.md`
+- `docs/13-operations/observability-architecture.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/09-configuration-management/README.md`

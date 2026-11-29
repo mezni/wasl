@@ -39,7 +39,7 @@ The boundary translates between gateway-owned contracts and provider-specific co
 
 Each provider adapter is an implementation of this ACL and of the application-owned `LlmProvider` port. The adapter contains request, response, error, capability, and streaming mappers. Provider protocols stay inside the adapter (DEC-017-03).
 
-See `docs/architecture/provider-integration-architecture.md` for the adapter layout and `docs/architecture/provider-port-contracts.md` for the gateway-owned contracts.
+See `docs/06-architecture/provider-integration-architecture.md` for the adapter layout and `docs/06-architecture/provider-port-contracts.md` for the gateway-owned contracts.
 
 ## 3. Example Translation
 
@@ -103,8 +103,8 @@ Adding a new provider should primarily require a new provider adapter and its te
 
 ## 8. Related Documents
 
-- `docs/architecture/provider-integration-architecture.md`
-- `docs/architecture/provider-port-contracts.md`
-- `docs/architecture/provider-error-mapping.md`
-- `docs/architecture/provider-streaming.md`
-- `docs/architecture/provider-testing-strategy.md`
+- `docs/06-architecture/provider-integration-architecture.md`
+- `docs/06-architecture/provider-port-contracts.md`
+- `docs/06-architecture/provider-error-mapping.md`
+- `docs/06-architecture/provider-streaming.md`
+- `docs/06-architecture/provider-testing-strategy.md`

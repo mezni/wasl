@@ -107,5 +107,5 @@ Security design: `docs/11-security/secure-configuration-management.md`.
 - `docs/08-admin-control-plane/README.md`
 - `docs/08-admin-control-plane/configuration-publication.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
-- `docs/architecture/persistence-strategy.md`
-- `docs/operations/runbook.md`
+- `docs/06-architecture/persistence-strategy.md`
+- `docs/13-operations/runbook.md`

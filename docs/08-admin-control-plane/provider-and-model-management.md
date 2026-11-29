@@ -54,7 +54,7 @@ Pricing metadata remains owned by Usage & Billing, not by Model Catalog.
 
 ## 5. Capability Metadata
 
-Model-aware capabilities are canonical per `docs/architecture/provider-capabilities.md`.
+Model-aware capabilities are canonical per `docs/06-architecture/provider-capabilities.md`.
 
 | Capability | Example |
 |---|---|
@@ -160,8 +160,8 @@ Audit metadata contains identifiers and versions only.
 
 ## 13. Related Documents
 
-- `docs/architecture/provider-integration-architecture.md`
-- `docs/architecture/provider-capabilities.md`
-- `docs/operations/llm-usage-and-cost-monitoring.md`
+- `docs/06-architecture/provider-integration-architecture.md`
+- `docs/06-architecture/provider-capabilities.md`
+- `docs/13-operations/llm-usage-and-cost-monitoring.md`
 - `credential-management.md`
 - `routing-management.md`

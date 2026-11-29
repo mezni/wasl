@@ -119,7 +119,7 @@ Potential services:
 - RetryEligibilityPolicy
 - FallbackEligibilityPolicy
 
-These are conceptual candidates. Some may become methods on domain objects or application services. See `docs/domain/domain-services.md`.
+These are conceptual candidates. Some may become methods on domain objects or application services. See `docs/07-domain/domain-services.md`.
 
 ## 8. Domain Events
 
@@ -130,7 +130,7 @@ Candidate events:
 - ProviderFallbackSelected
 - RoutingFailed
 
-Canonical event naming and ownership are defined in `docs/domain/domain-events.md`. The assignment of `ProviderAttempt*` events to Routing is an open decision recorded as DEC-012-12.
+Canonical event naming and ownership are defined in `docs/07-domain/domain-events.md`. The assignment of `ProviderAttempt*` events to Routing is an open decision recorded as DEC-012-12.
 
 ## 9. Important Design Boundaries
 
@@ -161,7 +161,7 @@ ProviderEligibility / ModelCompatibility
 RoutingCandidate
 ```
 
-Routing does not implement provider request mappings, hold credentials, or retry/fallback inside provider adapters. Retry and fallback remain routing/application policy (DEC-017-10). See `docs/architecture/provider-capabilities.md` and `docs/architecture/provider-error-mapping.md`.
+Routing does not implement provider request mappings, hold credentials, or retry/fallback inside provider adapters. Retry and fallback remain routing/application policy (DEC-017-10). See `docs/06-architecture/provider-capabilities.md` and `docs/06-architecture/provider-error-mapping.md`.
 
 ## 11. Open Questions
 

@@ -140,7 +140,7 @@ Potential domain services:
 - AttemptEligibilityPolicy
 - RequestOutcomePolicy
 
-These should contain genuine domain decisions rather than infrastructure operations. See `docs/domain/domain-services.md`.
+These should contain genuine domain decisions rather than infrastructure operations. See `docs/07-domain/domain-services.md`.
 
 ## 9. Domain Events
 
@@ -154,7 +154,7 @@ Candidate events:
 - LogicalRequestFailed
 - LogicalRequestCancelled
 
-Canonical event naming and ownership are defined in `docs/domain/domain-events.md`.
+Canonical event naming and ownership are defined in `docs/07-domain/domain-events.md`.
 
 ## 10. Important Design Boundaries
 
@@ -180,7 +180,7 @@ ExecuteInferenceResult <- application use case <- LogicalRequest
 
 Public identifiers such as `chatcmpl-*` belong to the API response. `LogicalRequestId` is the canonical internal identifier. Public model identifiers may map to different provider models through routing.
 
-Endpoint details are defined in `docs/api/chat-completions-api.md` and `docs/api/openai-compatibility.md`. This section intentionally does not duplicate the HTTP request, response, or error contracts.
+Endpoint details are defined in `docs/04-api/chat-completions-api.md` and `docs/04-api/openai-compatibility.md`. This section intentionally does not duplicate the HTTP request, response, or error contracts.
 
 ## 12. Provider Integration Boundary
 
@@ -192,7 +192,7 @@ NormalizedRequest -> LlmProvider -> NormalizedResponse
 
 The domain does not contain provider JSON schemas, provider SDK types, provider model identifiers chosen by adapters, or `ProviderPortError` variants. Public model aliases are resolved before execution; provider-native model identifiers are carried in the application-level `ProviderRequest` (DEC-017-06, DEC-017-07, DEC-017-15).
 
-See `docs/architecture/provider-port-contracts.md` and `docs/architecture/provider-integration-architecture.md`.
+See `docs/06-architecture/provider-port-contracts.md` and `docs/06-architecture/provider-integration-architecture.md`.
 
 ## 13. Open Questions
 

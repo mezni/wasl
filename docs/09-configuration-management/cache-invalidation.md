@@ -98,4 +98,4 @@ Rate-limit counters and quota consumption use separate storage and synchronizati
 - `configuration-snapshots.md`
 - `dynamic-reloading.md`
 - `configuration-synchronization.md`
-- `docs/security/secrets-management.md`
+- `docs/11-security/foundations/secrets-management.md`

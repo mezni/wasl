@@ -46,5 +46,5 @@ Negative:
 ## Related
 
 - `../credential-management.md`
-- `docs/security/secrets-management.md`
-- `docs/security/data-protection-and-audit.md`
+- `docs/11-security/foundations/secrets-management.md`
+- `docs/11-security/foundations/data-protection-and-audit.md`

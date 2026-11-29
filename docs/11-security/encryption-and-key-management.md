@@ -80,4 +80,4 @@ Generated API keys have high entropy, so a strong cryptographic hash is appropri
 
 - `secrets-management.md`
 - `api-key-management.md`
-- `docs/security/secrets-management.md`
+- `docs/11-security/foundations/secrets-management.md`

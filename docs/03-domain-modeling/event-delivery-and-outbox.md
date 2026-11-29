@@ -6,7 +6,7 @@ Define how `llm-gateway` persists, publishes, consumes, retries, and deduplicate
 
 The primary reliability objective is to prevent committed business changes from losing their corresponding integration events.
 
-Event contracts are defined in `docs/03-domain-modeling/integration-events.md`. Domain event concepts are defined in `docs/domain/domain-events.md`.
+Event contracts are defined in `docs/03-domain-modeling/integration-events.md`. Domain event concepts are defined in `docs/07-domain/domain-events.md`.
 
 ## 2. The Dual-Write Problem
 
@@ -72,7 +72,7 @@ The transaction boundary is controlled by the application unit of work and imple
 
 The outbox is a reliability mechanism, not a replacement for domain events.
 
-The outbox and inbox tables belong to the `messaging` schema described in `docs/architecture/persistence-strategy.md`.
+The outbox and inbox tables belong to the `messaging` schema described in `docs/06-architecture/persistence-strategy.md`.
 
 ## 4. Outbox Schema
 
@@ -372,12 +372,12 @@ These choices belong in infrastructure and deployment design.
 
 ## 16. Related Documents
 
-- `docs/domain/domain-events.md`
+- `docs/07-domain/domain-events.md`
 - `docs/03-domain-modeling/integration-events.md`
-- `docs/architecture/event-driven-communication.md`
-- `docs/architecture/persistence-strategy.md`
-- `docs/architecture/transaction-management.md`
-- `docs/infrastructure/database-migrations-and-testing.md`
+- `docs/06-architecture/event-driven-communication.md`
+- `docs/06-architecture/persistence-strategy.md`
+- `docs/06-architecture/transaction-management.md`
+- `docs/12-infrastructure/database-migrations-and-testing.md`
 - `docs/02-domain-discovery/communication-strategy.md`
 - `docs/03-domain-modeling/aggregate-design.md`
 - `docs/09-configuration-management/configuration-publication.md`

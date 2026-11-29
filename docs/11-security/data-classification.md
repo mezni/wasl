@@ -55,4 +55,4 @@ Exact retention periods remain policy decisions. Direction:
 
 - `data-privacy-and-redaction.md`
 - `encryption-and-key-management.md`
-- `docs/security/data-protection-and-audit.md`
+- `docs/11-security/foundations/data-protection-and-audit.md`

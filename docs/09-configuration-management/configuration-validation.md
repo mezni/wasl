@@ -128,4 +128,4 @@ Publication is allowed only when:
 - `configuration-domain-model.md`
 - `configuration-snapshots.md`
 - `configuration-versioning.md`
-- `docs/architecture/provider-capabilities.md`
+- `docs/06-architecture/provider-capabilities.md`

@@ -93,4 +93,4 @@ Circuit breaker state is runtime operational state.
 
 - `provider-monitoring.md`
 - `docs/09-configuration-management/configuration-snapshots.md`
-- `docs/architecture/provider-integration-architecture.md`
+- `docs/06-architecture/provider-integration-architecture.md`

@@ -90,4 +90,4 @@ Also ensure the wrapper is not serializable into API responses or telemetry.
 - `provider-credential-security.md`
 - `api-key-management.md`
 - `encryption-and-key-management.md`
-- `docs/security/secrets-management.md`
+- `docs/11-security/foundations/secrets-management.md`

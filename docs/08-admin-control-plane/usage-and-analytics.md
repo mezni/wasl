@@ -112,7 +112,7 @@ Dashboards display freshness timestamps. Missing data is shown as `unavailable`,
 
 ## 11. Related Documents
 
-- `docs/operations/llm-usage-and-cost-monitoring.md`
-- `docs/operations/metrics-catalog.md`
-- `docs/operations/slo-sli-error-budget.md`
+- `docs/13-operations/llm-usage-and-cost-monitoring.md`
+- `docs/13-operations/metrics-catalog.md`
+- `docs/13-operations/slo-sli-error-budget.md`
 - `rate-limits-quotas-and-budgets.md`

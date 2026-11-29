@@ -96,5 +96,5 @@ Review the threat model:
 ## 9. Related Documents
 
 - `stride-analysis.md`
-- `docs/security/threat-model.md`
+- `docs/11-security/foundations/threat-model.md`
 - `security-testing-strategy.md`
