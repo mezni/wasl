@@ -6,6 +6,8 @@ Define stage boundaries, attribution rules, and illustrative latency budgets for
 
 The gateway must separate gateway processing latency from provider execution latency. Provider execution is measured separately and is never included in gateway overhead SLOs, although it is included in end-to-end duration.
 
+The stage budgets below are illustrative engineering hypotheses, not formal SLOs. The external API latency SLO is p95 under 300 ms in `../16-operations/slo-sli-error-budget.md`; the internal gateway overhead hypothesis is p95 under 50 ms in `../01-discovery/requirements/non-functional-requirements.md`.
+
 ## 2. Stage Attribution
 
 | Stage | Owner | Included | Excluded |

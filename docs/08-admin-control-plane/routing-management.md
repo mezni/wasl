@@ -125,7 +125,7 @@ Audit metadata includes configuration version only.
 |---|---|---|
 | ADR-019-09 | Versioned configuration | Proposed |
 | ADR-019-10 | Transactional Outbox | Proposed |
-| DEC-012-04 | Route catalog changes through outbox | Proposed |
+| DEC-012-13 | Route catalog changes through outbox | Proposed |
 
 ## 13. Related Documents
 

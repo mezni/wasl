@@ -11,7 +11,6 @@ Define rate limiting as both a reliability and security control.
 | IP | Requests per time window |
 | API key | Requests per minute |
 | Tenant | Requests and tokens per minute |
-| Project | Project-specific consumption |
 | Model | Model-specific concurrency |
 | Provider | Provider-specific concurrency |
 | Global | Total gateway capacity |

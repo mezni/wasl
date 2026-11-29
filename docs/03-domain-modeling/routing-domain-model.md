@@ -25,7 +25,7 @@ Represents the rules used to select providers and models.
 Candidate attributes:
 - routing_policy_id
 - name
-- organization_id or project_id
+- tenant_id
 - strategy
 - enabled
 - priority

@@ -8,14 +8,14 @@ Define observability for circuit breakers that protect provider calls.
 
 | State | Meaning | Numeric value |
 |---|---|---:|
-| Closed | Requests allowed | 0 |
-| Half-open | Limited probe requests allowed | 1 |
-| Open | Requests rejected without provider call | 2 |
+| `CLOSED` | Requests allowed | 0 |
+| `OPEN` | Requests rejected without provider call | 1 |
+| `HALF_OPEN` | Limited probe requests allowed | 2 |
 
 ## 3. Metric
 
 ```text
-provider_circuit_breaker_state{provider="openai"} 2
+gateway_provider_circuit_breaker_state{provider="openai"} 2
 ```
 
 The metric is a gauge and reflects the last observed state.

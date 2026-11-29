@@ -77,16 +77,16 @@ Aggregate root: `RoutingPolicy`
 | RP-006 | Existing decisions retain the policy version used when they were made. |
 | RP-007 | Candidate selection must not choose an ineligible provider/model combination. |
 
-## 5. Project Invariants
+## 5. Tenant Invariants
 
-Aggregate root: `Project`
+Aggregate root: `Tenant`
 
 | ID | Invariant |
 |---|---|
-| PR-001 | A project has one stable identifier. |
-| PR-002 | A project belongs to one organization. |
-| PR-003 | A project cannot silently change organization ownership. |
-| PR-004 | A disabled project cannot authorize new inference requests. |
+| TN-001 | A tenant has one stable identifier. |
+| TN-002 | A tenant belongs to one organization. |
+| TN-003 | A tenant cannot silently change organization ownership. |
+| TN-004 | A disabled tenant cannot authorize new inference requests. |
 
 ## 6. Provider Invariants
 

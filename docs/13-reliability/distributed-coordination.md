@@ -73,7 +73,7 @@ impl Breaker {
 
 | Metric | Type | Bounded labels |
 |---|---|---|
-| `gateway_circuit_breaker_state` | Gauge | `provider`, `region`, `deployment_group`, `state` |
+| `gateway_provider_circuit_breaker_state` | Gauge | `provider`, `region`, `deployment_group`, `state` |
 | `gateway_circuit_breaker_transitions_total` | Counter | `provider`, `region`, `from_state`, `to_state` |
 | `gateway_provider_health_observations_total` | Counter | `provider`, `region`, `observation`, `outcome` |
 

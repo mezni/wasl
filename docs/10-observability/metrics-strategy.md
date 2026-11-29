@@ -27,14 +27,13 @@ Labels: `method`, `route`, `status_class`.
 
 | Metric | Type | Description |
 |---|---|---|
-| `llm_requests_total` | Counter | Inference requests |
-| `llm_request_duration_seconds` | Histogram | Inference duration |
-| `llm_input_tokens_total` | Counter | Input tokens |
-| `llm_output_tokens_total` | Counter | Output tokens |
-| `llm_estimated_cost_total` | Counter | Estimated cost |
-| `llm_provider_errors_total` | Counter | Provider errors |
-| `llm_retries_total` | Counter | Retry attempts |
-| `llm_fallbacks_total` | Counter | Fallback executions |
+| `gateway_inference_requests_total` | Counter | Inference requests |
+| `gateway_inference_duration_seconds` | Histogram | Inference duration |
+| `gateway_inference_input_tokens_total` | Counter | Input tokens |
+| `gateway_inference_output_tokens_total` | Counter | Output tokens |
+| `gateway_provider_errors_total` | Counter | Provider errors |
+| `gateway_provider_retries_total` | Counter | Retry attempts |
+| `gateway_provider_fallbacks_total` | Counter | Fallback executions |
 
 Labels: `provider`, `model_family`, `status`, `streaming`.
 
@@ -42,11 +41,10 @@ Labels: `provider`, `model_family`, `status`, `streaming`.
 
 | Metric | Description |
 |---|---|
-| `provider_requests_total` | Requests per provider |
-| `provider_request_duration_seconds` | Provider latency |
-| `provider_errors_total` | Provider failures |
-| `provider_timeouts_total` | Provider timeouts |
-| `provider_circuit_breaker_state` | Circuit breaker state |
+| `gateway_provider_requests_total` | Requests per provider |
+| `gateway_provider_duration_seconds` | Provider latency |
+| `gateway_provider_errors_total` | Provider failures and timeouts |
+| `gateway_provider_circuit_breaker_state` | Circuit breaker state |
 
 Labels: `provider`, `error_category`, `status`.
 
@@ -70,13 +68,13 @@ Monitor:
 Bad:
 
 ```text
-llm_requests_total{request_id="req_123456", api_key="sk-123456", prompt="..."}
+gateway_inference_requests_total{request_id="req_123456", api_key="sk-123456", prompt="..."}
 ```
 
 Good:
 
 ```text
-llm_requests_total{provider="openai", model_family="model-a", status="success"}
+gateway_inference_requests_total{provider="openai", model_family="model-a", status="success"}
 ```
 
 1. Never use request IDs as labels.
@@ -102,8 +100,8 @@ Where supported, attach exemplars linking histogram observations to trace IDs. E
 ## 10. Measurement Boundaries
 
 1. `gateway_http_request_duration_seconds` measures full HTTP request duration.
-2. `llm_request_duration_seconds` measures logical inference execution.
-3. `provider_request_duration_seconds` measures adapter-to-provider calls.
+2. `gateway_inference_duration_seconds` measures logical inference execution.
+3. `gateway_provider_duration_seconds` measures adapter-to-provider calls.
 4. Gateway processing overhead is measured separately from provider execution.
 
 ## 11. Testing

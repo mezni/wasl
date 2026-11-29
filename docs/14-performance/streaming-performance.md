@@ -146,9 +146,9 @@ Idle time is based on application progress, not transport keep-alives that carry
 
 | Metric | Purpose |
 |---|---|
-| `gateway_stream_ttft_seconds` | Observe first-chunk latency by provider and model |
+| `gateway_stream_time_to_first_token_seconds` | Observe first-chunk latency by provider and model |
 | `gateway_stream_inter_token_seconds` | Observe pacing and forwarding jitter |
-| `gateway_streams_active` | Observe active stream slots |
+| `gateway_stream_active` | Observe active stream slots |
 | `gateway_stream_buffered_bytes` | Observe queued bytes per stream and in aggregate |
 | `gateway_stream_cancelled_total` | Count client disconnect and cancel propagation |
 | `gateway_stream_forward_seconds` | Isolate gateway forwarding overhead |

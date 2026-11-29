@@ -115,7 +115,7 @@ Local development may use environment-injected secrets behind the same port. Pro
 | ID | Decision | Status |
 |---|---|---|
 | ADR-019-08 | External secrets manager | Proposed |
-| DEC-015-07 | Never store provider secrets in PostgreSQL | Proposed |
+| DEC-015-20 | Never store provider secrets in PostgreSQL | Proposed |
 | DEC-015-08 | Introduce `SecretStore` port | Proposed |
 | DEC-017-11 | Resolve provider credentials through `SecretStore` | Proposed |
 

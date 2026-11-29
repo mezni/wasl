@@ -46,7 +46,7 @@ An aggregate is not simply a group of related classes. Its boundaries should be 
 Candidate attributes:
 
 - `id: LogicalRequestId`
-- `project_id: ProjectId`
+- `tenant_id: TenantId`
 - `requested_model: ModelAlias`
 - `status: RequestStatus`
 - `outcome: Option<RequestOutcome>`
@@ -114,17 +114,17 @@ Changing a routing policy must not retroactively change a decision already made 
 
 **Responsibility:** Manages organization identity and organization-level settings.
 
-Projects should have their own aggregate boundary when they have independent lifecycle and configuration.
+Tenants should have their own aggregate boundary when they have independent lifecycle and configuration.
 
-### 4.5 Project Aggregate
+### 4.5 Tenant Aggregate
 
 **Bounded Context:** Organization Management
 
-**Aggregate Root:** `Project`
+**Aggregate Root:** `Tenant`
 
-**Responsibility:** Manages project identity, ownership, and project-level settings.
+**Responsibility:** Manages tenant identity, ownership, and tenant-level settings.
 
-The project references its organization through `OrganizationId`.
+The tenant references its organization through `OrganizationId`.
 
 ### 4.6 Provider Aggregate
 

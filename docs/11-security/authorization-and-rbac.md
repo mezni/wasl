@@ -15,7 +15,7 @@ Authorization decides whether an identity can perform a specific action on a spe
 | Organization Owner | Organization | Manage organization settings and members |
 | Organization Admin | Organization | Manage tenants, users, and resources |
 | Tenant Admin | Tenant | Manage tenant configuration and API keys |
-| Developer | Project or tenant | Use permitted models and view allowed usage |
+| Developer | Tenant | Use permitted models and view allowed usage |
 | Billing Manager | Organization or tenant | View usage, budgets, and billing data |
 | Read Only | Assigned scope | View authorized resources |
 
@@ -52,8 +52,7 @@ Organization: org_123
   └── Tenant: tenant_456
        ├── User: user_789
        │    └── Role: tenant_admin
-       └── Project: project_abc
-            └── API key: gw_live_...
+       └── API key: gw_live_...
 ```
 
 ## 5. Authorization Decision Inputs

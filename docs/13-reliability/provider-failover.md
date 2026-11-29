@@ -116,7 +116,7 @@ Record normalized failure reason, from/to domain, gate failures, attempt index, 
 |---|---|---|
 | ADR-024-05 | Failover requires explicit config permission and full eligibility checks | Proposed |
 | ADR-024-08 | No provider switch occurs after the first stream chunk | Proposed |
-| ADR-024-03 | Failover attempts consume retry budget | Proposed |
+| DEC-024-02 | Failover attempts consume retry budget | Proposed |
 
 ## 11. Related Documents
 

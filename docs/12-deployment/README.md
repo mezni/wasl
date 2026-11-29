@@ -133,7 +133,7 @@ The design covers:
 - [x] Scaling considers concurrency and streams.
 - [x] High availability and failure behavior are documented.
 - [x] Backup restoration is tested.
-- [x] RPO and RTO targets are defined.
+- [ ] RPO and RTO targets are illustrated but require business validation.
 - [x] Terraform manages infrastructure.
 - [x] Deployment events appear in monitoring.
 - [x] Production releases use an approval process.

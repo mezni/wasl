@@ -111,7 +111,7 @@ pub enum GatewayFailure {
 | `failure_code` | Taxonomy code | Closed enum |
 | `attempt_class` | `initial`, `retry`, `failover`, `fallback`, `probe` | Bounded enum |
 | `outcome` | `success`, `failure`, `suppressed`, `rejected` | Bounded enum |
-| `state` | `closed`, `open`, `half_open` | Bounded enum |
+| `state` | `CLOSED`, `OPEN`, `HALF_OPEN` | Bounded enum |
 | `pool` | Registered bulkhead pool | Bounded enum |
 | `policy` | Registered policy name | Bounded enum |
 | `scope_class` | Configuration class | Bounded enum |
@@ -140,7 +140,7 @@ A successful retry increments `gateway_retries_total` but does not increment `ga
 
 | Metric | Type | Bounded labels |
 |---|---|---|
-| `gateway_circuit_breaker_state` | Gauge | `provider`, `region`, `deployment_group`, `state` |
+| `gateway_provider_circuit_breaker_state` | Gauge | `provider`, `region`, `deployment_group`, `state` |
 | `gateway_circuit_breaker_transitions_total` | Counter | `provider`, `region`, `from_state`, `to_state` |
 | `gateway_bulkhead_rejections_total` | Counter | `pool`, `provider`, `tenant_class` |
 | `gateway_concurrency_in_use` | Gauge | `pool`, `provider`, `region` |
@@ -219,7 +219,7 @@ No alert, dashboard, or metric may contain prompts, completions, API keys, crede
 | ID | Decision | Status |
 |---|---|---|
 | ADR-021-03 | Prometheus-compatible metrics | Proposed |
-| ADR-024-01 | Failure taxonomy | Proposed |
+| DEC-024-01 | Failure taxonomy | Proposed |
 | ADR-024-13 | Chaos engineering | Proposed |
 
 ## 14. Related Documents

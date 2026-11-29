@@ -59,8 +59,8 @@ These are gateway-owned management APIs, not part of the OpenAI-compatible infer
 | `POST` | `/admin/v1/api-keys` | Create client API key |
 | `POST` | `/admin/v1/api-keys/{id}/revoke` | Revoke client API key |
 | `GET` | `/admin/v1/usage` | Retrieve usage |
-| `GET` | `/admin/v1/routing-policies` | List routing policies |
-| `PUT` | `/admin/v1/routing-policies/{id}` | Update routing policy |
+| `GET` | `/admin/v1/routing-rules` | List routing rules |
+| `PUT` | `/admin/v1/routing-rules/{id}` | Update routing rule |
 
 Administrative APIs use the authorization model in `docs/11-security/foundations/authorization-and-tenant-isolation.md`. Do not expose administrative operations through client inference credentials. The complete `/admin/v1` management contract is defined in `docs/08-admin-control-plane/management-api-specification.md`; `/admin/v1` is canonical and the earlier `/api/admin/v1` draft form is not used.
 

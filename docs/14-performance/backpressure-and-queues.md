@@ -121,7 +121,7 @@ Gateway overload is not reported as a tenant quota error. A rate-limit decision 
 | `gateway_queue_wait_seconds` | Observe time spent waiting |
 | `gateway_queue_rejected_total` | Count full or deadline-expired rejections |
 | `gateway_in_flight` | Observe active requests |
-| `gateway_active_streams` | Observe stream slots |
+| `gateway_stream_active` | Observe stream slots |
 | `gateway_retry_after_seconds` | Observe emitted backoff values |
 
 Accepted backpressure behavior requires fixed bounds on every queue, deadline-bound waits, no unbounded task growth, correct 429 versus 503 semantics, and permit release on all terminal paths. Validate under overload with `load-testing-strategy.md` and `stress-and-soak-testing.md`.

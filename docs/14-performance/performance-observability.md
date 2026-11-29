@@ -41,12 +41,12 @@ Telemetry standards are owned by `docs/10-observability/`; this document defines
 
 | Panel | Signals | Purpose |
 |---|---|---|
-| Volume | `provider_requests_total` by `provider`, `model_family` | Provider demand and mix |
-| Latency | `provider_request_duration_seconds` p50, p95, p99 | Provider performance |
-| Errors | `provider_errors_total`, `provider_timeouts_total` by `error_category` | Failure taxonomy |
-| Breakers | `provider_circuit_breaker_state` | Isolation state |
-| Retries | `llm_retries_total`, `llm_fallbacks_total` | Amplification and failover visibility |
-| Tokens and cost | `llm_input_tokens_total`, `llm_output_tokens_total`, `llm_estimated_cost_total` | Attribution and unit economics |
+| Volume | `gateway_provider_requests_total` by `provider`, `model_family` | Provider demand and mix |
+| Latency | `gateway_provider_duration_seconds` p50, p95, p99 | Provider performance |
+| Errors | `gateway_provider_errors_total` by `error_code` | Failure taxonomy |
+| Breakers | `gateway_provider_circuit_breaker_state` | Isolation state |
+| Retries | `gateway_provider_retries_total`, `gateway_provider_fallbacks_total` | Amplification and failover visibility |
+| Tokens and cost | `gateway_inference_input_tokens_total`, `gateway_inference_output_tokens_total`, usage records | Attribution and unit economics |
 
 Provider dashboards must make it clear that autoscaling gateway replicas does not increase provider quota.
 

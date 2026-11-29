@@ -1,9 +1,9 @@
 # Non-Functional Requirements
 
-**Project:** llm-gateway  
-**Stage:** 01 — Discovery  
-**Step:** 03 — Requirements Elicitation & Analysis  
-**Status:** Draft — Targets Require Validation  
+**Project:** llm-gateway
+**Stage:** 01 — Discovery
+**Step:** 03 — Requirements Elicitation & Analysis
+**Status:** Draft — Targets Require Validation
 **Version:** 1.0
 
 ## 1. Purpose
@@ -21,7 +21,7 @@ Priority: MUST
 The gateway should minimize processing overhead introduced by request validation, authentication, routing, and response normalization.
 
 Proposed target:
-- P95 internal gateway overhead: less than 50 ms, excluding provider inference latency and external network latency.
+- P95 internal gateway overhead: less than 50 ms, excluding provider inference latency and external network latency. This is the internal engineering budget; the formal external API latency SLO is p95 under 300 ms in `docs/16-operations/slo-sli-error-budget.md`.
 
 Validation:
 - Load testing.
@@ -281,7 +281,7 @@ Persistent operational data must have a documented backup and recovery strategy.
 
 | Metric | Proposed Target | Status |
 |---|---:|---|
-| Gateway internal overhead | P95 < 50 ms | To validate |
+| Gateway internal overhead | P95 < 50 ms | Engineering hypothesis; formal external SLO p95 < 300 ms |
 | Concurrent requests | 100 | To validate |
 | Streaming | Incremental forwarding | Required |
 | Gateway availability | 99.9% | To validate |

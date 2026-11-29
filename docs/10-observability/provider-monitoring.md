@@ -12,13 +12,12 @@ Provider Health is owned by Provider Management. Observability consumes health e
 
 | Metric | Type | Description |
 |---|---|---|
-| `provider_requests_total` | Counter | Requests sent to provider |
-| `provider_request_duration_seconds` | Histogram | Provider latency |
-| `provider_errors_total` | Counter | Provider failures |
-| `provider_timeouts_total` | Counter | Provider timeouts |
-| `provider_rate_limits_total` | Counter | Provider rate limits |
-| `provider_success_total` | Counter | Provider successes |
-| `provider_circuit_breaker_state` | Gauge | Breaker state |
+| `gateway_provider_requests_total` | Counter | Requests sent to provider |
+| `gateway_provider_duration_seconds` | Histogram | Provider latency |
+| `gateway_provider_errors_total` | Counter | Provider failures and timeouts |
+| `gateway_provider_rate_limits_total` | Counter | Provider rate limits |
+| `gateway_provider_success_total` | Counter | Provider successes |
+| `gateway_provider_circuit_breaker_state` | Gauge | Breaker state |
 
 ## 4. Error Categories
 

@@ -25,14 +25,13 @@ Define observability dimensions unique to LLM inference requests.
 
 | Metric | Meaning |
 |---|---|
-| `llm_requests_total` | Inference requests |
-| `llm_request_duration_seconds` | End-to-end inference duration |
-| `llm_input_tokens_total` | Input tokens |
-| `llm_output_tokens_total` | Output tokens |
-| `llm_estimated_cost_total` | Estimated cost |
-| `llm_provider_errors_total` | Provider failures |
-| `llm_retries_total` | Retry attempts |
-| `llm_fallbacks_total` | Fallback executions |
+| `gateway_inference_requests_total` | Inference requests |
+| `gateway_inference_duration_seconds` | End-to-end inference duration |
+| `gateway_inference_input_tokens_total` | Input tokens |
+| `gateway_inference_output_tokens_total` | Output tokens |
+| `gateway_provider_errors_total` | Provider failures |
+| `gateway_provider_retries_total` | Retry attempts |
+| `gateway_provider_fallbacks_total` | Fallback executions |
 
 ## 4. Streaming Metrics
 

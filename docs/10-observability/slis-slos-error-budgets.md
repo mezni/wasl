@@ -51,7 +51,7 @@ For a 99.9% monthly availability SLO:
 | SLI | Source |
 |---|---|
 | Availability | Access logs and HTTP metrics |
-| Inference success | `llm_requests_total` |
+| Inference success | `gateway_inference_requests_total` |
 | Latency | Prometheus histograms |
 | TTFT | Streaming histogram |
 | Provider overhead | Trace span durations |

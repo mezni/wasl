@@ -25,7 +25,7 @@ Repositories provide a persistence abstraction for aggregate roots. They allow t
 | `ProviderAttemptRepository` | `ProviderAttempt` | Load and save individual attempts |
 | `RoutingPolicyRepository` | `RoutingPolicy` | Load and save routing policies |
 | `OrganizationRepository` | `Organization` | Load and save organizations |
-| `ProjectRepository` | `Project` | Load and save projects |
+| `TenantRepository` | `Tenant` | Load and save tenants |
 | `ProviderRepository` | `Provider` | Load and save provider configurations |
 | `ModelRepository` | `Model` | Load and save model metadata |
 

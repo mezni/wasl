@@ -104,7 +104,7 @@ A slow client applies backpressure through bounded channels; it must not grow ga
 |---|---|
 | `gateway_process_rss_bytes` | Detect container pressure and leaks |
 | `gateway_heap_allocated_bytes` | Track allocator trend |
-| `gateway_active_streams` | Track stream occupancy |
+| `gateway_stream_active` | Track stream occupancy |
 | `gateway_stream_buffered_bytes` | Track per-stream and aggregate buffers |
 | `gateway_channel_depth` | Detect queue growth |
 | `gateway_telemetry_dropped_total` | Verify degraded telemetry policy |

@@ -42,9 +42,11 @@ A simplified calculation:
 
 ```text
 estimated_cost =
-    (input_tokens / 1_000_000 * input_price)
-    + (output_tokens / 1_000_000 * output_price)
+    (input_tokens / 1000 * input_price_per_1k)
+    + (output_tokens / 1000 * output_price_per_1k)
 ```
+
+The canonical formula and pricing-version rules are in `docs/10-observability/token-and-cost-tracking.md`.
 
 Production pricing must also account for cached tokens, image and audio usage, reasoning tokens, provider-specific billing units, and pricing changes.
 

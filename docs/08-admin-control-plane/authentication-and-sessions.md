@@ -117,7 +117,7 @@ Audit records never contain tokens or credentials.
 | ID | Decision | Status |
 |---|---|---|
 | ADR-019-05 | OIDC authentication | Proposed |
-| DEC-015-03 | Separate admin and client authentication mechanisms | Proposed |
+| DEC-015-17 | Separate admin and client authentication mechanisms | Proposed |
 | ADR-019-06 | Permission-based RBAC | Proposed |
 
 ## 12. Related Documents

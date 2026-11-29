@@ -82,7 +82,7 @@ Repository boundaries are derived from aggregates, not tables. See `docs/03-doma
 | `LogicalRequest` | `InferenceRepository` |
 | `ProviderAttempt` | `ProviderAttemptRepository` |
 | `Organization` | `OrganizationRepository` |
-| `Project` | `ProjectRepository` |
+| `Tenant` | `TenantRepository` |
 | `Provider` | `ProviderRepository` |
 | `RoutingPolicy` | `RoutingPolicyRepository` |
 | `ApiKey` | `ApiKeyRepository` |

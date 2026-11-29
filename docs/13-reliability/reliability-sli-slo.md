@@ -54,12 +54,14 @@ Do not exclude internal server errors, load shedding, circuit-open rejections, c
 | Gateway API availability | 99.9% monthly | Gateway Runtime | On-call platform lead |
 | End-to-end inference success | 99.5% monthly | Inference and Routing | On-call service owner |
 | Provider attempt success | 99.0% monthly | Provider Integrations | Provider operations lead |
-| Gateway processing latency | p95 under 300 ms | Gateway Runtime | Service owner |
+| Gateway processing latency | p95 under 300 ms (external API SLO) | Gateway Runtime | Service owner |
 | Streaming TTFT | p95 under 2 s | Streaming | Streaming owner |
 | Stream completion | 99.0% monthly | Streaming | Streaming owner |
 | Usage completeness | 99.99% monthly | Usage and Billing | Billing operations lead |
 | Configuration freshness | 99.9% of required instances | Configuration Platform | Platform lead |
 | Recovery completion | 95% within 5 min | SRE | Incident commander |
+
+Formal external API latency ownership is `docs/16-operations/slo-sli-error-budget.md`. Internal engineering budgets in `docs/14-performance/latency-budgets.md` are stricter hypotheses and do not replace the external SLO.
 
 Security-critical config staleness has a zero-tolerance local policy: the affected operation fails closed when its maximum age is exceeded.
 
@@ -145,7 +147,7 @@ Reports use aggregates. Per-tenant analysis belongs in authorized analytical sto
 | ID | Decision | Status |
 |---|---|---|
 | DEC-018-12 | SLO-oriented alerting | Proposed |
-| ADR-024-01 | Standardized failure taxonomy | Proposed |
+| DEC-024-01 | Standardized failure taxonomy | Proposed |
 
 ## 13. Related Documents
 

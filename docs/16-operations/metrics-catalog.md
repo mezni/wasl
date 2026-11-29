@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Define metric names, types, labels, and meanings for `llm-gateway`.
+Define metric names, types, labels, and meanings for `llm-gateway`. Names in this catalog are canonical across all architecture docs.
 
 Use Prometheus-compatible metrics. Prefer OpenTelemetry metrics instrumentation with a Prometheus exporter or collector pipeline. The restricted endpoint is `GET /metrics`.
 
@@ -62,6 +62,8 @@ Suggested labels: `public_model`, `operation`, `status`, `stream`.
 | `gateway_provider_retries_total` | Counter | Provider retry attempts |
 | `gateway_provider_fallbacks_total` | Counter | Routing fallback attempts |
 | `gateway_provider_rate_limits_total` | Counter | Provider rate-limit responses |
+| `gateway_provider_success_total` | Counter | Successful provider requests |
+| `gateway_provider_circuit_breaker_state` | Gauge | Circuit breaker state |
 | `gateway_provider_in_flight` | Gauge | Active provider requests |
 
 Suggested labels: `provider`, `operation`, `error_code`, `attempt_class`.

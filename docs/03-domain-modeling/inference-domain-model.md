@@ -25,7 +25,7 @@ Represents one request submitted by a client application.
 Candidate attributes:
 - request_id
 - organization_id
-- project_id
+- tenant_id
 - requested_model
 - status
 - created_at

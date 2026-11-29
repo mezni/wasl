@@ -47,7 +47,7 @@ Use gateway-issued API keys with:
 
 ## 6. Security Trade-offs
 
-SHA-256 is appropriate because generated keys have high entropy. HMAC with a separately managed key is optional defense in depth. Password hashing algorithms are reserved for human passwords.
+Keyed HMAC-SHA-256 is required because it adds a separately managed secret to high-entropy generated keys. The HMAC key is held in KMS or a secret manager and is not stored with the verifier. Password hashing algorithms are reserved for human passwords.
 
 ## 7. Related Documents
 

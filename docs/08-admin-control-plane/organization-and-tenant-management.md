@@ -121,8 +121,8 @@ Earlier discovery documents use `Project` as the sub-scope of an Organization. T
 | ID | Decision | Status |
 |---|---|---|
 | ADR-019-12 | Tenant isolation | Proposed |
-| DEC-015-04 | Apply tenant scoping in application and persistence layers | Proposed |
-| DEC-015-05 | Use PostgreSQL RLS as defense in depth | Proposed |
+| DEC-015-18 | Apply tenant scoping in application and persistence layers | Proposed |
+| DEC-015-19 | Use PostgreSQL RLS as defense in depth | Proposed |
 
 ## 12. Related Documents
 

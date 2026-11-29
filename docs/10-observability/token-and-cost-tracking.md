@@ -77,9 +77,8 @@ total_cost = input_cost + output_cost + cached_input_cost + reasoning_cost
 
 | Metric | Description |
 |---|---|
-| `llm_input_tokens_total` | Aggregated input tokens |
-| `llm_output_tokens_total` | Aggregated output tokens |
-| `llm_estimated_cost_total` | Aggregated cost |
+| `gateway_inference_input_tokens_total` | Aggregated input tokens |
+| `gateway_inference_output_tokens_total` | Aggregated output tokens |
 | `usage_records_written_total` | Usage records persisted |
 | `usage_write_failures_total` | Failed usage writes |
 

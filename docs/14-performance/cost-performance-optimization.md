@@ -44,7 +44,7 @@ Also track:
 | Provider share of total cost | Where optimization effort should focus |
 | Cost per successful request after retries | Amplification and failure cost |
 
-Use `llm_estimated_cost_total`, token counters, and bounded routing labels from `../10-observability/token-and-cost-tracking.md`. Never put prompts, completions, API keys, request IDs, or arbitrary tenant identifiers into metric labels.
+Use usage records, `gateway_inference_input_tokens_total`, `gateway_inference_output_tokens_total`, and bounded routing labels from `../10-observability/token-and-cost-tracking.md`. Never put prompts, completions, API keys, request IDs, or arbitrary tenant identifiers into metric labels.
 
 ## 5. Trade-Off Table
 

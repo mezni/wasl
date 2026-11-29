@@ -130,7 +130,7 @@ Correlate with traces in `docs/10-observability/distributed-tracing.md` and aler
 | ID | Decision | Status |
 |---|---|---|
 | ADR-024-03 | Token-bucket retry budgets bound retry amplification | Proposed |
-| ADR-024-05 | Failover attempts consume the same retry budget as retries | Proposed |
+| DEC-024-03 | Failover attempts consume the same retry budget as retries | Proposed |
 | ADR-024-11 | Shared budget state is advisory; local accounting remains authoritative | Proposed |
 
 ## 11. Related Documents

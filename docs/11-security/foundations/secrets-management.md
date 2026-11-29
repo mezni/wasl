@@ -79,7 +79,7 @@ The encrypted value belongs in an approved secrets system or protected credentia
 | AWS Secrets Manager | AWS deployments | Strong option |
 | Azure Key Vault | Azure deployments | Strong option |
 | Google Secret Manager | GCP deployments | Strong option |
-| PostgreSQL encrypted values | Database-backed credential storage | Possible with strict key management |
+| PostgreSQL encrypted values | Database-backed credential storage | Rejected for provider secrets |
 
 Use a `SecretStore` port with a production implementation backed by a managed secrets manager or Vault. For local development, use environment-injected secrets.
 

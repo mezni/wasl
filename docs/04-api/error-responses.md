@@ -86,6 +86,16 @@ Use the existing gateway codes for model-related failures:
 
 Do not introduce a competing `model_not_available` code. Select the existing code that matches the actual failure semantics. This reuses the established taxonomy (DEC-016-11).
 
+### Streaming Failures
+
+| Condition | Public code | HTTP before headers |
+|---|---|---:|
+| Provider stream failed before first content | `provider_stream_failed` | 502 |
+| Stream exceeded idle timeout | `stream_idle_timeout` | 504 |
+| Stream exceeded total timeout | `stream_total_timeout` | 504 |
+
+After response headers are sent, the HTTP status cannot be changed. Use the sanitized streaming error event or clean termination defined in `docs/04-api/streaming-and-sse.md`; never emit raw provider error bodies.
+
 ## 5. Error Response Examples
 
 ### 5.1 Invalid Request

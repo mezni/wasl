@@ -228,7 +228,7 @@ Example payload:
   "logical_request_id": "req_123",
   "provider_attempt_id": "attempt_002",
   "organization_id": "org_123",
-  "project_id": "project_123",
+  "tenant_id": "tenant_123",
   "provider_id": "provider_anthropic",
   "model_id": "model_456",
   "input_tokens": 120,

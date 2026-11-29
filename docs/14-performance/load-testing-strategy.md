@@ -86,7 +86,7 @@ export default function () {
 }
 ```
 
-For streaming scenarios, pair this arrival model with an SSE-aware client or extension that timestamps the first and subsequent `data:` events. Gateway-side `gateway_stream_ttft_seconds` and `gateway_stream_inter_token_seconds` from `streaming-performance.md` remain the primary source for attribution.
+For streaming scenarios, pair this arrival model with an SSE-aware client or extension that timestamps the first and subsequent `data:` events. Gateway-side `gateway_stream_time_to_first_token_seconds` and `gateway_stream_inter_token_seconds` from `streaming-performance.md` remain the primary source for attribution.
 
 ## 6. Attributing Latency
 

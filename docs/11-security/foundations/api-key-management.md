@@ -26,7 +26,7 @@ A key must not become valid simply because a row exists. Its status, expiration,
 Use a recognizable prefix and a cryptographically random secret.
 
 ```text
-sk-gw-prod-<random-secret>
+gw_live_<random-secret>
 ```
 
 The prefix identifies credential type and environment. It is not the secret.
@@ -46,7 +46,7 @@ The gateway needs to verify a supplied key but normally does not need to retriev
 | Field | Purpose |
 |---|---|
 | `id` | Internal API key identifier |
-| `organization_id` | Owning organization |
+| `tenant_id` | Owning tenant |
 | `key_prefix` | Public lookup prefix |
 | `key_hash` | Cryptographic verifier |
 | `status` | Active, revoked, or expired |
