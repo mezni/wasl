@@ -380,3 +380,5 @@ These choices belong in infrastructure and deployment design.
 - `docs/infrastructure/database-migrations-and-testing.md`
 - `docs/02-domain-discovery/communication-strategy.md`
 - `docs/03-domain-modeling/aggregate-design.md`
+- `docs/09-configuration-management/configuration-publication.md`
+- `docs/09-configuration-management/adr/ADR-020-03-transactional-outbox.md`

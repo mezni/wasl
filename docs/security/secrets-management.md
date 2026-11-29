@@ -241,6 +241,8 @@ Use generated test credentials. Never use real provider credentials in automated
 | DEC-015-08 | Introduce a SecretStore port | Proposed |
 | DEC-015-09 | Use managed key management for production encryption | Proposed |
 | DEC-017-11 | Resolve provider credentials through `SecretStore` | Proposed |
+| ADR-019-07 | Use PostgreSQL for transactional control-plane configuration | Proposed |
+| ADR-019-08 | Use an external secrets manager for provider secrets | Proposed |
 
 ## 13. Related Documents
 
@@ -252,3 +254,5 @@ Use generated test credentials. Never use real provider credentials in automated
 - `docs/02-domain-discovery/anti-corruption-layers.md`
 - `docs/architecture/provider-integration-architecture.md`
 - `docs/architecture/provider-testing-strategy.md`
+- `docs/08-admin-control-plane/credential-management.md`
+- `docs/08-admin-control-plane/adr/ADR-019-06-secrets-management.md`

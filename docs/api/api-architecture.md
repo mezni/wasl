@@ -62,7 +62,7 @@ These are gateway-owned management APIs, not part of the OpenAI-compatible infer
 | `GET` | `/admin/v1/routing-policies` | List routing policies |
 | `PUT` | `/admin/v1/routing-policies/{id}` | Update routing policy |
 
-Administrative APIs use the authorization model in `docs/security/authorization-and-tenant-isolation.md`. Do not expose administrative operations through client inference credentials.
+Administrative APIs use the authorization model in `docs/security/authorization-and-tenant-isolation.md`. Do not expose administrative operations through client inference credentials. The complete `/admin/v1` management contract is defined in `docs/08-admin-control-plane/management-api-specification.md`; `/admin/v1` is canonical and the earlier `/api/admin/v1` draft form is not used.
 
 ## 5. Operational Endpoints
 
@@ -200,3 +200,5 @@ This is a logical target structure. The API crate must depend on application int
 - `docs/api/error-responses.md`
 - `docs/application/application-layer.md`
 - `docs/architecture/dependency-inversion-and-ports.md`
+- `docs/08-admin-control-plane/README.md`
+- `docs/08-admin-control-plane/management-api-specification.md`

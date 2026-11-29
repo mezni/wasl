@@ -135,6 +135,7 @@ Use safe gateway-owned templates. See `docs/api/error-responses.md`.
 | DEC-015-14 | Never log credentials or sensitive request content by default | Proposed |
 | DEC-015-15 | Maintain security audit records | Proposed |
 | DEC-018-10 | Redact sensitive observability content by default | Proposed |
+| ADR-019-11 | Maintain append-only administrative audit logs | Proposed |
 
 ## 11. Related Documents
 
@@ -147,4 +148,6 @@ Use safe gateway-owned templates. See `docs/api/error-responses.md`.
 - `docs/architecture/error-handling.md`
 - `docs/operations/observability-security.md`
 - `docs/operations/structured-logging.md`
+- `docs/08-admin-control-plane/audit-logging.md`
+- `docs/08-admin-control-plane/credential-management.md`
 - `docs/operations/runbook.md`

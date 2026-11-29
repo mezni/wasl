@@ -139,7 +139,7 @@ Check library compatibility and versions before implementation. Prefer a small n
 
 ## 8. Operational Endpoints
 
-The API exposes `GET /metrics` as a restricted Prometheus endpoint. Health endpoints are defined in `docs/api/api-architecture.md`.
+The API exposes `GET /metrics` as a restricted Prometheus endpoint. Health endpoints are defined in `docs/api/api-architecture.md`. Administrative health and analytics views consume these telemetry sources without owning provider health state; see `docs/08-admin-control-plane/health-and-monitoring.md` and `docs/08-admin-control-plane/usage-and-analytics.md`.
 
 ## 9. Decisions
 
@@ -162,6 +162,8 @@ The API exposes `GET /metrics` as a restricted Prometheus endpoint. Health endpo
 - `docs/operations/structured-logging.md`
 - `docs/operations/distributed-tracing.md`
 - `docs/operations/metrics-catalog.md`
+- `docs/08-admin-control-plane/health-and-monitoring.md`
+- `docs/08-admin-control-plane/usage-and-analytics.md`
 - `docs/operations/llm-usage-and-cost-monitoring.md`
 - `docs/operations/slo-sli-error-budget.md`
 - `docs/operations/alerting-strategy.md`

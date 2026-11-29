@@ -198,6 +198,8 @@ Cross-tenant access tests are mandatory for every organization-owned resource.
 | DEC-015-05 | Use tenant-scoped repository operations | Proposed |
 | DEC-015-06 | Use PostgreSQL RLS as additional defense where appropriate | Proposed |
 | DEC-015-12 | Use RBAC with explicit permissions initially | Proposed |
+| ADR-019-06 | Use permission-based RBAC for admin control plane | Proposed |
+| ADR-019-12 | Enforce tenant isolation across admin control plane | Proposed |
 
 ## 12. Related Documents
 
@@ -208,3 +210,6 @@ Cross-tenant access tests are mandatory for every organization-owned resource.
 - `docs/architecture/persistence-strategy.md`
 - `docs/architecture/repository-pattern.md`
 - `docs/02-domain-discovery/context-map.md`
+- `docs/08-admin-control-plane/rbac-and-permissions.md`
+- `docs/08-admin-control-plane/organization-and-tenant-management.md`
+- `docs/08-admin-control-plane/authentication-and-sessions.md`
