@@ -68,8 +68,8 @@ The design covers:
 | `docs/09-configuration-management/` | Versioned runtime configuration |
 | `docs/10-observability/` | Telemetry architecture |
 | `docs/11-security/` | Security architecture |
-| `docs/13-infrastructure/` | Runtime infrastructure concerns |
-| `docs/14-operations/` | Operational runbooks |
+| `docs/15-infrastructure/` | Runtime infrastructure concerns |
+| `docs/16-operations/` | Operational runbooks |
 | `docs/12-deployment/` | Authoritative deployment architecture |
 
 ## 5. ADR Index
@@ -143,5 +143,5 @@ The design covers:
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/README.md`
 - `docs/11-security/README.md`
-- `docs/13-infrastructure/database-migrations-and-testing.md`
-- `docs/14-operations/runbook.md`
+- `docs/15-infrastructure/database-migrations-and-testing.md`
+- `docs/16-operations/runbook.md`

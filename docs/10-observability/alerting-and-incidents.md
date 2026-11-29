@@ -87,7 +87,7 @@ flowchart LR
 
 | Runbook | Source |
 |---|---|
-| General operations | `docs/14-operations/runbook.md` |
+| General operations | `docs/16-operations/runbook.md` |
 | Observability architecture | `observability-architecture.md` |
 | Provider monitoring | `provider-monitoring.md` |
 | Circuit breaker monitoring | `circuit-breaker-monitoring.md` |

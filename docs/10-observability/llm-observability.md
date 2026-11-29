@@ -134,4 +134,4 @@ Recommended panels:
 - `token-and-cost-tracking.md`
 - `provider-monitoring.md`
 - `slis-slos-error-budgets.md`
-- `docs/14-operations/llm-usage-and-cost-monitoring.md`
+- `docs/16-operations/llm-usage-and-cost-monitoring.md`

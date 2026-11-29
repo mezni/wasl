@@ -270,7 +270,7 @@ Never allow a repository to silently commit part of a multi-repository business 
 | Integration | Outbox records commit with state changes |
 | Application test | Repository ports replaced with test doubles |
 
-Repository integration tests should use a real PostgreSQL test instance. See `docs/13-infrastructure/database-migrations-and-testing.md`.
+Repository integration tests should use a real PostgreSQL test instance. See `docs/15-infrastructure/database-migrations-and-testing.md`.
 
 ## 12. Decisions
 
@@ -286,7 +286,7 @@ Repository integration tests should use a real PostgreSQL test instance. See `do
 
 - `docs/06-architecture/persistence-strategy.md`
 - `docs/06-architecture/transaction-management.md`
-- `docs/13-infrastructure/database-migrations-and-testing.md`
+- `docs/15-infrastructure/database-migrations-and-testing.md`
 - `docs/06-architecture/dependency-inversion-and-ports.md`
 - `docs/03-domain-modeling/repository-boundaries.md`
 - `docs/03-domain-modeling/aggregate-design.md`

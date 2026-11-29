@@ -108,6 +108,6 @@ Allowed metadata examples:
 ## 11. Related Documents
 
 - `docs/11-security/foundations/data-protection-and-audit.md`
-- `docs/14-operations/observability-security.md`
+- `docs/16-operations/observability-security.md`
 - `authentication-and-sessions.md`
 - `rbac-and-permissions.md`
