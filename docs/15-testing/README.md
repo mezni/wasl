@@ -69,6 +69,7 @@ The `adr/` subdirectory holds the four governance records listed below.
 | `../13-reliability/fault-injection-testing.md` | Failure injection levels and verification matrix |
 | `../14-performance/regression-testing.md` | Performance baselines and regression checks |
 | `../17-data-architecture/database-schema.md` | Canonical tables, constraints, and ownership under test |
+| `../security/security-testing.md` | Step 29 authentication and authorization security test matrix |
 | `../16-infrastructure/database-migrations-and-testing.md` | Migration and persistence verification |
 | `../18-operations/runbook.md` | Operational procedures and incident evidence |
 
@@ -133,6 +134,8 @@ This directory adds test evidence for designs defined elsewhere. It does not rep
 - `../14-performance/README.md`
 - `../16-infrastructure/database-migrations-and-testing.md`
 - `../18-operations/runbook.md`
+- `../security/security-testing.md`
+- `../implementation/authentication-authorization-roadmap.md`
 - `testing-strategy.md`
 - `testing-pyramid.md`
 - `rust-testing-toolchain.md`

@@ -106,6 +106,9 @@ Build the control plane incrementally. Do not implement all modules simultaneous
 ## 7. Related Documents
 
 - `docs/04-api/api-architecture.md`
+- `docs/security/README.md`
+- `docs/19-identity-and-access/README.md`
+- `docs/implementation/authentication-authorization-roadmap.md`
 - `docs/11-security/foundations/security-architecture.md`
 - `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `docs/11-security/foundations/secrets-management.md`

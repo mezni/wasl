@@ -58,6 +58,8 @@ Security must be enforced across the full request lifecycle:
 | `docs/09-configuration-management/` | Configuration versioning and publication |
 | `docs/10-observability/` | Telemetry, redaction, and investigation |
 | `docs/17-data-architecture/` | Credential metadata, tenant isolation, and durable audit storage |
+| `docs/security/` | Step 29 authentication, authorization, and RBAC implementation design |
+| `docs/19-identity-and-access/` | Step 29 numbered index for the identity and access design set |
 | `docs/12-deployment/` | Production deployment, container, and infrastructure controls |
 | `docs/11-security/` | Authoritative detailed security architecture |
 
@@ -152,6 +154,9 @@ This directory extends `docs/11-security/foundations/`; it does not replace oper
 
 - `docs/11-security/foundations/security-architecture.md`
 - `docs/11-security/foundations/threat-model.md`
+- `docs/security/README.md`
+- `docs/19-identity-and-access/README.md`
+- `docs/implementation/authentication-authorization-roadmap.md`
 - `docs/08-admin-control-plane/rbac-and-permissions.md`
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/README.md`
