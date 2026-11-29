@@ -161,7 +161,7 @@ A failing reliability test blocks release in the same way as a functional test f
 - `docs/15-testing/configuration-testing.md`
 - `docs/15-testing/resilience-testing.md`
 - `docs/16-infrastructure/database-migrations-and-testing.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`
 - `chaos-engineering.md`
 - `configuration-recovery.md`
 - `distributed-coordination.md`

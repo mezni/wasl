@@ -131,4 +131,4 @@ Update the model when peak RPS, active streams, stream duration, payload size, p
 - `../09-configuration-management/configuration-snapshots.md`
 - `../10-observability/performance-and-reliability.md`
 - `../16-infrastructure/database-migrations-and-testing.md`
-- `../17-operations/metrics-catalog.md`
+- `../18-operations/metrics-catalog.md`

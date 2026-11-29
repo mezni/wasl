@@ -127,6 +127,6 @@ The adapter suite is accepted when every matrix case produces the documented `Pr
 - [Secrets Management](../11-security/foundations/secrets-management.md)
 - [Data Protection and Audit](../11-security/foundations/data-protection-and-audit.md)
 - [Streaming Resilience](../13-reliability/streaming-resilience.md)
-- [Structured Logging](../17-operations/structured-logging.md)
+- [Structured Logging](../18-operations/structured-logging.md)
 - [End-to-End Testing](./end-to-end-testing.md)
 - [Streaming and Cancellation Testing](./streaming-and-cancellation-testing.md)

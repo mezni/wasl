@@ -158,4 +158,4 @@ Load shedding is accepted only when every excess request receives a fast, standa
 - `docs/10-observability/metrics-strategy.md`
 - `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `docs/12-deployment/capacity-planning.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`

@@ -55,4 +55,4 @@ A primary provider can be unavailable, saturated, or unhealthy while an alternat
 - [`../streaming-resilience.md`](../streaming-resilience.md)
 - [`ADR-024-02: Retry Policy`](ADR-024-02-retry-policy.md)
 - [`ADR-024-04: Circuit Breaker`](ADR-024-04-circuit-breaker.md)
-- `docs/17-operations/llm-usage-and-cost-monitoring.md`
+- `docs/18-operations/llm-usage-and-cost-monitoring.md`

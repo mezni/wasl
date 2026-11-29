@@ -81,7 +81,7 @@ Severity is operational impact. It must not be confused with retryability or err
 
 ## 8. Related Documents
 
-- `docs/17-operations/slo-sli-error-budget.md`
-- `docs/17-operations/metrics-catalog.md`
-- `docs/17-operations/runbook.md`
-- `docs/17-operations/observability-architecture.md`
+- `docs/18-operations/slo-sli-error-budget.md`
+- `docs/18-operations/metrics-catalog.md`
+- `docs/18-operations/runbook.md`
+- `docs/18-operations/observability-architecture.md`

@@ -108,7 +108,7 @@ Audit requirements are defined in [`../11-security/audit-logging.md`](../11-secu
 | Integration | Testcontainers-backed database plus real middleware stack | Authentication precedes routing and usage accounting |
 | End-to-end | `/v1` and `/admin/v1` requests against an ephemeral deployment | Cross-tenant and escalation attempts fail closed |
 | Manual | OWASP ZAP or Burp Suite against staging | Session, CSRF, and privilege boundaries reviewed |
-| Incident | Revocation drill from [`../17-operations/runbook.md`](../17-operations/runbook.md) | Revocation propagates and is audited |
+| Incident | Revocation drill from [`../18-operations/runbook.md`](../18-operations/runbook.md) | Revocation propagates and is audited |
 
 ## 9. Acceptance
 

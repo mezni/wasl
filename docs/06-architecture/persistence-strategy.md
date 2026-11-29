@@ -26,25 +26,47 @@ SQLx is the proposed database access library. Redis, dedicated brokers, and sepa
 PostgreSQL
 ├── identity
 │   ├── organizations
+│   ├── tenants
+│   ├── users
+│   ├── organization_members
+│   └── applications
+├── security
 │   ├── api_keys
-│   └── organization_members
-├── catalog
+│   └── provider_credentials
+├── provider
 │   ├── providers
-│   ├── models
 │   └── provider_models
 ├── routing
-│   └── routing_policies
-├── inference
-│   ├── inferences
-│   └── inference_attempts
-├── usage
-│   └── usage_records
-└── messaging
-    ├── integration_outbox
-    └── integration_inbox
+│   ├── model_aliases
+│   ├── routing_policies
+│   ├── routing_targets
+│   └── tenant_model_permissions
+├── governance
+│   ├── rate_limit_policies
+│   ├── quota_policies
+│   └── budgets
+├── billing
+│   ├── usage_records
+│   ├── usage_costs
+│   └── pricing_versions
+├── configuration
+│   ├── configurations
+│   ├── configuration_versions
+│   ├── configuration_publications
+│   └── configuration_instance_states
+├── audit
+│   ├── audit_events
+│   └── security_events
+├── integration
+│   ├── outbox_events
+│   └── inbox_events
+└── operations
+    ├── logical_requests
+    ├── provider_attempts
+    └── idempotency_records
 ```
 
-This is a proposed organization. Confirm final table ownership against `docs/02-domain-discovery/context-map.md` before implementing migrations.
+The canonical physical schema and table names are in `docs/17-data-architecture/database-schema.md`; this document follows that map. Bounded-context ownership is recorded in `docs/17-data-architecture/adr/ADR-028-002-bounded-context-schemas.md`.
 
 A single PostgreSQL database with explicit schemas is sufficient for the initial modular monolith. Schema ownership does not require a separate database per bounded context.
 
@@ -53,9 +75,9 @@ A single PostgreSQL database with explicit schemas is sufficient for the initial
 The generic `Inference` concept corresponds to the `LogicalRequest` aggregate in this repository.
 
 ```sql
-CREATE SCHEMA IF NOT EXISTS inference;
+CREATE SCHEMA IF NOT EXISTS operations;
 
-CREATE TABLE inference.inferences (
+CREATE TABLE operations.logical_requests (
     id UUID PRIMARY KEY,
     organization_id UUID NOT NULL,
     model_id UUID NOT NULL,
@@ -81,15 +103,15 @@ CREATE TABLE inference.inferences (
         )
 );
 
-CREATE UNIQUE INDEX uq_inference_idempotency
-    ON inference.inferences (
+CREATE UNIQUE INDEX uq_logical_request_idempotency
+    ON operations.logical_requests (
         organization_id,
         idempotency_key
     )
     WHERE idempotency_key IS NOT NULL;
 
 CREATE INDEX idx_inference_organization_created
-    ON inference.inferences (
+    ON operations.logical_requests (
         organization_id,
         created_at DESC
     );
@@ -111,10 +133,10 @@ A database constraint does not replace domain validation. Both protect different
 A single inference may produce multiple provider attempts through retries and fallback.
 
 ```sql
-CREATE TABLE inference.inference_attempts (
+CREATE TABLE operations.provider_attempts (
     id UUID PRIMARY KEY,
-    inference_id UUID NOT NULL
-        REFERENCES inference.inferences(id),
+    logical_request_id UUID NOT NULL
+        REFERENCES operations.logical_requests(id),
 
     provider_id UUID NOT NULL,
     model_id UUID NOT NULL,
@@ -128,7 +150,7 @@ CREATE TABLE inference.inference_attempts (
     completed_at TIMESTAMPTZ,
 
     CONSTRAINT uq_inference_attempt_number
-        UNIQUE (inference_id, attempt_number)
+        UNIQUE (logical_request_id, attempt_number)
 );
 ```
 
@@ -139,11 +161,11 @@ Whether this table is managed by `InferenceRepository` or `ProviderAttemptReposi
 ## 6. Usage Records
 
 ```sql
-CREATE SCHEMA IF NOT EXISTS usage;
+CREATE SCHEMA IF NOT EXISTS billing;
 
-CREATE TABLE usage.usage_records (
+CREATE TABLE billing.usage_records (
     id UUID PRIMARY KEY,
-    inference_id UUID NOT NULL UNIQUE,
+    logical_request_id UUID NOT NULL UNIQUE,
 
     organization_id UUID NOT NULL,
     provider_id UUID NOT NULL,
@@ -164,14 +186,14 @@ CREATE TABLE usage.usage_records (
 );
 ```
 
-The unique `inference_id` is valid only if the business rule is one usage record per inference. If multiple billable usage entries per inference become possible, revise the key and idempotency model.
+The unique `logical_request_id` is valid only if the business rule is one usage record per inference. If multiple billable usage entries per inference become possible, revise the key and idempotency model.
 
 ## 7. Messaging Tables
 
-The `messaging` schema contains:
+The `integration` schema contains:
 
-- `integration_outbox` for committed integration events.
-- `integration_inbox` for consumer deduplication.
+- `outbox_events` for committed integration events.
+- `inbox_events` for consumer deduplication.
 
 Definitions and retry behavior are documented in `docs/03-domain-modeling/event-delivery-and-outbox.md`. Do not duplicate those definitions here.
 
@@ -179,16 +201,16 @@ Definitions and retry behavior are documented in `docs/03-domain-modeling/event-
 
 | Table or group | Owner | Access path |
 |---|---|---|
-| `inference.inferences` | Inference | `InferenceRepository` |
-| `inference.inference_attempts` | Inference | Aggregate repository or `ProviderAttemptRepository` |
+| `operations.logical_requests` | Inference | `InferenceRepository` |
+| `operations.provider_attempts` | Inference | Aggregate repository or `ProviderAttemptRepository` |
 | `identity.organizations` | Organization Management | `OrganizationRepository` |
-| `identity.api_keys` | Identity & Access | `ApiKeyRepository` |
-| `catalog.providers` | Provider Management | `ProviderRepository` |
-| `catalog.models` | Model Catalog | `ModelRepository` |
+| `security.api_keys` | Security & Credentials | `ApiKeyRepository` |
+| `provider.providers` | Provider Management | `ProviderRepository` |
+| `provider.provider_models` | Provider Management | `ProviderModelRepository` |
 | `routing.routing_policies` | Routing | `RoutingPolicyRepository` |
-| `usage.usage_records` | Usage & Billing | `UsageRepository` |
-| `messaging.integration_outbox` | Event delivery | `OutboxWriter` |
-| `messaging.integration_inbox` | Event delivery | Inbox repository |
+| `billing.usage_records` | Usage & Billing | `UsageRepository` |
+| `integration.outbox_events` | Event delivery | `OutboxWriter` |
+| `integration.inbox_events` | Event delivery | Inbox repository |
 
 Do not create a repository simply because a table exists. Internal persistence tables do not automatically become aggregate roots.
 
@@ -216,14 +238,14 @@ Mapping examples are in `docs/06-architecture/repository-pattern.md`.
 
 ## 11. Security-Related Persistence
 
-The `identity.api_keys` table stores metadata and a verifier, never a plaintext client key.
+The `security.api_keys` table stores metadata and a keyed HMAC-SHA-256 verifier, never a plaintext client key.
 
 | Field | Purpose |
 |---|---|
 | `id` | Internal API key identifier |
 | `organization_id` | Owning organization |
 | `key_prefix` | Public lookup prefix |
-| `key_hash` | Cryptographic verifier |
+| `verifier` | Keyed HMAC-SHA-256 verifier |
 | `status` | Active, revoked, or expired |
 | `expires_at` | Optional expiration |
 | `last_used_at` | Last successful use |
@@ -252,6 +274,9 @@ Provider credentials are stored outside ordinary provider configuration and reso
 
 ## 13. Related Documents
 
+- `docs/17-data-architecture/data-architecture.md`
+- `docs/17-data-architecture/database-schema.md`
+- `docs/17-data-architecture/consistency-and-transactions.md`
 - `docs/06-architecture/repository-pattern.md`
 - `docs/06-architecture/transaction-management.md`
 - `docs/16-infrastructure/database-migrations-and-testing.md`

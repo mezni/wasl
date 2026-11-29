@@ -55,4 +55,4 @@ When arrival rate exceeds service capacity, waiting indefinitely increases laten
 - [`../graceful-degradation.md`](../graceful-degradation.md)
 - [`ADR-024-03: Retry Budget`](ADR-024-03-retry-budget.md)
 - [`ADR-024-06: Bulkhead Isolation`](ADR-024-06-bulkhead-isolation.md)
-- `docs/17-operations/slo-sli-error-budget.md`
+- `docs/18-operations/slo-sli-error-budget.md`

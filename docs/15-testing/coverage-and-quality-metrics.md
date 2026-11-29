@@ -41,7 +41,7 @@ These expectations are qualitative by design. Different layers carry different r
 
 ## 5. Reporting
 
-Publish per-layer coverage and mutation summaries, pass rates, security findings, performance deltas, and flaky queues with each mainline build. Trend reports are reviewed on the scheduled cadence in [`ci-testing-pipeline.md`](ci-testing-pipeline.md). Operational follow-up uses [`../17-operations/runbook.md`](../17-operations/runbook.md) and [`../17-operations/metrics-catalog.md`](../17-operations/metrics-catalog.md).
+Publish per-layer coverage and mutation summaries, pass rates, security findings, performance deltas, and flaky queues with each mainline build. Trend reports are reviewed on the scheduled cadence in [`ci-testing-pipeline.md`](ci-testing-pipeline.md). Operational follow-up uses [`../18-operations/runbook.md`](../18-operations/runbook.md) and [`../18-operations/metrics-catalog.md`](../18-operations/metrics-catalog.md).
 
 ## 6. Related Documents
 

@@ -163,3 +163,6 @@ Testcontainers can be introduced when local and CI environments need isolated Po
 - `docs/13-reliability/database-resilience.md`
 - `docs/15-testing/postgres-testing.md`
 - `docs/15-testing/redis-testing.md`
+- `docs/17-data-architecture/database-schema.md`
+- `docs/17-data-architecture/indexing-and-partitioning.md`
+- `docs/17-data-architecture/consistency-and-transactions.md`

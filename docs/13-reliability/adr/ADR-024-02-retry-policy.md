@@ -55,4 +55,4 @@ Provider connections, transient overload, and short network faults can be recove
 - [`../idempotency-and-deduplication.md`](../idempotency-and-deduplication.md)
 - [`ADR-024-03: Retry Budget`](ADR-024-03-retry-budget.md)
 - [`ADR-024-04: Circuit Breaker`](ADR-024-04-circuit-breaker.md)
-- `docs/17-operations/metrics-catalog.md`
+- `docs/18-operations/metrics-catalog.md`

@@ -104,8 +104,8 @@ Retention periods remain an open discovery question where not yet decided. Do no
 
 ## 9. Related Documents
 
-- `docs/17-operations/structured-logging.md`
-- `docs/17-operations/distributed-tracing.md`
-- `docs/17-operations/metrics-catalog.md`
+- `docs/18-operations/structured-logging.md`
+- `docs/18-operations/distributed-tracing.md`
+- `docs/18-operations/metrics-catalog.md`
 - `docs/11-security/foundations/data-protection-and-audit.md`
 - `docs/11-security/foundations/security-architecture.md`

@@ -58,7 +58,7 @@ Every test fixture uses `<synthetic-key>` instead of a real credential. A test f
 | Test artifacts | JUnit XML, traces, HAR files, screenshots, and dumps contain only `<synthetic-key>` values |
 | Admin reads and diffs | Secret fields remain write-only and are never echoed |
 
-Verification combines automated artifact scanning, log assertions inside integration tests, and redaction tests in [`../11-security/data-privacy-and-redaction.md`](../11-security/data-privacy-and-redaction.md). Logging rules are in [`../17-operations/structured-logging.md`](../17-operations/structured-logging.md) and [`../17-operations/observability-security.md`](../17-operations/observability-security.md).
+Verification combines automated artifact scanning, log assertions inside integration tests, and redaction tests in [`../11-security/data-privacy-and-redaction.md`](../11-security/data-privacy-and-redaction.md). Logging rules are in [`../18-operations/structured-logging.md`](../18-operations/structured-logging.md) and [`../18-operations/observability-security.md`](../18-operations/observability-security.md).
 
 ## 6. Related Documents
 

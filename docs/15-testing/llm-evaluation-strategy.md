@@ -29,7 +29,7 @@ The evaluation harness calls controlled provider endpoints or explicitly approve
 | Safety | Refusal and handling behavior matches the safety policy | Safety-case labels and policy-specific rubric |
 | Consistency | Outputs remain acceptably stable across repeated runs | Repeated-run variance and regression comparison |
 | Latency | TTFT and total response time within the declared envelope | Timestamped evaluator runs; attribution follows [`../14-performance/load-testing-strategy.md`](../14-performance/load-testing-strategy.md) |
-| Cost | Tokens and estimated cost per successful task stay within budget | Usage records and cost estimates from [`../17-operations/llm-usage-and-cost-monitoring.md`](../17-operations/llm-usage-and-cost-monitoring.md) |
+| Cost | Tokens and estimated cost per successful task stay within budget | Usage records and cost estimates from [`../18-operations/llm-usage-and-cost-monitoring.md`](../18-operations/llm-usage-and-cost-monitoring.md) |
 
 Schema conformance is not semantic equivalence. A structurally valid JSON object can still answer the wrong question.
 
@@ -107,4 +107,4 @@ Evaluation is accepted when gateway correctness and model quality are reported s
 - [`../09-configuration-management/configuration-snapshots.md`](../09-configuration-management/configuration-snapshots.md)
 - [`../11-security/data-privacy-and-redaction.md`](../11-security/data-privacy-and-redaction.md)
 - [`../14-performance/cost-performance-optimization.md`](../14-performance/cost-performance-optimization.md)
-- [`../17-operations/metrics-catalog.md`](../17-operations/metrics-catalog.md)
+- [`../18-operations/metrics-catalog.md`](../18-operations/metrics-catalog.md)

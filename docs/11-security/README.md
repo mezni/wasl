@@ -57,6 +57,7 @@ Security must be enforced across the full request lifecycle:
 | `docs/08-admin-control-plane/` | Admin API and application architecture |
 | `docs/09-configuration-management/` | Configuration versioning and publication |
 | `docs/10-observability/` | Telemetry, redaction, and investigation |
+| `docs/17-data-architecture/` | Credential metadata, tenant isolation, and durable audit storage |
 | `docs/12-deployment/` | Production deployment, container, and infrastructure controls |
 | `docs/11-security/` | Authoritative detailed security architecture |
 

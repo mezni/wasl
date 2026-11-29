@@ -39,7 +39,7 @@ Initial approach: shared PostgreSQL tables with mandatory `tenant_id` on tenant-
 
 ```sql
 SELECT *
-FROM tenant_api_keys
+FROM security.api_keys
 WHERE id = $1
   AND tenant_id = $2;
 ```
@@ -108,4 +108,6 @@ A tenant ID in a URL is a resource selector, not proof of authorization. Every a
 
 - `authorization-and-rbac.md`
 - `docs/11-security/foundations/authorization-and-tenant-isolation.md`
+- `docs/17-data-architecture/adr/ADR-028-003-tenant-isolation.md`
+- `docs/17-data-architecture/database-schema.md`
 - `docs/10-observability/tenant-observability.md`

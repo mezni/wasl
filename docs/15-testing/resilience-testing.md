@@ -62,7 +62,7 @@ WireMock and Toxiproxy provide deterministic L2 and L3 faults; Chaos Mesh is lim
 | Last-known-good config valid | Applied version and checksum unchanged during config faults; reconciliation succeeds afterward |
 | Logs and metrics identify failure | Normalized reason, failure-domain key, request ID, trace ID, and attempt index are present without sensitive content |
 
-Observability requirements are in [`../17-operations/metrics-catalog.md`](../17-operations/metrics-catalog.md) and [`../17-operations/structured-logging.md`](../17-operations/structured-logging.md).
+Observability requirements are in [`../18-operations/metrics-catalog.md`](../18-operations/metrics-catalog.md) and [`../18-operations/structured-logging.md`](../18-operations/structured-logging.md).
 
 ## 6. Policy Invariants Under Fault
 
@@ -83,7 +83,7 @@ Provider execution and classification rules are in [`../13-reliability/provider-
 | Merge check | L2 | Testcontainers and Toxiproxy integration matrix passes |
 | Nightly | L3 | Failover, idempotency, outbox replay, and breaker recovery pass |
 | Scheduled staging | L4 | Chaos Mesh cases pass with SLO guardrails and automatic abort |
-| Manual game day | L5 | Approved plan, narrow scope, kill switch, and [`../17-operations/runbook.md`](../17-operations/runbook.md) |
+| Manual game day | L5 | Approved plan, narrow scope, kill switch, and [`../18-operations/runbook.md`](../18-operations/runbook.md) |
 
 A failing resilience test blocks release in the same way as a functional test failure.
 
@@ -98,4 +98,4 @@ Resilience testing is accepted when all twelve failure scenarios are reproducibl
 - [`../13-reliability/redis-resilience.md`](../13-reliability/redis-resilience.md)
 - [`../13-reliability/database-resilience.md`](../13-reliability/database-resilience.md)
 - [`../14-performance/load-testing-strategy.md`](../14-performance/load-testing-strategy.md)
-- [`../17-operations/slo-sli-error-budget.md`](../17-operations/slo-sli-error-budget.md)
+- [`../18-operations/slo-sli-error-budget.md`](../18-operations/slo-sli-error-budget.md)

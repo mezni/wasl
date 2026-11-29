@@ -113,10 +113,10 @@ The complete key is displayed only at creation. Subsequent reads return metadata
 ## 9. Storage Schema Direction
 
 ```sql
-CREATE TABLE tenant_api_keys (
+CREATE TABLE security.api_keys (
     id UUID PRIMARY KEY,
     tenant_id UUID NOT NULL,
-    key_prefix TEXT NOT NULL,
+    key_prefix TEXT NOT NULL UNIQUE,
     verifier TEXT NOT NULL,
     permissions JSONB NOT NULL,
     status TEXT NOT NULL,
@@ -126,8 +126,8 @@ CREATE TABLE tenant_api_keys (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX idx_tenant_api_keys_tenant
-    ON tenant_api_keys (tenant_id);
+CREATE INDEX idx_api_keys_tenant_status
+    ON security.api_keys (tenant_id, status);
 ```
 
 ## 10. Security Requirements

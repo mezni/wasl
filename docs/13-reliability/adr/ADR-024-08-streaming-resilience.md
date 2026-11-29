@@ -55,4 +55,4 @@ Streaming responses are long-lived, hold provider and gateway resources, and may
 - [`../timeout-and-deadline-management.md`](../timeout-and-deadline-management.md)
 - [`ADR-024-05: Provider Failover`](ADR-024-05-provider-failover.md)
 - [`ADR-024-09: Idempotency`](ADR-024-09-idempotency.md)
-- `docs/17-operations/distributed-tracing.md`
+- `docs/18-operations/distributed-tracing.md`

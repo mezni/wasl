@@ -155,7 +155,7 @@ Transaction patterns are defined in `docs/06-architecture/transaction-management
 | Quota or financial approval | Use the primary unless an explicit safe model is documented |
 | Writes and idempotency claims | Primary only |
 
-Monitor replica lag as a first-class performance signal. Route away from lagging replicas using `docs/12-deployment/high-availability.md` and `docs/17-operations/runbook.md`.
+Monitor replica lag as a first-class performance signal. Route away from lagging replicas using `docs/12-deployment/high-availability.md` and `docs/18-operations/runbook.md`.
 
 ## 11. Metrics and Acceptance
 

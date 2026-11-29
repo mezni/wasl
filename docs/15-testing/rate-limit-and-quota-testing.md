@@ -63,7 +63,7 @@ Redis degraded modes follow [`../13-reliability/redis-resilience.md`](../13-reli
 | Q-09 | Failed provider request | Provider returns a non-billable normalized failure | Reservation released or finalized per documented policy; no charge for non-billable failure |
 | Q-10 | Partial stream | Reset a stream after some tokens are emitted | Charge actual reported tokens once; reservation reconciled; cancellation releases outstanding reservation |
 
-Cost must be derived from usage records, not dashboard aggregates, as required by [`../17-operations/llm-usage-and-cost-monitoring.md`](../17-operations/llm-usage-and-cost-monitoring.md).
+Cost must be derived from usage records, not dashboard aggregates, as required by [`../18-operations/llm-usage-and-cost-monitoring.md`](../18-operations/llm-usage-and-cost-monitoring.md).
 
 ## 6. Critical Invariant: Concurrent Hard Budget
 
@@ -101,7 +101,7 @@ Published policy versions are consumed atomically from [`../09-configuration-man
 1. Rejections are attributed to the owning limit or budget using bounded labels.
 2. Metrics distinguish rate-limit, quota, concurrency, and budget denials from overload `503` responses.
 3. No key value, tenant secret, prompt, completion, or raw provider error body appears in telemetry.
-4. Warning and hard-limit alerts use usage records and budget status, as specified in [`../17-operations/metrics-catalog.md`](../17-operations/metrics-catalog.md).
+4. Warning and hard-limit alerts use usage records and budget status, as specified in [`../18-operations/metrics-catalog.md`](../18-operations/metrics-catalog.md).
 
 ## 8. Test Levels and Gates
 
@@ -125,4 +125,4 @@ Rate-limit and quota testing is accepted when all threshold and reset cases hold
 - [`../09-configuration-management/configuration-consistency.md`](../09-configuration-management/configuration-consistency.md)
 - [`../11-security/README.md`](../11-security/README.md)
 - [`../13-reliability/reliability-architecture.md`](../13-reliability/reliability-architecture.md)
-- [`../17-operations/runbook.md`](../17-operations/runbook.md)
+- [`../18-operations/runbook.md`](../18-operations/runbook.md)

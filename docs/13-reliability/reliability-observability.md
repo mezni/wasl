@@ -4,7 +4,7 @@
 
 Extend the Step 21 metrics catalog with reliability-specific signals and one standardized failure taxonomy so that failures, retries, isolation, degradation, and recovery are measured consistently.
 
-This document defines what to record. Operational alert routing remains in `docs/17-operations/alerting-strategy.md`.
+This document defines what to record. Operational alert routing remains in `docs/18-operations/alerting-strategy.md`.
 
 ## 2. Relationship to Step 21
 
@@ -16,7 +16,7 @@ This document defines what to record. Operational alert routing remains in `docs
 | Infrastructure metrics | Add dependency outage, config freshness, coordination, and region signals |
 | Cardinality rules | Enforce one bounded label vocabulary across all reliability metrics |
 
-Existing metric names remain canonical where already defined in `docs/10-observability/metrics-strategy.md` and `docs/17-operations/metrics-catalog.md`.
+Existing metric names remain canonical where already defined in `docs/10-observability/metrics-strategy.md` and `docs/18-operations/metrics-catalog.md`.
 
 ## 3. Failure Classification Principles
 
@@ -176,7 +176,7 @@ A successful retry increments `gateway_retries_total` but does not increment `ga
 | `gateway_global_quota_adjustments_total` | Counter | `policy`, `outcome` |
 | `gateway_residency_denials_total` | Counter | `policy`, `region`, `outcome` |
 
-Canonical outbox metric names from `docs/17-operations/metrics-catalog.md` remain authoritative; this table adds reliability-specific age and reconciliation views.
+Canonical outbox metric names from `docs/18-operations/metrics-catalog.md` remain authoritative; this table adds reliability-specific age and reconciliation views.
 
 ## 10. Accounting Rules
 
@@ -227,8 +227,8 @@ No alert, dashboard, or metric may contain prompts, completions, API keys, crede
 - `docs/10-observability/metrics-strategy.md`
 - `docs/10-observability/slis-slos-error-budgets.md`
 - `docs/11-security/README.md`
-- `docs/17-operations/metrics-catalog.md`
-- `docs/17-operations/alerting-strategy.md`
+- `docs/18-operations/metrics-catalog.md`
+- `docs/18-operations/alerting-strategy.md`
 - `configuration-recovery.md`
 - `distributed-coordination.md`
 - `multi-region-reliability.md`

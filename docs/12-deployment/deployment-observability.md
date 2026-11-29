@@ -59,5 +59,5 @@ Define a post-deployment verification window with explicit success criteria. Pro
 ## 7. Related Documents
 
 - `docs/10-observability/README.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`
 - `release-management.md`

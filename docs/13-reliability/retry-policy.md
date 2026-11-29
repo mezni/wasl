@@ -164,7 +164,7 @@ Configuration is versioned through `docs/09-configuration-management/`. Changes 
 
 ## 9. Observability
 
-Emit one bounded event per retry decision with domain key, attempt index, normalized class, delay, and stop reason. Record metrics in `docs/10-observability/` and `docs/17-operations/metrics-catalog.md`. Never record prompts, completions, credentials, or raw provider error bodies.
+Emit one bounded event per retry decision with domain key, attempt index, normalized class, delay, and stop reason. Record metrics in `docs/10-observability/` and `docs/18-operations/metrics-catalog.md`. Never record prompts, completions, credentials, or raw provider error bodies.
 
 ## 10. Verification
 

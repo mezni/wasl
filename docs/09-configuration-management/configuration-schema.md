@@ -143,3 +143,5 @@ This prevents a revision from existing without durable publication intent.
 - `configuration-versioning.md`
 - `configuration-publication.md`
 - `docs/06-architecture/persistence-strategy.md`
+- `docs/17-data-architecture/database-schema.md`
+- `docs/17-data-architecture/consistency-and-transactions.md`

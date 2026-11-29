@@ -107,7 +107,7 @@ No silent switch after the first public chunk is permitted. This matches `provid
 
 ## 9. Observability
 
-Record fallback attempt, selected model, gate denials, quality downgrade flag, and final outcome. Use `docs/10-observability/` for correlation, `docs/17-operations/metrics-catalog.md` for metrics, and `docs/17-operations/alerting-strategy.md` for alerts on unexpected fallback rates.
+Record fallback attempt, selected model, gate denials, quality downgrade flag, and final outcome. Use `docs/10-observability/` for correlation, `docs/18-operations/metrics-catalog.md` for metrics, and `docs/18-operations/alerting-strategy.md` for alerts on unexpected fallback rates.
 
 ## 10. Verification
 
@@ -135,5 +135,5 @@ Record fallback attempt, selected model, gate denials, quality downgrade flag, a
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/README.md`
 - `docs/11-security/README.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`
 - `provider-failover.md`

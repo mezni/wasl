@@ -96,4 +96,6 @@ Failures report migration version, schema state, and safe constraint names; cred
 - `../06-architecture/provider-port-contracts.md`
 - `../09-configuration-management/`
 - `../13-reliability/fault-injection-testing.md`
+- `../17-data-architecture/database-schema.md`
+- `../17-data-architecture/consistency-and-transactions.md`
 - `../16-infrastructure/`

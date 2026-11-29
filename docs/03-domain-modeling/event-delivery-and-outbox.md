@@ -382,3 +382,5 @@ These choices belong in infrastructure and deployment design.
 - `docs/03-domain-modeling/aggregate-design.md`
 - `docs/09-configuration-management/configuration-publication.md`
 - `docs/09-configuration-management/adr/ADR-020-03-transactional-outbox.md`
+- `docs/17-data-architecture/adr/ADR-028-008-transactional-outbox.md`
+- `docs/17-data-architecture/database-schema.md`

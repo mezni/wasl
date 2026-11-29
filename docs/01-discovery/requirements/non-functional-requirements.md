@@ -21,7 +21,7 @@ Priority: MUST
 The gateway should minimize processing overhead introduced by request validation, authentication, routing, and response normalization.
 
 Proposed target:
-- P95 internal gateway overhead: less than 50 ms, excluding provider inference latency and external network latency. This is the internal engineering budget; the formal external API latency SLO is p95 under 300 ms in `docs/17-operations/slo-sli-error-budget.md`.
+- P95 internal gateway overhead: less than 50 ms, excluding provider inference latency and external network latency. This is the internal engineering budget; the formal external API latency SLO is p95 under 300 ms in `docs/18-operations/slo-sli-error-budget.md`.
 
 Validation:
 - Load testing.

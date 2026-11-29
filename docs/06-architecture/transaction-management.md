@@ -187,7 +187,7 @@ Without concurrency control, Worker B could overwrite Worker A's changes.
 Use a conditional update:
 
 ```sql
-UPDATE inference.inferences
+UPDATE operations.logical_requests
 SET
     status = $1,
     updated_at = NOW(),

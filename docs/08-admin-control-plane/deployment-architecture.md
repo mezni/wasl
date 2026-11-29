@@ -128,4 +128,4 @@ The admin application must remain available for management without becoming a ru
 - `configuration-publication.md`
 - `health-and-monitoring.md`
 - `docs/16-infrastructure/database-migrations-and-testing.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`

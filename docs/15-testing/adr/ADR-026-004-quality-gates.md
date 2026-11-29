@@ -54,4 +54,4 @@ A release gate must give fast feedback on pull requests while still blocking cri
 - [`../coverage-and-quality-metrics.md`](../coverage-and-quality-metrics.md)
 - [`../../14-performance/regression-testing.md`](../../14-performance/regression-testing.md)
 - [`../../16-infrastructure/database-migrations-and-testing.md`](../../16-infrastructure/database-migrations-and-testing.md)
-- [`../../17-operations/runbook.md`](../../17-operations/runbook.md)
+- [`../../18-operations/runbook.md`](../../18-operations/runbook.md)

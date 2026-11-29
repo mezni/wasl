@@ -144,4 +144,4 @@ Record results in `performance-observability.md` dashboards and update baselines
 - `../12-deployment/horizontal-scaling.md`
 - `../12-deployment/graceful-shutdown-and-stream-draining.md`
 - `../13-reliability/load-shedding.md`
-- `../17-operations/runbook.md`
+- `../18-operations/runbook.md`

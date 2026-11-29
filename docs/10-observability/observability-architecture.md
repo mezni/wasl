@@ -124,4 +124,4 @@ Domain entities must not depend on OpenTelemetry or Prometheus.
 - `metrics-strategy.md`
 - `distributed-tracing.md`
 - `performance-and-reliability.md`
-- `docs/17-operations/observability-architecture.md`
+- `docs/18-operations/observability-architecture.md`

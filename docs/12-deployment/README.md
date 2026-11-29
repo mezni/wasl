@@ -73,7 +73,7 @@ The design covers:
 | `docs/14-performance/` | Performance and capacity architecture |
 | `docs/15-testing/` | Testing architecture and quality gates |
 | `docs/16-infrastructure/` | Runtime infrastructure concerns |
-| `docs/17-operations/` | Operational runbooks |
+| `docs/18-operations/` | Operational runbooks |
 
 ## 5. ADR Index
 
@@ -151,4 +151,4 @@ The design covers:
 - `docs/14-performance/README.md`
 - `docs/14-performance/capacity-planning.md`
 - `docs/16-infrastructure/database-migrations-and-testing.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`

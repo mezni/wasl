@@ -387,7 +387,7 @@ Recommended diagnostic fields:
 | http_status | External or gateway status |
 | duration_ms | Operation duration |
 
-Sensitive request content and credentials must not be included by default. These fields feed structured logs and traces, not high-cardinality metric labels. See `docs/17-operations/structured-logging.md`, `docs/17-operations/distributed-tracing.md`, and `docs/17-operations/metrics-catalog.md`.
+Sensitive request content and credentials must not be included by default. These fields feed structured logs and traces, not high-cardinality metric labels. See `docs/18-operations/structured-logging.md`, `docs/18-operations/distributed-tracing.md`, and `docs/18-operations/metrics-catalog.md`.
 
 ## 10. Error Handling Rules
 
@@ -456,10 +456,10 @@ Sensitive request content and credentials must not be included by default. These
 - `docs/06-architecture/provider-port-contracts.md`
 - `docs/06-architecture/provider-error-mapping.md`
 - `docs/06-architecture/provider-streaming.md`
-- `docs/17-operations/structured-logging.md`
-- `docs/17-operations/distributed-tracing.md`
-- `docs/17-operations/metrics-catalog.md`
-- `docs/17-operations/alerting-strategy.md`
+- `docs/18-operations/structured-logging.md`
+- `docs/18-operations/distributed-tracing.md`
+- `docs/18-operations/metrics-catalog.md`
+- `docs/18-operations/alerting-strategy.md`
 - `docs/13-reliability/reliability-observability.md`
 - `docs/13-reliability/timeout-and-deadline-management.md`
 - `docs/13-reliability/retry-policy.md`

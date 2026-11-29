@@ -127,7 +127,7 @@ A cache must not make revocation ineffective for an unacceptably long period.
 
 ## 9. Storage Schema Direction
 
-The `identity.api_keys` table belongs to the identity schema described in `docs/06-architecture/persistence-strategy.md`.
+The `security.api_keys` table belongs to the security schema described in `docs/17-data-architecture/database-schema.md`.
 
 The table stores metadata and a verifier. It does not store plaintext keys, authorization headers, or raw client secrets.
 
@@ -175,4 +175,6 @@ Detailed design: `docs/11-security/api-key-management.md`.
 - `docs/11-security/foundations/data-protection-and-audit.md`
 - `docs/04-api/error-responses.md`
 - `docs/06-architecture/persistence-strategy.md`
+- `docs/17-data-architecture/database-schema.md`
+- `docs/17-data-architecture/adr/ADR-028-004-credential-storage.md`
 - `docs/07-domain/error-taxonomy.md`

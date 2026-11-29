@@ -4,7 +4,7 @@
 
 Define measurable reliability objectives for the gateway, including numerator, denominator, window, exclusions, owners, alerts, and response.
 
-Targets are illustrative internal starting points, not customer guarantees. Validate them after a production baseline and align them with `docs/17-operations/slo-sli-error-budget.md`.
+Targets are illustrative internal starting points, not customer guarantees. Validate them after a production baseline and align them with `docs/18-operations/slo-sli-error-budget.md`.
 
 ## 2. Measurement Principles
 
@@ -61,7 +61,7 @@ Do not exclude internal server errors, load shedding, circuit-open rejections, c
 | Configuration freshness | 99.9% of required instances | Configuration Platform | Platform lead |
 | Recovery completion | 95% within 5 min | SRE | Incident commander |
 
-Formal external API latency ownership is `docs/17-operations/slo-sli-error-budget.md`. Internal engineering budgets in `docs/14-performance/latency-budgets.md` are stricter hypotheses and do not replace the external SLO.
+Formal external API latency ownership is `docs/18-operations/slo-sli-error-budget.md`. Internal engineering budgets in `docs/14-performance/latency-budgets.md` are stricter hypotheses and do not replace the external SLO.
 
 Security-critical config staleness has a zero-tolerance local policy: the affected operation fails closed when its maximum age is exceeded.
 
@@ -106,7 +106,7 @@ For count-based SLIs, compare observed bad events to `allowed_bad_events` over t
 | Config security staleness | Any required instance exceeds maximum security-class age | Critical | Configuration Platform | Fail closed for affected operations, restore publication and reconciliation |
 | Region failover detected | Failover event with incomplete fence or reconciliation | High | SRE | Execute region failover runbook and verify split-brain controls |
 
-Alert payloads use taxonomy fields and bounded labels only. See `docs/17-operations/alerting-strategy.md`.
+Alert payloads use taxonomy fields and bounded labels only. See `docs/18-operations/alerting-strategy.md`.
 
 ## 9. Error Budget Response
 
@@ -152,10 +152,10 @@ Reports use aggregates. Per-tenant analysis belongs in authorized analytical sto
 ## 13. Related Documents
 
 - `docs/10-observability/slis-slos-error-budgets.md`
-- `docs/17-operations/slo-sli-error-budget.md`
-- `docs/17-operations/alerting-strategy.md`
-- `docs/17-operations/llm-usage-and-cost-monitoring.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/slo-sli-error-budget.md`
+- `docs/18-operations/alerting-strategy.md`
+- `docs/18-operations/llm-usage-and-cost-monitoring.md`
+- `docs/18-operations/runbook.md`
 - `configuration-recovery.md`
 - `multi-region-reliability.md`
 - `reliability-observability.md`

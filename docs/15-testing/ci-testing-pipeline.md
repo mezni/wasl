@@ -64,6 +64,6 @@ Not every expensive test runs on every PR; placement follows the pyramid recorde
 - [`../12-deployment/github-actions.md`](../12-deployment/github-actions.md)
 - [`../12-deployment/adr/ADR-023-04-cicd.md`](../12-deployment/adr/ADR-023-04-cicd.md)
 - [`../16-infrastructure/database-migrations-and-testing.md`](../16-infrastructure/database-migrations-and-testing.md)
-- [`../17-operations/runbook.md`](../17-operations/runbook.md)
+- [`../18-operations/runbook.md`](../18-operations/runbook.md)
 - [`security-testing.md`](security-testing.md)
 - [`coverage-and-quality-metrics.md`](coverage-and-quality-metrics.md)

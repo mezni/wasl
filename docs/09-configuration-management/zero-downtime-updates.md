@@ -120,4 +120,4 @@ Roll back when the new version causes elevated errors, latency, or provider fail
 - `dynamic-reloading.md`
 - `configuration-consistency.md`
 - `configuration-rollback.md`
-- `docs/17-operations/alerting-strategy.md`
+- `docs/18-operations/alerting-strategy.md`

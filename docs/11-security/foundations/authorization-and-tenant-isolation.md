@@ -88,7 +88,7 @@ Avoid:
 
 ```sql
 SELECT *
-FROM inference.inferences
+FROM operations.logical_requests
 WHERE id = $1;
 ```
 
@@ -96,7 +96,7 @@ Prefer:
 
 ```sql
 SELECT *
-FROM inference.inferences
+FROM operations.logical_requests
 WHERE id = $1
   AND organization_id = $2;
 ```
@@ -133,11 +133,11 @@ This makes tenant scope explicit in the repository contract.
 RLS provides another isolation layer.
 
 ```sql
-ALTER TABLE inference.inferences
+ALTER TABLE operations.logical_requests
 ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY inference_tenant_isolation
-ON inference.inferences
+ON operations.logical_requests
 USING (
     organization_id =
     current_setting('app.organization_id', true)::uuid

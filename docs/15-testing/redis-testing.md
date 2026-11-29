@@ -99,4 +99,6 @@ Cache and snapshot rules are defined in `../09-configuration-management/`.
 - `../06-architecture/provider-port-contracts.md`
 - `../09-configuration-management/`
 - `../13-reliability/`
+- `../17-data-architecture/data-architecture.md`
+- `../17-data-architecture/adr/ADR-028-005-redis-vs-postgresql.md`
 - `../16-infrastructure/`

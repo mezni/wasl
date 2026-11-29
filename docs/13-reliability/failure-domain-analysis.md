@@ -88,7 +88,7 @@ Keys are derived from authenticated context and immutable config. They never con
 
 ## 8. Observability
 
-Track domain-scoped metrics with bounded labels: failure rate, normalized reason, breaker state, bulkhead saturation, budget rejection, and config snapshot age. Correlate with traces per `docs/10-observability/distributed-tracing.md` and alert through `docs/17-operations/alerting-strategy.md`.
+Track domain-scoped metrics with bounded labels: failure rate, normalized reason, breaker state, bulkhead saturation, budget rejection, and config snapshot age. Correlate with traces per `docs/10-observability/distributed-tracing.md` and alert through `docs/18-operations/alerting-strategy.md`.
 
 ## 9. Verification
 
@@ -118,5 +118,5 @@ Track domain-scoped metrics with bounded labels: failure rate, normalized reason
 - `docs/11-security/README.md`
 - `docs/12-deployment/high-availability.md`
 - `docs/16-infrastructure/database-migrations-and-testing.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`
 - `reliability-architecture.md`

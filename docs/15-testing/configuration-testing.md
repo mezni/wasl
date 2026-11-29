@@ -71,7 +71,7 @@ Versioning rules are in [`../09-configuration-management/configuration-versionin
 | Unauthorized publication | Principal without publish permission | Denied before revision creation; audit event emitted |
 | Cross-tenant configuration access | Tenant A requests tenant B configuration | Denied by application and persistence scope |
 
-Recovery behavior follows [`../09-configuration-management/failure-recovery.md`](../09-configuration-management/failure-recovery.md), [`../13-reliability/configuration-recovery.md`](../13-reliability/configuration-recovery.md), and [`../17-operations/runbook.md`](../17-operations/runbook.md).
+Recovery behavior follows [`../09-configuration-management/failure-recovery.md`](../09-configuration-management/failure-recovery.md), [`../13-reliability/configuration-recovery.md`](../13-reliability/configuration-recovery.md), and [`../18-operations/runbook.md`](../18-operations/runbook.md).
 
 ## 7. Test Levels and Gates
 

@@ -109,7 +109,7 @@ Build the control plane incrementally. Do not implement all modules simultaneous
 - `docs/11-security/foundations/security-architecture.md`
 - `docs/11-security/foundations/authorization-and-tenant-isolation.md`
 - `docs/11-security/foundations/secrets-management.md`
-- `docs/17-operations/observability-architecture.md`
+- `docs/18-operations/observability-architecture.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/09-configuration-management/README.md`
 - `docs/12-deployment/README.md`

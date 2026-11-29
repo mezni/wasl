@@ -59,4 +59,4 @@ A regional outage can remove providers, configuration services, shared state, an
 - [`../distributed-coordination.md`](../distributed-coordination.md)
 - [`ADR-024-05: Provider Failover`](ADR-024-05-provider-failover.md)
 - [`ADR-024-11: Distributed Coordination`](ADR-024-11-distributed-coordination.md)
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`

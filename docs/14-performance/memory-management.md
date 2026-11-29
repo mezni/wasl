@@ -135,4 +135,4 @@ Metric cardinality follows `performance-observability.md`; no payload excerpts o
 - `../09-configuration-management/configuration-schema.md`
 - `../10-observability/metrics-strategy.md`
 - `../13-reliability/backpressure.md`
-- `../17-operations/runbook.md`
+- `../18-operations/runbook.md`

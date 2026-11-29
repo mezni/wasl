@@ -141,4 +141,4 @@ Use `performance-observability.md` capacity panels to compare the model with pro
 - `../12-deployment/horizontal-scaling.md`
 - `../13-reliability/bulkhead-pattern.md`
 - `../16-infrastructure/database-migrations-and-testing.md`
-- `../17-operations/slo-sli-error-budget.md`
+- `../18-operations/slo-sli-error-budget.md`

@@ -105,7 +105,7 @@ The breaker returns an outcome to routing. It does not execute provider calls, c
 |---|---|---|
 | Breaker state and admission | Authoritative | Not authoritative for admission |
 | State transitions | Instance-local counters and timers | Aggregated events |
-| Health dashboards | Local decision trace | Fleet-wide health view in `docs/17-operations/` |
+| Health dashboards | Local decision trace | Fleet-wide health view in `docs/18-operations/` |
 | Shared coordination | Optional advisory signal | Metrics and alerts only |
 | Backend outage | Inference continues with local state | Dashboards degrade, not inference |
 
@@ -121,7 +121,7 @@ Local-first design avoids making Redis or any central service a hard dependency 
 
 ## 11. Observability
 
-Emit state transitions, failure-window counts, cooldown duration, probe outcomes, and rejection counts with bounded domain labels. Follow `docs/10-observability/` and `docs/17-operations/metrics-catalog.md`; alert on flapping and long-open domains through `docs/17-operations/alerting-strategy.md`.
+Emit state transitions, failure-window counts, cooldown duration, probe outcomes, and rejection counts with bounded domain labels. Follow `docs/10-observability/` and `docs/18-operations/metrics-catalog.md`; alert on flapping and long-open domains through `docs/18-operations/alerting-strategy.md`.
 
 ## 12. Verification
 
@@ -148,7 +148,7 @@ Emit state transitions, failure-window counts, cooldown duration, probe outcomes
 - `docs/10-observability/README.md`
 - `docs/11-security/README.md`
 - `docs/12-deployment/high-availability.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`
 - `failure-domain-analysis.md`
 - `retry-policy.md`
 - `provider-failover.md`

@@ -196,6 +196,6 @@ Detailed design: `docs/11-security/security-architecture.md`.
 - `docs/06-architecture/rate-limiting-and-concurrency.md`
 - `docs/04-api/error-responses.md`
 - `docs/06-architecture/dependency-inversion-and-ports.md`
-- `docs/17-operations/observability-architecture.md`
-- `docs/17-operations/observability-security.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/observability-architecture.md`
+- `docs/18-operations/observability-security.md`
+- `docs/18-operations/runbook.md`

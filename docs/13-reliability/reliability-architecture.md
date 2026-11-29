@@ -19,7 +19,7 @@ Reliability must never bypass authentication, authorization, budget enforcement,
 7. Make every resilience decision observable and traceable.
 8. Reject excess work with standardized API errors instead of unbounded waiting.
 
-SLO targets and error-budget policy are defined in `docs/17-operations/slo-sli-error-budget.md` and `docs/10-observability/`.
+SLO targets and error-budget policy are defined in `docs/18-operations/slo-sli-error-budget.md` and `docs/10-observability/`.
 
 ## 3. Layered Control Model
 
@@ -129,7 +129,7 @@ Values are illustrative and belong in immutable configuration versions, not in s
 
 ## 9. Observability
 
-Metrics, logs, and traces follow `docs/10-observability/` and `docs/17-operations/metrics-catalog.md`. Each resilience decision emits a bounded event with request ID, trace ID, normalized reason, domain key, and attempt index.
+Metrics, logs, and traces follow `docs/10-observability/` and `docs/18-operations/metrics-catalog.md`. Each resilience decision emits a bounded event with request ID, trace ID, normalized reason, domain key, and attempt index.
 
 | Signal | Purpose |
 |---|---|
@@ -150,7 +150,7 @@ Labels are bounded and never include API key values, tenant secrets, prompts, co
 | Streaming | No provider switch after first chunk |
 | Security | Policy invariants hold under every degraded mode |
 | Load | Bounded queues and predictable rejection |
-| Chaos | Provider, Redis, PostgreSQL, and config failures from `docs/17-operations/runbook.md` |
+| Chaos | Provider, Redis, PostgreSQL, and config failures from `docs/18-operations/runbook.md` |
 
 ## 11. Decisions
 
@@ -172,4 +172,4 @@ Labels are bounded and never include API key values, tenant secrets, prompts, co
 - `docs/11-security/README.md`
 - `docs/12-deployment/high-availability.md`
 - `docs/16-infrastructure/database-migrations-and-testing.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`

@@ -50,4 +50,4 @@ Maintain separate pipelines:
 
 - `docs/10-observability/telemetry-data-architecture.md`
 - `docs/10-observability/token-and-cost-tracking.md`
-- `docs/17-operations/llm-usage-and-cost-monitoring.md`
+- `docs/18-operations/llm-usage-and-cost-monitoring.md`

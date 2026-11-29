@@ -124,7 +124,7 @@ Unexpected user-visible impact is treated as an incident, not as a successful ex
 - `docs/11-security/README.md`
 - `docs/12-deployment/high-availability.md`
 - `docs/16-infrastructure/database-migrations-and-testing.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`
 - `fault-injection-testing.md`
 - `reliability-observability.md`
 - `reliability-sli-slo.md`

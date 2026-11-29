@@ -100,7 +100,7 @@ gateway_overhead        = observed_latency - mock_provider_latency - estimated_n
 3. Compare streaming and non-streaming runs with identical payloads and arrival rates.
 4. Attribute 429 and 503 responses to their owning limit using the metrics in `backpressure-and-queues.md`.
 5. Report p50, p95, and p99; include active streams, buffered bytes, pool waits, and queue depth.
-6. Correlate test windows with gateway metrics using `docs/17-operations/metrics-catalog.md`.
+6. Correlate test windows with gateway metrics using `docs/18-operations/metrics-catalog.md`.
 
 ## 7. Quota Measurement Mistakes
 

@@ -187,4 +187,4 @@ When the authoritative source is unavailable and the security-critical snapshot 
 - `docs/11-security/README.md`
 - `docs/12-deployment/health-checks-and-probes.md`
 - `docs/16-infrastructure/database-migrations-and-testing.md`
-- `docs/17-operations/runbook.md`
+- `docs/18-operations/runbook.md`

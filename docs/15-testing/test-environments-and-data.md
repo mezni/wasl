@@ -70,4 +70,4 @@ Migration practice is in [`../16-infrastructure/database-migrations-and-testing.
 - [`coverage-and-quality-metrics.md`](coverage-and-quality-metrics.md)
 - [`adr/ADR-026-003-integration-test-environment.md`](adr/ADR-026-003-integration-test-environment.md)
 - [`../13-reliability/fault-injection-testing.md`](../13-reliability/fault-injection-testing.md)
-- [`../17-operations/structured-logging.md`](../17-operations/structured-logging.md)
+- [`../18-operations/structured-logging.md`](../18-operations/structured-logging.md)
