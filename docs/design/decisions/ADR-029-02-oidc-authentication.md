@@ -82,5 +82,5 @@ Path=/
 
 ## Related
 
-- [`docs/security/admin-authentication-oidc.md`](../../security/admin-authentication-oidc.md)
-- [`docs/security/session-management.md`](../../security/session-management.md)
+- [`docs/29-security/admin-authentication-oidc.md`](../../29-security/admin-authentication-oidc.md)
+- [`docs/29-security/session-management.md`](../../29-security/session-management.md)

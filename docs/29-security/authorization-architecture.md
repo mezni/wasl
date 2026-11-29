@@ -183,4 +183,4 @@ Prefer `404 resource_not_found` when revealing existence would leak resources ac
 - [`rbac-model.md`](rbac-model.md)
 - [`tenant-isolation.md`](tenant-isolation.md)
 - [`../11-security/authorization-and-rbac.md`](../11-security/authorization-and-rbac.md)
-- [`../architecture/decisions/ADR-029-04-rbac-authorization.md`](../architecture/decisions/ADR-029-04-rbac-authorization.md)
+- [`../design/decisions/ADR-029-04-rbac-authorization.md`](../design/decisions/ADR-029-04-rbac-authorization.md)

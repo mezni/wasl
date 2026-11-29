@@ -88,4 +88,4 @@ If audit persistence is unavailable, apply the defined security-event durability
 - `../11-security/audit-logging.md`
 - `../12-deployment/production-security.md`
 - `../18-operations/runbook.md`
-- [`../architecture/decisions/ADR-029-03-api-key-security.md`](../architecture/decisions/ADR-029-03-api-key-security.md)
+- [`../design/decisions/ADR-029-03-api-key-security.md`](../design/decisions/ADR-029-03-api-key-security.md)

@@ -46,8 +46,8 @@ API key secrets are never stored in plaintext in the domain. `ApiKeySecretHash` 
 ## Documentation
 
 - [Identity, authentication, authorization, and RBAC design index](docs/19-identity-and-access/README.md)
-- [Security design](docs/security/README.md)
-- [Architecture decisions](docs/architecture/decisions/)
+- [Security design](docs/29-security/README.md)
+- [Architecture decisions](docs/design/decisions/)
 - [Authentication and authorization roadmap](docs/implementation/authentication-authorization-roadmap.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)

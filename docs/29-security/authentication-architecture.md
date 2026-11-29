@@ -324,5 +324,5 @@ Authentication failures never reveal whether a particular credential exists.
 - [`session-management.md`](session-management.md)
 - [`authorization-architecture.md`](authorization-architecture.md)
 - `../11-security/authentication-architecture.md`
-- `../architecture/decisions/ADR-029-01-security-boundaries.md`
-- [`../architecture/decisions/ADR-029-04-rbac-authorization.md`](../architecture/decisions/ADR-029-04-rbac-authorization.md)
+- `../design/decisions/ADR-029-01-security-boundaries.md`
+- [`../design/decisions/ADR-029-04-rbac-authorization.md`](../design/decisions/ADR-029-04-rbac-authorization.md)

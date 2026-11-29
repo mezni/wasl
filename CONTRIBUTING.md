@@ -47,4 +47,5 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 
 - Update `CHANGELOG.md` for user-visible or architectural changes.
 - Update the relevant numbered documentation index when adding a design document.
+- Keep top-level `docs/` directories either numbered (`NN-topic`) or intentional category directories (`design/`, `implementation/`), and link new areas from the relevant index.
 - Keep markdown links relative and verify that referenced files exist.

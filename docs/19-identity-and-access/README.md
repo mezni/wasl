@@ -6,8 +6,8 @@ This directory is the numbered index for the Step 29 design set. The canonical d
 
 | Area | Location |
 |---|---|
-| Security design documents | [`../security/`](../security/README.md) |
-| Architecture decisions | [`../architecture/decisions/`](../architecture/decisions/) |
+| Security design documents | [`../29-security/`](../29-security/README.md) |
+| Architecture decisions | [`../design/decisions/`](../design/decisions/) |
 | Implementation roadmap | [`../implementation/authentication-authorization-roadmap.md`](../implementation/authentication-authorization-roadmap.md) |
 
 ## 2. What This Step Delivers
@@ -25,28 +25,28 @@ This directory is the numbered index for the Step 29 design set. The canonical d
 
 ## 3. Start Here
 
-- [Security design overview](../security/README.md)
-- [Authentication architecture](../security/authentication-architecture.md)
-- [API key management](../security/api-key-management.md)
-- [OIDC authentication](../security/admin-authentication-oidc.md)
-- [Session management](../security/session-management.md)
-- [Authorization architecture](../security/authorization-architecture.md)
-- [RBAC model](../security/rbac-model.md)
-- [Tenant isolation](../security/tenant-isolation.md)
-- [Provider credential security](../security/provider-credential-security.md)
-- [Security audit](../security/security-audit.md)
-- [Security testing](../security/security-testing.md)
-- [Production security](../security/production-security.md)
+- [Security design overview](../29-security/README.md)
+- [Authentication architecture](../29-security/authentication-architecture.md)
+- [API key management](../29-security/api-key-management.md)
+- [OIDC authentication](../29-security/admin-authentication-oidc.md)
+- [Session management](../29-security/session-management.md)
+- [Authorization architecture](../29-security/authorization-architecture.md)
+- [RBAC model](../29-security/rbac-model.md)
+- [Tenant isolation](../29-security/tenant-isolation.md)
+- [Provider credential security](../29-security/provider-credential-security.md)
+- [Security audit](../29-security/security-audit.md)
+- [Security testing](../29-security/security-testing.md)
+- [Production security](../29-security/production-security.md)
 - [Implementation roadmap](../implementation/authentication-authorization-roadmap.md)
 
 ## 4. Architecture Decisions
 
 | ADR record | Title | Governance decisions |
 |---|---|---|
-| [ADR-029-01](../architecture/decisions/ADR-029-01-security-boundaries.md) | Separate Control Plane and Data Plane Authentication | 029-01 |
-| [ADR-029-02](../architecture/decisions/ADR-029-02-oidc-authentication.md) | OIDC Authentication and Server-Managed Sessions | 029-02, 029-03 |
-| [ADR-029-03](../architecture/decisions/ADR-029-03-api-key-security.md) | API Key Security and Propagation | 029-04, 029-07, 029-08 |
-| [ADR-029-04](../architecture/decisions/ADR-029-04-rbac-authorization.md) | RBAC and Resource-Level Authorization | 029-05, 029-06, 029-09, 029-10 |
+| [ADR-029-01](../design/decisions/ADR-029-01-security-boundaries.md) | Separate Control Plane and Data Plane Authentication | 029-01 |
+| [ADR-029-02](../design/decisions/ADR-029-02-oidc-authentication.md) | OIDC Authentication and Server-Managed Sessions | 029-02, 029-03 |
+| [ADR-029-03](../design/decisions/ADR-029-03-api-key-security.md) | API Key Security and Propagation | 029-04, 029-07, 029-08 |
+| [ADR-029-04](../design/decisions/ADR-029-04-rbac-authorization.md) | RBAC and Resource-Level Authorization | 029-05, 029-06, 029-09, 029-10 |
 
 ## 5. Relationship to Earlier Steps
 
@@ -57,8 +57,8 @@ This step extends, but does not replace:
 - `../17-data-architecture/`
 - `../15-testing/`
 
-Where this design uses `Project` as the runtime scope, earlier documents may say `Tenant`. See the terminology alignment in [`../security/README.md`](../security/README.md).
+Where this design uses `Project` as the runtime scope, earlier documents may say `Tenant`. See the terminology alignment in [`../29-security/README.md`](../29-security/README.md).
 
-## 6. Next Step
+## 6. Implementation Status
 
-The next implementation step is the Identity & Access domain in Rust. See [`../implementation/authentication-authorization-roadmap.md`](../implementation/authentication-authorization-roadmap.md).
+The Identity & Access domain was implemented in Step 30 in `crates/gateway-domain`. The roadmap remains the reference for the remaining milestones. See [`../implementation/authentication-authorization-roadmap.md`](../implementation/authentication-authorization-roadmap.md).

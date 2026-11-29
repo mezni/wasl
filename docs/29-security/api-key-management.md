@@ -218,4 +218,4 @@ Automated checks must scan logs and responses for `gw_live_` secret patterns.
 - [`authorization-architecture.md`](authorization-architecture.md)
 - [`security-audit.md`](security-audit.md)
 - `../11-security/api-key-management.md`
-- [`../architecture/decisions/ADR-029-03-api-key-security.md`](../architecture/decisions/ADR-029-03-api-key-security.md)
+- [`../design/decisions/ADR-029-03-api-key-security.md`](../design/decisions/ADR-029-03-api-key-security.md)

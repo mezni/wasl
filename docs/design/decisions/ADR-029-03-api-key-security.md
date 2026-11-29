@@ -101,6 +101,6 @@ Events include `ApiKeyRevoked`, `ApiKeyRotated`, `MembershipRevoked`, `RolePermi
 
 ## Related
 
-- [`docs/security/api-key-management.md`](../../security/api-key-management.md)
-- [`docs/security/rbac-model.md`](../../security/rbac-model.md)
-- [`docs/security/security-audit.md`](../../security/security-audit.md)
+- [`docs/29-security/api-key-management.md`](../../29-security/api-key-management.md)
+- [`docs/29-security/rbac-model.md`](../../29-security/rbac-model.md)
+- [`docs/29-security/security-audit.md`](../../29-security/security-audit.md)

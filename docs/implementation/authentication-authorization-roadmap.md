@@ -48,7 +48,7 @@ No HTTP middleware, SQLx repository, or OIDC integration is part of Step 30.
 
 ## 4. Step 30 Handoff
 
-The next implementation step is the Identity & Access domain in Rust.
+The Identity & Access domain followed this handoff and is implemented in `crates/gateway-domain`.
 
 Proposed sequence:
 
@@ -124,14 +124,14 @@ Before the affected milestone starts, record a decision for:
 - [x] Each milestone has a concrete deliverable.
 - [x] Dependencies between milestones are explicit.
 - [x] Open decisions are mapped to milestones.
-- [ ] Domain code and tests exist.
+- [x] Domain code and tests exist in Step 30.
 - [ ] Repository and middleware code exists.
 - [ ] Security test suite passes in CI.
 
 ## 8. Related Documents
 
-- [`../security/README.md`](../security/README.md)
-- [`../security/security-testing.md`](../security/security-testing.md)
-- [`../security/production-security.md`](../security/production-security.md)
-- [`../architecture/decisions/`](../architecture/decisions/)
+- [`../29-security/README.md`](../29-security/README.md)
+- [`../29-security/security-testing.md`](../29-security/security-testing.md)
+- [`../29-security/production-security.md`](../29-security/production-security.md)
+- [`../design/decisions/`](../design/decisions/)
 - [`../17-data-architecture/database-schema.md`](../17-data-architecture/database-schema.md)

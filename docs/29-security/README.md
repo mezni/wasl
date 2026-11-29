@@ -27,7 +27,7 @@ Identity management, domain policy, HTTP middleware, and persistence remain sepa
 11. Failure codes and fail-closed behavior.
 12. Security test matrix and 16 implementation milestones.
 
-This is a documentation-only step. No domain code, migrations, middleware, or infrastructure adapters are added here.
+Step 29 specified the design; Step 30 added the Rust domain layer. Migrations, middleware, and infrastructure adapters are still outside this document set.
 
 ## 3. Terminology Alignment
 
@@ -98,14 +98,14 @@ Critical rules:
 
 ## 7. Governance Decision Index
 
-The Step 29 ADRs live in [`../architecture/decisions/`](../architecture/decisions/). Four requested ADR records cover the ten governance decisions from the design brief; each record names the decisions it contains.
+The Step 29 ADRs live in [`../design/decisions/`](../design/decisions/). Four requested ADR records cover the ten governance decisions from the design brief; each record names the decisions it contains.
 
 | ADR record | Governance decisions | Record |
 |---|---|---|
-| ADR-029-01 | ADR-029-01 security boundaries | [`security-boundaries`](../architecture/decisions/ADR-029-01-security-boundaries.md) |
-| ADR-029-02 | ADR-029-02 OIDC authentication, ADR-029-03 server-managed sessions | [`oidc-authentication`](../architecture/decisions/ADR-029-02-oidc-authentication.md) |
-| ADR-029-03 | ADR-029-04 API key hashing, ADR-029-07 Redis caching, ADR-029-08 transactional outbox | [`api-key-security`](../architecture/decisions/ADR-029-03-api-key-security.md) |
-| ADR-029-04 | ADR-029-05 RBAC, ADR-029-06 PostgreSQL source of truth, ADR-029-09 application-level authorization, ADR-029-10 default deny | [`rbac-authorization`](../architecture/decisions/ADR-029-04-rbac-authorization.md) |
+| ADR-029-01 | ADR-029-01 security boundaries | [`security-boundaries`](../design/decisions/ADR-029-01-security-boundaries.md) |
+| ADR-029-02 | ADR-029-02 OIDC authentication, ADR-029-03 server-managed sessions | [`oidc-authentication`](../design/decisions/ADR-029-02-oidc-authentication.md) |
+| ADR-029-03 | ADR-029-04 API key hashing, ADR-029-07 Redis caching, ADR-029-08 transactional outbox | [`api-key-security`](../design/decisions/ADR-029-03-api-key-security.md) |
+| ADR-029-04 | ADR-029-05 RBAC, ADR-029-06 PostgreSQL source of truth, ADR-029-09 application-level authorization, ADR-029-10 default deny | [`rbac-authorization`](../design/decisions/ADR-029-04-rbac-authorization.md) |
 
 Status: all four records are `Proposed` until the corresponding implementation milestones are accepted.
 
@@ -142,7 +142,7 @@ Design readiness:
 - [x] Security test matrix is established.
 - [x] Production deployment requirements are documented.
 - [x] Four Step 29 ADR records cover ten governance decisions.
-- [ ] Identity domain code is implemented and tested.
+- [x] Identity domain code is implemented and tested in Step 30.
 - [ ] PostgreSQL migrations and repositories implement the design.
 - [ ] Axum middleware and OIDC integration are verified end to end.
 

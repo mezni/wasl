@@ -120,4 +120,4 @@ Detailed diagnostics are internal and correlated by `correlation_id`.
 - [`session-management.md`](session-management.md)
 - [`rbac-model.md`](rbac-model.md)
 - `../11-security/admin-authentication.md`
-- `../architecture/decisions/ADR-029-02-oidc-authentication.md`
+- `../design/decisions/ADR-029-02-oidc-authentication.md`

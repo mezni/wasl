@@ -62,5 +62,5 @@ Critical rules:
 
 ## Related
 
-- [`docs/security/authentication-architecture.md`](../../security/authentication-architecture.md)
-- [`docs/security/README.md`](../../security/README.md)
+- [`docs/29-security/authentication-architecture.md`](../../29-security/authentication-architecture.md)
+- [`docs/29-security/README.md`](../../29-security/README.md)

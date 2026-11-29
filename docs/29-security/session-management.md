@@ -110,4 +110,4 @@ Never log the session cookie, session identifier in public responses, or IdP tok
 - [`admin-authentication-oidc.md`](admin-authentication-oidc.md)
 - [`authentication-architecture.md`](authentication-architecture.md)
 - [`security-audit.md`](security-audit.md)
-- [`../architecture/decisions/ADR-029-02-oidc-authentication.md`](../architecture/decisions/ADR-029-02-oidc-authentication.md)
+- [`../design/decisions/ADR-029-02-oidc-authentication.md`](../design/decisions/ADR-029-02-oidc-authentication.md)

@@ -155,4 +155,4 @@ THEN runtime access must never succeed
 - [`security-testing.md`](security-testing.md)
 - `../11-security/tenant-isolation.md`
 - `../17-data-architecture/database-schema.md`
-- [`../architecture/decisions/ADR-029-04-rbac-authorization.md`](../architecture/decisions/ADR-029-04-rbac-authorization.md)
+- [`../design/decisions/ADR-029-04-rbac-authorization.md`](../design/decisions/ADR-029-04-rbac-authorization.md)

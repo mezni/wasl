@@ -92,7 +92,7 @@ PostgreSQL is authoritative for users, memberships, roles, permissions, role ass
 
 ## Related
 
-- [`docs/security/authorization-architecture.md`](../../security/authorization-architecture.md)
-- [`docs/security/rbac-model.md`](../../security/rbac-model.md)
-- [`docs/security/tenant-isolation.md`](../../security/tenant-isolation.md)
-- [`docs/security/production-security.md`](../../security/production-security.md)
+- [`docs/29-security/authorization-architecture.md`](../../29-security/authorization-architecture.md)
+- [`docs/29-security/rbac-model.md`](../../29-security/rbac-model.md)
+- [`docs/29-security/tenant-isolation.md`](../../29-security/tenant-isolation.md)
+- [`docs/29-security/production-security.md`](../../29-security/production-security.md)

@@ -22,3 +22,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Extended `.gitignore` with Rust build, coverage, and log artifact patterns.
 - Updated the Step 11 security, Step 08 admin control plane, and Step 15 testing indexes to reference the Step 29 design set.
+- Renamed Step 29 topic directories to `docs/29-security/`, `docs/design/`, and `docs/implementation/` to separate security, design, and implementation document sets.
+- Updated markdown links and cross-reference labels after the directory rename.
+- Synchronized Step 29 and Step 30 status notes so completed domain work is no longer described as future work.

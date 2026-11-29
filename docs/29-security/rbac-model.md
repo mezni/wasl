@@ -143,4 +143,4 @@ Until these are decided, implementation must use the fixed organization-level ro
 - [`tenant-isolation.md`](tenant-isolation.md)
 - [`provider-credential-security.md`](provider-credential-security.md)
 - `../08-admin-control-plane/rbac-and-permissions.md`
-- [`../architecture/decisions/ADR-029-04-rbac-authorization.md`](../architecture/decisions/ADR-029-04-rbac-authorization.md)
+- [`../design/decisions/ADR-029-04-rbac-authorization.md`](../design/decisions/ADR-029-04-rbac-authorization.md)
