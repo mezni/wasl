@@ -203,6 +203,10 @@ Cross-tenant access tests are mandatory for every organization-owned resource.
 
 ## 12. Related Documents
 
+Detailed design: `docs/11-security/authorization-and-rbac.md` and `docs/11-security/tenant-isolation.md`.
+
+- `docs/11-security/authorization-and-rbac.md`
+- `docs/11-security/tenant-isolation.md`
 - `docs/security/security-architecture.md`
 - `docs/security/api-key-management.md`
 - `docs/security/data-protection-and-audit.md`

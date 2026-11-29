@@ -188,6 +188,10 @@ This is a logical target structure. The API crate must depend on application int
 
 ## 11. Related Documents
 
+Security design: `docs/11-security/security-architecture.md`.
+
+- `docs/11-security/security-architecture.md`
+- `docs/11-security/trust-boundaries.md`
 - `docs/api/openai-compatibility.md`
 - `docs/api/chat-completions-api.md`
 - `docs/operations/observability-architecture.md`

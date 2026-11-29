@@ -246,6 +246,10 @@ Use generated test credentials. Never use real provider credentials in automated
 
 ## 13. Related Documents
 
+Detailed design: `docs/11-security/secrets-management.md` and `docs/11-security/provider-credential-security.md`.
+
+- `docs/11-security/secrets-management.md`
+- `docs/11-security/provider-credential-security.md`
 - `docs/security/security-architecture.md`
 - `docs/security/api-key-management.md`
 - `docs/security/data-protection-and-audit.md`

@@ -167,6 +167,9 @@ Use generated test keys only. Never use production credentials in tests.
 
 ## 13. Related Documents
 
+Detailed design: `docs/11-security/api-key-management.md`.
+
+- `docs/11-security/api-key-management.md`
 - `docs/security/security-architecture.md`
 - `docs/security/authorization-and-tenant-isolation.md`
 - `docs/security/data-protection-and-audit.md`

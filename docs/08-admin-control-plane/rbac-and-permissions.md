@@ -141,6 +141,10 @@ Use deny-by-default authorization. Missing or ambiguous scope is a denial, not a
 
 ## 11. Related Documents
 
+Detailed design: `docs/11-security/authorization-and-rbac.md`.
+
+- `docs/11-security/authorization-and-rbac.md`
+- `docs/11-security/admin-authentication.md`
 - `docs/security/authorization-and-tenant-isolation.md`
 - `authentication-and-sessions.md`
 - `organization-and-tenant-management.md`

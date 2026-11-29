@@ -139,6 +139,10 @@ Use safe gateway-owned templates. See `docs/api/error-responses.md`.
 
 ## 11. Related Documents
 
+Detailed design: `docs/11-security/data-privacy-and-redaction.md` and `docs/11-security/audit-logging.md`.
+
+- `docs/11-security/data-privacy-and-redaction.md`
+- `docs/11-security/audit-logging.md`
 - `docs/security/security-architecture.md`
 - `docs/security/secrets-management.md`
 - `docs/security/api-key-management.md`

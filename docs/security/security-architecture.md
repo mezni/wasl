@@ -184,6 +184,10 @@ Security tests must never use real production credentials.
 
 ## 11. Related Documents
 
+Detailed design: `docs/11-security/security-architecture.md`.
+
+- `docs/11-security/README.md`
+- `docs/11-security/security-architecture.md`
 - `docs/security/api-key-management.md`
 - `docs/security/secrets-management.md`
 - `docs/security/authorization-and-tenant-isolation.md`

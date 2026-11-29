@@ -144,6 +144,10 @@ Never use real production credentials in tests.
 
 ## 9. Related Documents
 
+Detailed design: `docs/11-security/threat-model.md` and `docs/11-security/stride-analysis.md`.
+
+- `docs/11-security/threat-model.md`
+- `docs/11-security/stride-analysis.md`
 - `docs/security/security-architecture.md`
 - `docs/security/api-key-management.md`
 - `docs/security/secrets-management.md`

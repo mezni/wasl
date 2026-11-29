@@ -101,6 +101,9 @@ The brief lists ten governance decision IDs and five requested ADR files. The fi
 
 ## 7. Related Documents
 
+Security design: `docs/11-security/secure-configuration-management.md`.
+
+- `docs/11-security/secure-configuration-management.md`
 - `docs/08-admin-control-plane/README.md`
 - `docs/08-admin-control-plane/configuration-publication.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
