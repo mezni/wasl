@@ -45,4 +45,4 @@ Negative:
 
 - `../audit-logging.md`
 - `docs/11-security/foundations/data-protection-and-audit.md`
-- `docs/13-operations/observability-security.md`
+- `docs/14-operations/observability-security.md`

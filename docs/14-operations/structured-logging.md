@@ -83,13 +83,13 @@ Never log:
 - Unredacted provider error bodies.
 - Full request or response JSON.
 
-The canonical rules are in `docs/11-security/foundations/data-protection-and-audit.md` and `docs/13-operations/observability-security.md`.
+The canonical rules are in `docs/11-security/foundations/data-protection-and-audit.md` and `docs/14-operations/observability-security.md`.
 
 ## 7. Correlation
 
 Request correlation starts in API middleware and follows the request through application, routing, provider adapters, and background work.
 
-For external trace propagation, use W3C Trace Context. See `docs/13-operations/distributed-tracing.md` and `docs/04-api/error-responses.md`.
+For external trace propagation, use W3C Trace Context. See `docs/14-operations/distributed-tracing.md` and `docs/04-api/error-responses.md`.
 
 ## 8. Testing
 
@@ -114,8 +114,8 @@ For external trace propagation, use W3C Trace Context. See `docs/13-operations/d
 Detailed design: `docs/10-observability/structured-logging.md`.
 
 - `docs/10-observability/structured-logging.md`
-- `docs/13-operations/observability-architecture.md`
-- `docs/13-operations/distributed-tracing.md`
-- `docs/13-operations/observability-security.md`
+- `docs/14-operations/observability-architecture.md`
+- `docs/14-operations/distributed-tracing.md`
+- `docs/14-operations/observability-security.md`
 - `docs/06-architecture/error-handling.md`
 - `docs/04-api/error-responses.md`

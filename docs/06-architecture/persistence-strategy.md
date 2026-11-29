@@ -254,7 +254,7 @@ Provider credentials are stored outside ordinary provider configuration and reso
 
 - `docs/06-architecture/repository-pattern.md`
 - `docs/06-architecture/transaction-management.md`
-- `docs/12-infrastructure/database-migrations-and-testing.md`
+- `docs/13-infrastructure/database-migrations-and-testing.md`
 - `docs/03-domain-modeling/repository-boundaries.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
 - `docs/02-domain-discovery/context-map.md`

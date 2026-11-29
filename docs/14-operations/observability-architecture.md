@@ -163,14 +163,14 @@ Detailed design: `docs/10-observability/README.md`.
 
 - `docs/10-observability/README.md`
 - `docs/10-observability/observability-architecture.md`
-- `docs/13-operations/structured-logging.md`
-- `docs/13-operations/distributed-tracing.md`
-- `docs/13-operations/metrics-catalog.md`
+- `docs/14-operations/structured-logging.md`
+- `docs/14-operations/distributed-tracing.md`
+- `docs/14-operations/metrics-catalog.md`
 - `docs/08-admin-control-plane/health-and-monitoring.md`
 - `docs/08-admin-control-plane/usage-and-analytics.md`
-- `docs/13-operations/llm-usage-and-cost-monitoring.md`
-- `docs/13-operations/slo-sli-error-budget.md`
-- `docs/13-operations/alerting-strategy.md`
-- `docs/13-operations/observability-security.md`
-- `docs/13-operations/runbook.md`
+- `docs/14-operations/llm-usage-and-cost-monitoring.md`
+- `docs/14-operations/slo-sli-error-budget.md`
+- `docs/14-operations/alerting-strategy.md`
+- `docs/14-operations/observability-security.md`
+- `docs/14-operations/runbook.md`
 - `docs/04-api/api-architecture.md`

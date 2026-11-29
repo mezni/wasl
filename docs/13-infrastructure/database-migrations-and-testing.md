@@ -159,3 +159,4 @@ Testcontainers can be introduced when local and CI environments need isolated Po
 - `docs/06-architecture/transaction-management.md`
 - `docs/03-domain-modeling/repository-boundaries.md`
 - `docs/03-domain-modeling/event-delivery-and-outbox.md`
+- `docs/12-deployment/database-migration-strategy.md`

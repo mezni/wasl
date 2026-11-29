@@ -162,6 +162,6 @@ Audit metadata contains identifiers and versions only.
 
 - `docs/06-architecture/provider-integration-architecture.md`
 - `docs/06-architecture/provider-capabilities.md`
-- `docs/13-operations/llm-usage-and-cost-monitoring.md`
+- `docs/14-operations/llm-usage-and-cost-monitoring.md`
 - `credential-management.md`
 - `routing-management.md`

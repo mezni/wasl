@@ -133,8 +133,8 @@ For streaming, distinguish time to first byte from time to first meaningful toke
 Detailed design: `docs/10-observability/metrics-strategy.md`.
 
 - `docs/10-observability/metrics-strategy.md`
-- `docs/13-operations/observability-architecture.md`
-- `docs/13-operations/slo-sli-error-budget.md`
-- `docs/13-operations/alerting-strategy.md`
-- `docs/13-operations/llm-usage-and-cost-monitoring.md`
-- `docs/13-operations/distributed-tracing.md`
+- `docs/14-operations/observability-architecture.md`
+- `docs/14-operations/slo-sli-error-budget.md`
+- `docs/14-operations/alerting-strategy.md`
+- `docs/14-operations/llm-usage-and-cost-monitoring.md`
+- `docs/14-operations/distributed-tracing.md`

@@ -130,4 +130,4 @@ Every request-scoped log includes `request_id` and `trace_id`.
 - `observability-architecture.md`
 - `request-correlation.md`
 - `opentelemetry-rust.md`
-- `docs/13-operations/structured-logging.md`
+- `docs/14-operations/structured-logging.md`

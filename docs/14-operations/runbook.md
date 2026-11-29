@@ -234,9 +234,14 @@ Never include credentials, prompts, completions, or unredacted provider error bo
 
 Detailed design: `docs/10-observability/alerting-and-incidents.md`.
 
+Deployment-related investigation: `docs/12-deployment/deployment-observability.md`.
+
 - `docs/10-observability/alerting-and-incidents.md`
-- `docs/13-operations/alerting-strategy.md`
-- `docs/13-operations/slo-sli-error-budget.md`
-- `docs/13-operations/metrics-catalog.md`
-- `docs/13-operations/observability-security.md`
+- `docs/14-operations/alerting-strategy.md`
+- `docs/14-operations/slo-sli-error-budget.md`
+- `docs/14-operations/metrics-catalog.md`
+- `docs/14-operations/observability-security.md`
 - `docs/11-security/foundations/data-protection-and-audit.md`
+- `docs/12-deployment/deployment-observability.md`
+- `docs/12-deployment/graceful-shutdown-and-stream-draining.md`
+- `docs/12-deployment/release-management.md`

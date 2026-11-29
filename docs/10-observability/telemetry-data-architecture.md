@@ -109,4 +109,4 @@ Exact retention periods remain an open policy decision.
 - `token-and-cost-tracking.md`
 - `tenant-observability.md`
 - `performance-and-reliability.md`
-- `docs/13-operations/llm-usage-and-cost-monitoring.md`
+- `docs/14-operations/llm-usage-and-cost-monitoring.md`

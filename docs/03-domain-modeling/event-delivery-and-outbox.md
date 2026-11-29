@@ -377,7 +377,7 @@ These choices belong in infrastructure and deployment design.
 - `docs/06-architecture/event-driven-communication.md`
 - `docs/06-architecture/persistence-strategy.md`
 - `docs/06-architecture/transaction-management.md`
-- `docs/12-infrastructure/database-migrations-and-testing.md`
+- `docs/13-infrastructure/database-migrations-and-testing.md`
 - `docs/02-domain-discovery/communication-strategy.md`
 - `docs/03-domain-modeling/aggregate-design.md`
 - `docs/09-configuration-management/configuration-publication.md`

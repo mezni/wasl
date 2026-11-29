@@ -43,7 +43,7 @@ Log useful metadata instead:
 
 Identifiers are illustrative. Production logs must use appropriately protected identifiers and avoid unnecessary personal data.
 
-Operational logs are for diagnosis. Security-sensitive actions belong in the dedicated audit trail defined below. Observability-specific redaction, access, and retention controls are in `docs/13-operations/observability-security.md` (DEC-018-10).
+Operational logs are for diagnosis. Security-sensitive actions belong in the dedicated audit trail defined below. Observability-specific redaction, access, and retention controls are in `docs/14-operations/observability-security.md` (DEC-018-10).
 
 ## 4. Event Payload Protection
 
@@ -150,8 +150,8 @@ Detailed design: `docs/11-security/data-privacy-and-redaction.md` and `docs/11-s
 - `docs/04-api/error-responses.md`
 - `docs/06-architecture/event-driven-communication.md`
 - `docs/06-architecture/error-handling.md`
-- `docs/13-operations/observability-security.md`
-- `docs/13-operations/structured-logging.md`
+- `docs/14-operations/observability-security.md`
+- `docs/14-operations/structured-logging.md`
 - `docs/08-admin-control-plane/audit-logging.md`
 - `docs/08-admin-control-plane/credential-management.md`
-- `docs/13-operations/runbook.md`
+- `docs/14-operations/runbook.md`

@@ -127,5 +127,5 @@ The admin application must remain available for management without becoming a ru
 - `admin-architecture.md`
 - `configuration-publication.md`
 - `health-and-monitoring.md`
-- `docs/12-infrastructure/database-migrations-and-testing.md`
-- `docs/13-operations/runbook.md`
+- `docs/13-infrastructure/database-migrations-and-testing.md`
+- `docs/14-operations/runbook.md`

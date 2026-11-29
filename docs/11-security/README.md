@@ -57,6 +57,7 @@ Security must be enforced across the full request lifecycle:
 | `docs/08-admin-control-plane/` | Admin API and application architecture |
 | `docs/09-configuration-management/` | Configuration versioning and publication |
 | `docs/10-observability/` | Telemetry, redaction, and investigation |
+| `docs/12-deployment/` | Production deployment, container, and infrastructure controls |
 | `docs/11-security/` | Authoritative detailed security architecture |
 
 This directory extends `docs/11-security/foundations/`; it does not replace operational guidance already recorded there.
@@ -153,3 +154,5 @@ This directory extends `docs/11-security/foundations/`; it does not replace oper
 - `docs/08-admin-control-plane/rbac-and-permissions.md`
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/README.md`
+- `docs/12-deployment/production-security.md`
+- `docs/11-security/container-and-infrastructure-security.md`

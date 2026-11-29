@@ -55,7 +55,7 @@ Define exclusions explicitly per SLI:
 | Provider timeout rate | Provider metrics |
 | Internal error rate | Error codes and HTTP status class |
 
-Metric names are defined in `docs/13-operations/metrics-catalog.md`.
+Metric names are defined in `docs/14-operations/metrics-catalog.md`.
 
 ## 6. Error Budget Policy
 
@@ -87,7 +87,7 @@ See `docs/06-architecture/provider-integration-architecture.md` and `docs/06-arc
 
 ## 9. Related Documents
 
-- `docs/13-operations/metrics-catalog.md`
-- `docs/13-operations/alerting-strategy.md`
-- `docs/13-operations/runbook.md`
+- `docs/14-operations/metrics-catalog.md`
+- `docs/14-operations/alerting-strategy.md`
+- `docs/14-operations/runbook.md`
 - `docs/01-discovery/requirements/non-functional-requirements.md`

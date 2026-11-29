@@ -197,7 +197,7 @@ Track stream lifecycle with dedicated metrics:
 
 Record structured events for client cancellation, provider disconnection, idle timeout, stream parsing failure, completion without expected termination, and failure after the HTTP response has started.
 
-Do not log every generated token. See `docs/13-operations/metrics-catalog.md`, `docs/13-operations/distributed-tracing.md`, and `docs/13-operations/runbook.md`.
+Do not log every generated token. See `docs/14-operations/metrics-catalog.md`, `docs/14-operations/distributed-tracing.md`, and `docs/14-operations/runbook.md`.
 
 ## 12. Related Documents
 
@@ -209,6 +209,6 @@ Do not log every generated token. See `docs/13-operations/metrics-catalog.md`, `
 - `docs/06-architecture/provider-streaming.md`
 - `docs/06-architecture/provider-port-contracts.md`
 - `docs/06-architecture/provider-testing-strategy.md`
-- `docs/13-operations/metrics-catalog.md`
-- `docs/13-operations/distributed-tracing.md`
-- `docs/13-operations/runbook.md`
+- `docs/14-operations/metrics-catalog.md`
+- `docs/14-operations/distributed-tracing.md`
+- `docs/14-operations/runbook.md`

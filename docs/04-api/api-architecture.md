@@ -75,7 +75,7 @@ Administrative APIs use the authorization model in `docs/11-security/foundations
 
 Health endpoints must not expose secrets, internal topology, or detailed dependency errors publicly.
 
-`GET /metrics` is a restricted Prometheus endpoint. Metric names, types, and bounded labels are defined in `docs/13-operations/metrics-catalog.md`.
+`GET /metrics` is a restricted Prometheus endpoint. Metric names, types, and bounded labels are defined in `docs/14-operations/metrics-catalog.md`.
 
 ## 6. DTO Mapping Flow
 
@@ -133,7 +133,7 @@ Application Use Case
 Response Mapping
 ```
 
-Request ID and trace context are established in API middleware and propagated through application, routing, provider, and worker instrumentation. See `docs/13-operations/structured-logging.md` and `docs/13-operations/distributed-tracing.md`.
+Request ID and trace context are established in API middleware and propagated through application, routing, provider, and worker instrumentation. See `docs/14-operations/structured-logging.md` and `docs/14-operations/distributed-tracing.md`.
 
 Coarse abuse protection may run before authentication, while organization-specific quotas require an authenticated principal.
 
@@ -194,10 +194,10 @@ Security design: `docs/11-security/security-architecture.md`.
 - `docs/11-security/trust-boundaries.md`
 - `docs/04-api/openai-compatibility.md`
 - `docs/04-api/chat-completions-api.md`
-- `docs/13-operations/observability-architecture.md`
-- `docs/13-operations/metrics-catalog.md`
-- `docs/13-operations/structured-logging.md`
-- `docs/13-operations/distributed-tracing.md`
+- `docs/14-operations/observability-architecture.md`
+- `docs/14-operations/metrics-catalog.md`
+- `docs/14-operations/structured-logging.md`
+- `docs/14-operations/distributed-tracing.md`
 - `docs/04-api/streaming-and-sse.md`
 - `docs/04-api/versioning-and-compatibility.md`
 - `docs/04-api/api-contract-testing.md`

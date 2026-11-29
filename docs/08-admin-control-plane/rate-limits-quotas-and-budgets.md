@@ -135,6 +135,6 @@ Scope precedence is platform default, then organization, then tenant, then API k
 ## 12. Related Documents
 
 - `docs/06-architecture/rate-limiting-and-concurrency.md`
-- `docs/13-operations/llm-usage-and-cost-monitoring.md`
+- `docs/14-operations/llm-usage-and-cost-monitoring.md`
 - `usage-and-analytics.md`
 - `configuration-publication.md`
