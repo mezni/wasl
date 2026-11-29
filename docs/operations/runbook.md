@@ -232,6 +232,9 @@ Never include credentials, prompts, completions, or unredacted provider error bo
 
 ## 13. Related Documents
 
+Detailed design: `docs/10-observability/alerting-and-incidents.md`.
+
+- `docs/10-observability/alerting-and-incidents.md`
 - `docs/operations/alerting-strategy.md`
 - `docs/operations/slo-sli-error-budget.md`
 - `docs/operations/metrics-catalog.md`

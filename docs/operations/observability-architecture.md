@@ -159,6 +159,10 @@ The API exposes `GET /metrics` as a restricted Prometheus endpoint. Health endpo
 
 ## 10. Related Documents
 
+Detailed design: `docs/10-observability/README.md`.
+
+- `docs/10-observability/README.md`
+- `docs/10-observability/observability-architecture.md`
 - `docs/operations/structured-logging.md`
 - `docs/operations/distributed-tracing.md`
 - `docs/operations/metrics-catalog.md`

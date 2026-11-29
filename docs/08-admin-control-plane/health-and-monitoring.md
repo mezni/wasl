@@ -106,6 +106,11 @@ Admin health views are diagnostic. Production alerting uses `docs/operations/ale
 
 ## 11. Related Documents
 
+Detailed design: `docs/10-observability/admin-dashboard-integration.md`.
+
+- `docs/10-observability/admin-dashboard-integration.md`
+- `docs/10-observability/provider-monitoring.md`
+- `docs/10-observability/circuit-breaker-monitoring.md`
 - `docs/operations/observability-architecture.md`
 - `docs/operations/metrics-catalog.md`
 - `docs/operations/alerting-strategy.md`

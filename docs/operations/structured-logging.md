@@ -111,6 +111,9 @@ For external trace propagation, use W3C Trace Context. See `docs/operations/dist
 
 ## 10. Related Documents
 
+Detailed design: `docs/10-observability/structured-logging.md`.
+
+- `docs/10-observability/structured-logging.md`
 - `docs/operations/observability-architecture.md`
 - `docs/operations/distributed-tracing.md`
 - `docs/operations/observability-security.md`

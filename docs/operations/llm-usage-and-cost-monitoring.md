@@ -110,6 +110,10 @@ See `docs/operations/alerting-strategy.md`.
 
 ## 10. Related Documents
 
+Detailed design: `docs/10-observability/token-and-cost-tracking.md`.
+
+- `docs/10-observability/token-and-cost-tracking.md`
+- `docs/10-observability/telemetry-data-architecture.md`
 - `docs/operations/metrics-catalog.md`
 - `docs/operations/observability-architecture.md`
 - `docs/architecture/provider-port-contracts.md`

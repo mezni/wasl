@@ -138,6 +138,9 @@ These change independently of configuration versions.
 
 ## 12. Related Documents
 
+Runtime circuit breaker state is intentionally outside configuration snapshots; see `docs/10-observability/circuit-breaker-monitoring.md`.
+
+- `docs/10-observability/circuit-breaker-monitoring.md`
 - `configuration-domain-model.md`
 - `configuration-validation.md`
 - `dynamic-reloading.md`
