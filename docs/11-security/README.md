@@ -156,3 +156,5 @@ This directory extends `docs/11-security/foundations/`; it does not replace oper
 - `docs/10-observability/README.md`
 - `docs/12-deployment/production-security.md`
 - `docs/11-security/container-and-infrastructure-security.md`
+- `docs/13-reliability/reliability-architecture.md`
+- `docs/13-reliability/graceful-degradation.md`

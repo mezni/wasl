@@ -228,3 +228,7 @@ crates/
 - `docs/02-domain-discovery/anti-corruption-layers.md`
 - `docs/03-domain-modeling/routing-domain-model.md`
 - `docs/11-security/foundations/secrets-management.md`
+- `docs/13-reliability/retry-policy.md`
+- `docs/13-reliability/circuit-breaker-architecture.md`
+- `docs/13-reliability/provider-failover.md`
+- `docs/13-reliability/provider-fallback-policy.md`

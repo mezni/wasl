@@ -27,7 +27,7 @@ Providers, tenants, administrative endpoints, background jobs, and long-lived st
 
 ### Positive
 
-1. AProvider-specific slowdown cannot consume all gateway capacity.
+1. A provider-specific slowdown cannot consume all gateway capacity.
 2. Tenants receive more predictable performance.
 3. Administrative and health paths remain responsive during overload.
 4. Streaming resources are released deterministically.

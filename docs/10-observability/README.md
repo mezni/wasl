@@ -138,3 +138,5 @@ The brief lists ten governance decision IDs and five requested ADR files. The fi
 - `docs/08-admin-control-plane/health-and-monitoring.md`
 - `docs/09-configuration-management/configuration-snapshots.md`
 - `docs/12-deployment/deployment-observability.md`
+- `docs/13-reliability/reliability-observability.md`
+- `docs/13-reliability/reliability-sli-slo.md`

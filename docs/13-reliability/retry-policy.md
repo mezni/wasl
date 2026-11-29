@@ -28,12 +28,13 @@ Retryability is context-dependent. A retryable error class does not authorize a 
 1. Confirm the request still has a valid deadline and cancellation state.
 2. Confirm the operation is idempotent or protected by an idempotency key.
 3. Classify the normalized error as retryable, conditional, or non-retryable.
-4. Check the per-domain retry budget from `retry-budget.md`.
-5. Check breaker state from `circuit-breaker-architecture.md`.
-6. Compute delay with exponential backoff and full jitter.
-7. Clamp delay to `Retry-After` when present and to remaining deadline minus reserve.
-8. Recheck authorization, tenant, residency, budget, and quota before the next attempt.
-9. Re-acquire bulkhead capacity for the next attempt.
+4. Check the configured maximum attempts across retries and failovers.
+5. Check the per-domain retry budget from `retry-budget.md`.
+6. Check breaker state from `circuit-breaker-architecture.md`.
+7. Compute delay with exponential backoff and full jitter.
+8. Clamp delay to `Retry-After` when present and to remaining deadline minus reserve.
+9. Recheck authorization, tenant, residency, budget, and quota before the next attempt.
+10. Re-acquire bulkhead capacity for the next attempt.
 
 ## 4. Backoff and Jitter
 
@@ -53,6 +54,7 @@ pub enum StopReason {
     NonRetryable,
     NonIdempotent,
     BudgetExhausted,
+    AttemptLimit,
     DeadlineExceeded,
     BreakerOpen,
 }
@@ -62,10 +64,18 @@ pub enum RetryDecision {
     Stop { reason: StopReason },
 }
 
-pub fn backoff_with_jitter(attempt: u32, base: Duration, cap: Duration) -> Duration {
-    let shift = attempt.min(16);
-    let ceiling = cap.min(base.saturating_mul(1u32 << shift));
-    Duration::from_nanos(fastrand::u64(0..=ceiling.as_nanos() as u64))
+pub trait Jitter {
+    fn sample(&self, ceiling: std::time::Duration) -> std::time::Duration;
+}
+
+pub fn backoff_with_jitter(
+    attempt: u32,
+    base: std::time::Duration,
+    cap: std::time::Duration,
+    jitter: &dyn Jitter,
+) -> std::time::Duration {
+    let ceiling = cap.min(base.saturating_mul(1u32 << attempt.min(16)));
+    jitter.sample(ceiling)
 }
 
 pub fn decide_retry(
@@ -74,6 +84,8 @@ pub fn decide_retry(
     usable: std::time::Duration,
     hint: Option<std::time::Duration>,
     attempt: u32,
+    max_attempts: u32,
+    jitter: &dyn Jitter,
 ) -> RetryDecision {
     if usable.is_zero() {
         return RetryDecision::Stop { reason: StopReason::DeadlineExceeded };
@@ -81,22 +93,30 @@ pub fn decide_retry(
     if !idempotent {
         return RetryDecision::Stop { reason: StopReason::NonIdempotent };
     }
+    if attempt >= max_attempts {
+        return RetryDecision::Stop { reason: StopReason::AttemptLimit };
+    }
+    let backoff = |attempt| backoff_with_jitter(
+        attempt,
+        std::time::Duration::from_millis(100),
+        std::time::Duration::from_secs(2),
+        jitter,
+    );
     let delay = match error {
         ProviderPortError::Unavailable
         | ProviderPortError::ConnectionFailed
-        | ProviderPortError::Timeout => backoff_with_jitter(attempt, Duration::from_millis(100), Duration::from_secs(2)),
+        | ProviderPortError::Timeout => backoff(attempt),
         ProviderPortError::RateLimited { retry_after } => {
-            backoff_with_jitter(attempt, Duration::from_millis(100), Duration::from_secs(2))
-                .max(hint.unwrap_or_default().max(retry_after.unwrap_or_default()))
+            backoff(attempt).max(hint.unwrap_or_default().max(retry_after.unwrap_or_default()))
         }
-        ProviderPortError::Internal => backoff_with_jitter(attempt, Duration::from_millis(100), Duration::from_secs(2)),
+        ProviderPortError::Internal => backoff(attempt),
         _ => return RetryDecision::Stop { reason: StopReason::NonRetryable },
     };
     RetryDecision::Retry { delay: delay.min(usable) }
 }
 ```
 
-`fastrand` is illustrative; production code may use any vetted RNG available in the crate set. The contract and bounds are authoritative.
+`Jitter` is an injected application port; infrastructure supplies the random source. The contract and bounds are authoritative.
 
 ## 6. Idempotency
 

@@ -205,4 +205,7 @@ Security design: `docs/11-security/security-architecture.md`.
 - `docs/05-application/application-layer.md`
 - `docs/06-architecture/dependency-inversion-and-ports.md`
 - `docs/08-admin-control-plane/README.md`
+- `docs/13-reliability/README.md`
+- `docs/13-reliability/failure-domain-analysis.md`
+- `docs/13-reliability/reliability-observability.md`
 - `docs/08-admin-control-plane/management-api-specification.md`

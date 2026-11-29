@@ -460,3 +460,7 @@ Sensitive request content and credentials must not be included by default. These
 - `docs/16-operations/distributed-tracing.md`
 - `docs/16-operations/metrics-catalog.md`
 - `docs/16-operations/alerting-strategy.md`
+- `docs/13-reliability/reliability-observability.md`
+- `docs/13-reliability/timeout-and-deadline-management.md`
+- `docs/13-reliability/retry-policy.md`
+- `docs/13-reliability/circuit-breaker-architecture.md`

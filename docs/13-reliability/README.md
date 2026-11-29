@@ -86,19 +86,19 @@ This directory extends the routing, observability, security, and deployment arch
 
 | ADR | Decision | Status |
 |---|---|---|
-| `ADR-024-01` | Timeout strategy | Proposed |
-| `ADR-024-02` | Retry policy | Proposed |
-| `ADR-024-03` | Retry budget | Proposed |
-| `ADR-024-04` | Circuit breaker | Proposed |
-| `ADR-024-05` | Provider failover | Proposed |
-| `ADR-024-06` | Bulkhead isolation | Proposed |
-| `ADR-024-07` | Load shedding | Proposed |
-| `ADR-024-08` | Streaming resilience | Proposed |
-| `ADR-024-09` | Idempotency | Proposed |
-| `ADR-024-10` | Redis degraded mode | Proposed |
-| `ADR-024-11` | Distributed coordination | Proposed |
-| `ADR-024-12` | Multi-region | Proposed |
-| `ADR-024-13` | Chaos engineering | Proposed |
+| [`ADR-024-01`](adr/ADR-024-01-timeout-strategy.md) | Timeout strategy | Proposed |
+| [`ADR-024-02`](adr/ADR-024-02-retry-policy.md) | Retry policy | Proposed |
+| [`ADR-024-03`](adr/ADR-024-03-retry-budget.md) | Retry budget | Proposed |
+| [`ADR-024-04`](adr/ADR-024-04-circuit-breaker.md) | Circuit breaker | Proposed |
+| [`ADR-024-05`](adr/ADR-024-05-provider-failover.md) | Provider failover | Proposed |
+| [`ADR-024-06`](adr/ADR-024-06-bulkhead-isolation.md) | Bulkhead isolation | Proposed |
+| [`ADR-024-07`](adr/ADR-024-07-load-shedding.md) | Load shedding | Proposed |
+| [`ADR-024-08`](adr/ADR-024-08-streaming-resilience.md) | Streaming resilience | Proposed |
+| [`ADR-024-09`](adr/ADR-024-09-idempotency.md) | Idempotency | Proposed |
+| [`ADR-024-10`](adr/ADR-024-10-redis-degraded-mode.md) | Redis degraded mode | Proposed |
+| [`ADR-024-11`](adr/ADR-024-11-distributed-coordination.md) | Distributed coordination | Proposed |
+| [`ADR-024-12`](adr/ADR-024-12-multi-region.md) | Multi-region | Proposed |
+| [`ADR-024-13`](adr/ADR-024-13-chaos-engineering.md) | Chaos engineering | Proposed |
 
 ## 7. Implementation Roadmap
 

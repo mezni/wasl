@@ -245,3 +245,6 @@ Deployment-related investigation: `docs/12-deployment/deployment-observability.m
 - `docs/12-deployment/deployment-observability.md`
 - `docs/12-deployment/graceful-shutdown-and-stream-draining.md`
 - `docs/12-deployment/release-management.md`
+- `docs/13-reliability/reliability-observability.md`
+- `docs/13-reliability/graceful-degradation.md`
+- `docs/13-reliability/provider-failover.md`

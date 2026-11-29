@@ -212,3 +212,5 @@ Do not log every generated token. See `docs/16-operations/metrics-catalog.md`, `
 - `docs/16-operations/metrics-catalog.md`
 - `docs/16-operations/distributed-tracing.md`
 - `docs/16-operations/runbook.md`
+- `docs/13-reliability/streaming-resilience.md`
+- `docs/13-reliability/cancellation-propagation.md`

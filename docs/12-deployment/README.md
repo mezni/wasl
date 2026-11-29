@@ -68,9 +68,10 @@ The design covers:
 | `docs/09-configuration-management/` | Versioned runtime configuration |
 | `docs/10-observability/` | Telemetry architecture |
 | `docs/11-security/` | Security architecture |
+| `docs/12-deployment/` | Authoritative deployment architecture |
+| `docs/13-reliability/` | Failure behavior and resilience architecture |
 | `docs/15-infrastructure/` | Runtime infrastructure concerns |
 | `docs/16-operations/` | Operational runbooks |
-| `docs/12-deployment/` | Authoritative deployment architecture |
 
 ## 5. ADR Index
 
