@@ -144,5 +144,7 @@ The design covers:
 - `docs/09-configuration-management/README.md`
 - `docs/10-observability/README.md`
 - `docs/11-security/README.md`
+- `docs/13-reliability/README.md`
+- `docs/13-reliability/reliability-architecture.md`
 - `docs/15-infrastructure/database-migrations-and-testing.md`
 - `docs/16-operations/runbook.md`
