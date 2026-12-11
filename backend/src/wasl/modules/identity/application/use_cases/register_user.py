@@ -4,6 +4,9 @@ from wasl.modules.identity.application.exceptions import (
     DefaultRoleNotFoundError,
     EmailAlreadyRegisteredError,
 )
+from wasl.modules.identity.application.policies.password_policy import (
+    PasswordPolicy,
+)
 from wasl.modules.identity.application.ports.security import PasswordHasher
 from wasl.modules.identity.application.ports.unit_of_work import (
     IdentityUnitOfWork,
@@ -43,6 +46,8 @@ class RegisterUser:
 
         if default_role is None:
             raise DefaultRoleNotFoundError("The default user role is not configured.")
+
+        PasswordPolicy.validate(command.password)
 
         password_hash: PasswordHash = self._password_hasher.hash(command.password)
 
