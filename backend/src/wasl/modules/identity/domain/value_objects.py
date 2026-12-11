@@ -61,3 +61,34 @@ class PasswordHash:
     def __post_init__(self) -> None:
         if not self.value or not self.value.strip():
             raise ValueError("Password hash cannot be empty.")
+
+
+@dataclass(frozen=True)
+class RoleName:
+    value: str
+
+    def __post_init__(self) -> None:
+        normalized = self.value.strip()
+
+        if not normalized:
+            raise ValueError("Role name cannot be empty.")
+
+        if len(normalized) > 100:
+            raise ValueError("Role name cannot exceed 100 characters.")
+
+        object.__setattr__(self, "value", normalized)
+
+
+@dataclass(frozen=True)
+class Permission:
+    value: str
+
+    def __post_init__(self) -> None:
+        normalized = self.value.strip()
+
+        pattern = r"^[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+$"
+
+        if not re.fullmatch(pattern, normalized):
+            raise ValueError("Invalid permission identifier.")
+
+        object.__setattr__(self, "value", normalized)
