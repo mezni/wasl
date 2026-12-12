@@ -1,4 +1,4 @@
-
+import DashboardPage from "@/features/dashboard/DashboardPage";
 import {
   createBrowserRouter,
   Navigate,
@@ -8,12 +8,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import PlaceholderPage from "@/pages/PlaceholderPage";
 
 const pages = [
-  {
-    path: "dashboard",
-    title: "Dashboard",
-    description: "Your Wasl workspace overview.",
-  },
-  {
+{
     path: "projects",
     title: "Projects",
     description: "Manage your solution design projects.",
@@ -59,14 +54,18 @@ const router = createBrowserRouter([
         index: true,
         element: <Navigate to="/dashboard" replace />,
       },
+      {
+        path: "dashboard",
+        element: <DashboardPage />,
+      },
       ...pages.map((page) => ({
         path: page.path,
-        element: (
-          <PlaceholderPage
-            title={page.title}
-            description={page.description}
-          />
-        ),
+        element: page.path === "dashboard"
+          ? <DashboardPage />
+          : <PlaceholderPage
+              title={page.title}
+              description={page.description}
+            />,
       })),
       {
         path: "*",

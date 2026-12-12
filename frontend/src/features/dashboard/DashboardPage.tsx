@@ -1,0 +1,56 @@
+
+import { mockProjects } from "./data/mock-projects";
+import ProjectStats from "./components/ProjectStats";
+import RecentProjects from "./components/RecentProjects";
+import QuickActions from "./components/QuickActions";
+
+export default function DashboardPage() {
+  const activeProjects = mockProjects.filter(
+    (project) => project.status !== "archived",
+  );
+
+  const stats = {
+    totalProjects: activeProjects.length,
+    inProgress: activeProjects.filter(
+      (project) => project.status === "in_progress",
+    ).length,
+    completed: activeProjects.filter(
+      (project) => project.status === "completed",
+    ).length,
+    drafts: activeProjects.filter(
+      (project) => project.status === "draft",
+    ).length,
+  };
+
+  const recentProjects = [...activeProjects]
+    .sort(
+      (a, b) =>
+        new Date(b.updatedAt).getTime() -
+        new Date(a.updatedAt).getTime(),
+    )
+    .slice(0, 5);
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-8">
+      <section>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          Welcome to Wasl
+        </h1>
+        <p className="mt-2 text-sm text-slate-500">
+          Manage your solution architecture projects from one workspace.
+        </p>
+      </section>
+
+      <ProjectStats stats={stats} />
+
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          <RecentProjects projects={recentProjects} />
+        </div>
+
+        <QuickActions />
+      </div>
+    </div>
+  );
+}
+
