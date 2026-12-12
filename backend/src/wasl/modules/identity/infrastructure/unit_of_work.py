@@ -11,6 +11,9 @@ from wasl.modules.identity.application.ports.unit_of_work import (
 from wasl.modules.identity.infrastructure.repositories.role_repository import (
     SqlAlchemyRoleRepository,
 )
+from wasl.modules.identity.infrastructure.repositories.session_repository import (
+    SqlAlchemySessionRepository,
+)
 from wasl.modules.identity.infrastructure.repositories.user_repository import (
     SqlAlchemyUserRepository,
 )
@@ -19,8 +22,13 @@ from wasl.modules.identity.infrastructure.repositories.user_repository import (
 class SqlAlchemyIdentityUnitOfWork(IdentityUnitOfWork):
     def __init__(self, session: Session) -> None:
         self._session = session
-        self.users = SqlAlchemyUserRepository(session)
-        self.roles = SqlAlchemyRoleRepository(session)
+        self.users = SqlAlchemyUserRepository(self._session)
+        self.roles = SqlAlchemyRoleRepository(self._session)
+        self._sessions = SqlAlchemySessionRepository(self._session)
+
+    @property
+    def sessions(self):
+        return self._sessions
 
     def commit(self) -> None:
         try:

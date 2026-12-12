@@ -6,6 +6,29 @@ from wasl.modules.identity.domain.exceptions import InvalidEmailError
 
 
 @dataclass(frozen=True)
+class SessionId:
+    value: UUID
+
+    @classmethod
+    def generate(cls) -> "SessionId":
+        return cls(uuid4())
+
+
+@dataclass(frozen=True)
+class SessionTokenHash:
+    value: str
+
+    def __post_init__(self) -> None:
+        if len(self.value) != 64:
+            raise ValueError("Session token hash must be a SHA-256 hex digest.")
+
+        try:
+            bytes.fromhex(self.value)
+        except ValueError as exc:
+            raise ValueError("Invalid session token hash.") from exc
+
+
+@dataclass(frozen=True)
 class UserId:
     value: UUID
 
