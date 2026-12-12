@@ -8,7 +8,7 @@ from wasl.modules.identity.domain import (
     User,
 )
 from wasl.modules.identity.domain.session import Session
-from wasl.modules.identity.domain.value_objects import SessionTokenHash, UserId
+from wasl.modules.identity.domain.value_objects import RoleId, SessionTokenHash, UserId
 
 
 class FakeUserRepository:
@@ -35,6 +35,12 @@ class FakeRoleRepository:
     def get_by_name(self, name: RoleName) -> Role | None:
         return next(
             (role for role in self.items if role.name == name),
+            None,
+        )
+
+    def get_by_id(self, role_id: RoleId) -> Role | None:
+        return next(
+            (role for role in self.items if role.id == role_id),
             None,
         )
 

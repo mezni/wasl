@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from wasl.modules.identity.application.ports.repositories import RoleRepository
 from wasl.modules.identity.domain import Role, RoleName
+from wasl.modules.identity.domain.value_objects import RoleId
 from wasl.modules.identity.infrastructure.persistence.mappers import (
     to_domain_role,
     to_role_model,
@@ -23,6 +24,16 @@ class SqlAlchemyRoleRepository(RoleRepository):
         )
 
         model = self._session.scalar(statement)
+
+        if model is None:
+            return None
+
+        return to_domain_role(model)
+
+    def get_by_id(self, role_id: RoleId) -> Role | None:
+        model = self._session.scalar(
+            select(RoleModel).where(RoleModel.id == role_id.value)
+        )
 
         if model is None:
             return None

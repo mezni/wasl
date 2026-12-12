@@ -48,3 +48,7 @@ class PermissionAlreadyAssignedError(IdentityDomainError):
 
 class PermissionNotAssignedError(IdentityDomainError):
     """Raised when removing a permission that is not assigned."""
+
+
+class UserNotFound(IdentityDomainError):
+    """Raised when a user is not found."""

@@ -3,6 +3,7 @@ from typing import Protocol
 from wasl.modules.identity.domain import Email, Role, RoleName, User
 from wasl.modules.identity.domain.session import Session
 from wasl.modules.identity.domain.value_objects import (
+    RoleId,
     SessionTokenHash,
     UserId,
 )
@@ -31,6 +32,8 @@ class UserRepository(Protocol):
 
 class RoleRepository(Protocol):
     def get_by_name(self, name: RoleName) -> Role | None: ...
+
+    def get_by_id(self, role_id: RoleId) -> Role | None: ...
 
     def exists_by_name(self, name: RoleName) -> bool: ...
 
