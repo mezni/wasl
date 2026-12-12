@@ -1,45 +1,18 @@
-import DashboardPage from "@/features/dashboard/DashboardPage";
-import ProjectsPage from "@/features/projects/ProjectsPage";
+
 import {
   createBrowserRouter,
   Navigate,
 } from "react-router";
 
 import AppLayout from "@/components/layout/AppLayout";
-import PlaceholderPage from "@/pages/PlaceholderPage";
+import DashboardPage from "@/features/dashboard/DashboardPage";
+import ProjectsPage from "@/features/projects/ProjectsPage";
 
-const pages = [
-{
-    path: "requirements",
-    title: "Requirements",
-    description: "Capture and manage project requirements.",
-  },
-  {
-    path: "architecture",
-    title: "Architecture",
-    description: "Design and manage solution architecture.",
-  },
-  {
-    path: "security",
-    title: "Security",
-    description: "Review solution security.",
-  },
-  {
-    path: "costing",
-    title: "Costing",
-    description: "Estimate solution costs.",
-  },
-  {
-    path: "documents",
-    title: "Documents",
-    description: "Manage architecture deliverables.",
-  },
-  {
-    path: "settings",
-    title: "Settings",
-    description: "Configure your workspace.",
-  },
-];
+import ProjectWorkspaceLayout from "@/features/projects/details/ProjectWorkspaceLayout";
+import ProjectOverviewPage from "@/features/projects/details/pages/ProjectOverviewPage";
+import ProjectModulePage from "@/features/projects/details/pages/ProjectModulePage";
+
+import PlaceholderPage from "@/pages/PlaceholderPage";
 
 const router = createBrowserRouter([
   {
@@ -58,15 +31,119 @@ const router = createBrowserRouter([
         path: "projects",
         element: <ProjectsPage />,
       },
-      ...pages.map((page) => ({
-        path: page.path,
-        element: page.path === "dashboard"
-          ? <DashboardPage />
-          : <PlaceholderPage
-              title={page.title}
-              description={page.description}
-            />,
-      })),
+      {
+        path: "projects/:projectId",
+        element: <ProjectWorkspaceLayout />,
+        children: [
+          {
+            index: true,
+            element: <Navigate to="overview" replace />,
+          },
+          {
+            path: "overview",
+            element: <ProjectOverviewPage />,
+          },
+          {
+            path: "requirements",
+            element: (
+              <ProjectModulePage
+                title="Requirements"
+                description="Capture, organize and manage project requirements."
+              />
+            ),
+          },
+          {
+            path: "architecture",
+            element: (
+              <ProjectModulePage
+                title="Architecture"
+                description="Design and document your solution architecture."
+              />
+            ),
+          },
+          {
+            path: "security",
+            element: (
+              <ProjectModulePage
+                title="Security"
+                description="Assess security risks and controls."
+              />
+            ),
+          },
+          {
+            path: "costing",
+            element: (
+              <ProjectModulePage
+                title="Costing"
+                description="Estimate and manage solution costs."
+              />
+            ),
+          },
+          {
+            path: "documents",
+            element: (
+              <ProjectModulePage
+                title="Documents"
+                description="Manage project architecture deliverables."
+              />
+            ),
+          },
+        ],
+      },
+      {
+        path: "requirements",
+        element: (
+          <PlaceholderPage
+            title="Requirements"
+            description="Capture and manage project requirements."
+          />
+        ),
+      },
+      {
+        path: "architecture",
+        element: (
+          <PlaceholderPage
+            title="Architecture"
+            description="Design and manage solution architecture."
+          />
+        ),
+      },
+      {
+        path: "security",
+        element: (
+          <PlaceholderPage
+            title="Security"
+            description="Review solution security."
+          />
+        ),
+      },
+      {
+        path: "costing",
+        element: (
+          <PlaceholderPage
+            title="Costing"
+            description="Estimate solution costs."
+          />
+        ),
+      },
+      {
+        path: "documents",
+        element: (
+          <PlaceholderPage
+            title="Documents"
+            description="Manage architecture deliverables."
+          />
+        ),
+      },
+      {
+        path: "settings",
+        element: (
+          <PlaceholderPage
+            title="Settings"
+            description="Configure your workspace."
+          />
+        ),
+      },
       {
         path: "*",
         element: (

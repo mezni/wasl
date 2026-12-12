@@ -84,9 +84,7 @@ export default function CreateProjectDialog({
     toast.success("Project created successfully.");
 
     // Project details will be implemented in FE-08.
-    navigate("/projects", {
-      state: { createdProjectId: project.id },
-    });
+    navigate(`/projects/${project.id}/overview`);
   }
 
   return (
