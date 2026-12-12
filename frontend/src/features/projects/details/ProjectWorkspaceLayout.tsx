@@ -1,5 +1,6 @@
 
 import { Link, NavLink, Outlet, useParams } from "react-router";
+import { useState } from "react";
 import {
   ArrowLeft,
   Blocks,
@@ -14,6 +15,7 @@ import { useProjects } from "../hooks/useProjects";
 import ProjectStatusBadge from "@/features/dashboard/components/ProjectStatusBadge";
 import ProjectNotFoundPage from "./pages/ProjectNotFoundPage";
 import { projectTypeLabels } from "./project-labels";
+import { EditProjectDialog } from "@/features/projects/components/EditProjectDialog";
 
 const sections = [
   {
@@ -59,6 +61,7 @@ function formatDate(value: string) {
 export default function ProjectWorkspaceLayout() {
   const { projectId } = useParams();
   const projects = useProjects();
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
 
   const project = projects.find((item) => item.id === projectId);
 
@@ -119,9 +122,8 @@ export default function ProjectWorkspaceLayout() {
 
           <button
             type="button"
-            disabled
-            title="Project editing will be implemented in FE-09."
-            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-400"
+            onClick={() => setEditDialogOpen(true)}
+            className="rounded-md border px-4 py-2 text-sm"
           >
             Edit project
           </button>
@@ -152,6 +154,12 @@ export default function ProjectWorkspaceLayout() {
       </nav>
 
       <Outlet context={{ project }} />
+
+      <EditProjectDialog
+        project={project}
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+      />
     </div>
   );
 }

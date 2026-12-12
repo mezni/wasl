@@ -58,3 +58,37 @@ export function createProject(input: {
   return project;
 }
 
+export interface UpdateProjectInput {
+  name: string;
+  description: string;
+  type: ProjectType;
+}
+
+export function updateProject(
+  projectId: string,
+  input: UpdateProjectInput,
+) {
+  const projects = getProjects();
+  const projectIndex = projects.findIndex(
+    (project) => project.id === projectId,
+  );
+
+  if (projectIndex === -1) return null;
+
+  const updatedProject = {
+    ...projects[projectIndex],
+    name: input.name.trim(),
+    description: input.description.trim(),
+    type: input.type,
+    updatedAt: new Date().toISOString(),
+  };
+
+  const updatedProjects = [...projects];
+  updatedProjects[projectIndex] = updatedProject;
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedProjects));
+  window.dispatchEvent(new Event("wasl:projects-updated"));
+
+  return updatedProject;
+}
+

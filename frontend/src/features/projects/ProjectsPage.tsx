@@ -1,5 +1,5 @@
 import { useState } from "react";
-import CreateProjectDialog from "./components/CreateProjectDialog";
+import { CreateProjectDialog } from "./components/CreateProjectDialog";
 import { useMemo } from "react";
 import {
   FolderPlus,
