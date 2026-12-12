@@ -1,5 +1,6 @@
 
 import { useProjects } from "@/features/projects/hooks/useProjects";
+import { PageHeader } from "@/components/common/PageHeader";
 import ProjectStats from "./components/ProjectStats";
 import RecentProjects from "./components/RecentProjects";
 import QuickActions from "./components/QuickActions";
@@ -34,14 +35,10 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8">
-      <section>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Welcome to Wasl
-        </h1>
-        <p className="mt-2 text-sm text-slate-500">
-          Manage your solution architecture projects from one workspace.
-        </p>
-      </section>
+      <PageHeader
+        title="Dashboard"
+        description="Get an overview of your solution design projects."
+      />
 
       <ProjectStats stats={stats} />
 

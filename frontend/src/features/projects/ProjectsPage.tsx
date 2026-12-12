@@ -12,8 +12,9 @@ import {
 import { useProjects } from "./hooks/useProjects";
 import type {
   Project,
-  ProjectStatus,
 } from "@/features/dashboard/types/project";
+import { PageHeader } from "@/components/common/PageHeader";
+import { EmptyState } from "@/components/common/EmptyState";
 
 import ProjectCard from "./components/ProjectCard";
 
@@ -77,26 +78,20 @@ export default function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      {/* Page header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-            Projects
-          </h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Manage and organize your solution design projects.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setCreateDialogOpen(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
-        >
-          <FolderPlus size={17} />
-          New project
-        </button>
-      </div>
+      <PageHeader
+        title="Projects"
+        description="Manage your solution design projects."
+        actions={
+          <button
+            type="button"
+            onClick={() => setCreateDialogOpen(true)}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+          >
+            <FolderPlus size={17} />
+            New project
+          </button>
+        }
+      />
 
       {/* Search and view controls */}
       <section className="rounded-xl border border-slate-200 bg-white p-4">
@@ -187,35 +182,39 @@ export default function ProjectsPage() {
       </div>
 
       {currentProjects.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-          <Search size={32} className="mx-auto text-slate-400" />
-
-          <h2 className="mt-4 font-semibold text-slate-900">
-            {search || status !== "all"
-              ? "No matching projects"
-              : "No projects yet"}
-          </h2>
-
-          <p className="mt-2 text-sm text-slate-500">
-            {search || status !== "all"
-              ? "Try changing your search or filters."
-              : "Create your first project to get started."}
-          </p>
-
-          {(search || status !== "all") && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearch("");
-                setStatus("all");
-                setPage(1);
-              }}
-              className="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800"
-            >
-              Clear filters
-            </button>
-          )}
-        </div>
+        search || status !== "all" ? (
+          <EmptyState
+            title="No matching projects"
+            description="Try changing your search term or selecting a different status filter."
+            action={
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch("");
+                  setStatus("all");
+                  setPage(1);
+                }}
+                className="text-sm font-medium text-blue-600 hover:text-blue-800"
+              >
+                Clear filters
+              </button>
+            }
+          />
+        ) : (
+          <EmptyState
+            title="No projects yet"
+            description="Create your first project to start designing your solution."
+            action={
+              <button
+                type="button"
+                onClick={() => setCreateDialogOpen(true)}
+                className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+              >
+                Create project
+              </button>
+            }
+          />
+        )
       ) : (
         <div
           className={
