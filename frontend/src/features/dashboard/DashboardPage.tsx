@@ -1,11 +1,13 @@
 
-import { mockProjects } from "./data/mock-projects";
+import { useProjects } from "@/features/projects/hooks/useProjects";
 import ProjectStats from "./components/ProjectStats";
 import RecentProjects from "./components/RecentProjects";
 import QuickActions from "./components/QuickActions";
 
 export default function DashboardPage() {
-  const activeProjects = mockProjects.filter(
+  const projects = useProjects();
+
+  const activeProjects = projects.filter(
     (project) => project.status !== "archived",
   );
 

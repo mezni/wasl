@@ -1,5 +1,6 @@
-
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import CreateProjectDialog from "./components/CreateProjectDialog";
+import { useMemo } from "react";
 import {
   FolderPlus,
   Grid2X2,
@@ -8,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 
-import { mockProjects } from "@/features/dashboard/data/mock-projects";
+import { useProjects } from "./hooks/useProjects";
 import type {
   Project,
   ProjectStatus,
@@ -33,9 +34,12 @@ export default function ProjectsPage() {
   const [status, setStatus] = useState<StatusFilter>("all");
   const [view, setView] = useState<ViewMode>("grid");
   const [page, setPage] = useState(1);
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
+
+  const projects = useProjects();
 
   const filteredProjects = useMemo(() => {
-    return mockProjects.filter((project: Project) => {
+    return projects.filter((project: Project) => {
       // Archived projects are excluded from the default listing.
       if (project.status === "archived") return false;
 
@@ -48,7 +52,7 @@ export default function ProjectsPage() {
 
       return matchesSearch && matchesStatus;
     });
-  }, [search, status]);
+  }, [projects, search, status]);
 
   const totalPages = Math.max(
     1,
@@ -85,9 +89,8 @@ export default function ProjectsPage() {
 
         <button
           type="button"
-          disabled
-          title="Project creation will be implemented in FE-07."
-          className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white opacity-60"
+          onClick={() => setCreateDialogOpen(true)}
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
         >
           <FolderPlus size={17} />
           New project
@@ -258,6 +261,10 @@ export default function ProjectsPage() {
           </div>
         </div>
       )}
+      <CreateProjectDialog
+        open={createDialogOpen}
+        onOpenChange={setCreateDialogOpen}
+      />
     </div>
   );
 }

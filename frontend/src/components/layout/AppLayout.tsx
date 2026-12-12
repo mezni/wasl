@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Outlet } from "react-router";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -21,6 +22,8 @@ export default function AppLayout() {
           <Outlet />
         </main>
       </div>
+
+      <Toaster position="top-right" richColors />
     </div>
   );
 }
