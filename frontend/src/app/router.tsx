@@ -1,4 +1,5 @@
 import DashboardPage from "@/features/dashboard/DashboardPage";
+import ProjectsPage from "@/features/projects/ProjectsPage";
 import {
   createBrowserRouter,
   Navigate,
@@ -9,11 +10,6 @@ import PlaceholderPage from "@/pages/PlaceholderPage";
 
 const pages = [
 {
-    path: "projects",
-    title: "Projects",
-    description: "Manage your solution design projects.",
-  },
-  {
     path: "requirements",
     title: "Requirements",
     description: "Capture and manage project requirements.",
@@ -57,6 +53,10 @@ const router = createBrowserRouter([
       {
         path: "dashboard",
         element: <DashboardPage />,
+      },
+      {
+        path: "projects",
+        element: <ProjectsPage />,
       },
       ...pages.map((page) => ({
         path: page.path,
