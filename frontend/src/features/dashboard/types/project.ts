@@ -18,10 +18,14 @@ export interface Project {
   id: string;
   name: string;
   description: string;
-  type?: ProjectType;
   status: ProjectStatus;
+  type?: ProjectType;
   createdAt: string;
   updatedAt: string;
+
+  // Lifecycle information
+  statusBeforeArchive?: Exclude<ProjectStatus, "archived">;
+  archivedAt?: string;
 }
 
 export interface DashboardStats {

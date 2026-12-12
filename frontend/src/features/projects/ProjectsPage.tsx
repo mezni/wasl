@@ -17,21 +17,22 @@ import type {
 
 import ProjectCard from "./components/ProjectCard";
 
-type StatusFilter = "all" | "in_progress" | "draft" | "completed";
+type ProjectFilter = "all" | "in_progress" | "draft" | "completed" | "archived";
 type ViewMode = "grid" | "list";
 
 const PAGE_SIZE = 6;
 
-const filters: { label: string; value: StatusFilter }[] = [
-  { label: "All projects", value: "all" },
-  { label: "In progress", value: "in_progress" },
-  { label: "Draft", value: "draft" },
-  { label: "Completed", value: "completed" },
+const statusOptions = [
+  { value: "all", label: "All active" },
+  { value: "in_progress", label: "In progress" },
+  { value: "draft", label: "Draft" },
+  { value: "completed", label: "Completed" },
+  { value: "archived", label: "Archived" },
 ];
 
 export default function ProjectsPage() {
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<StatusFilter>("all");
+  const [status, setStatus] = useState<ProjectFilter>("all");
   const [view, setView] = useState<ViewMode>("grid");
   const [page, setPage] = useState(1);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
@@ -39,16 +40,16 @@ export default function ProjectsPage() {
   const projects = useProjects();
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((project: Project) => {
-      // Archived projects are excluded from the default listing.
-      if (project.status === "archived") return false;
+    const normalizedSearch = search.trim().toLowerCase();
 
-      const matchesSearch = project.name
-        .toLowerCase()
-        .includes(search.trim().toLowerCase());
+    return projects.filter((project: Project) => {
+      const matchesSearch =
+        project.name.toLowerCase().includes(normalizedSearch);
 
       const matchesStatus =
-        status === "all" || project.status === status;
+        status === "all"
+          ? project.status !== "archived"
+          : project.status === status;
 
       return matchesSearch && matchesStatus;
     });
@@ -69,7 +70,7 @@ export default function ProjectsPage() {
     setPage(1);
   }
 
-  function changeStatus(value: StatusFilter) {
+  function changeStatus(value: ProjectFilter) {
     setStatus(value);
     setPage(1);
   }
@@ -128,11 +129,11 @@ export default function ProjectsPage() {
 
           <div className="flex items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1">
-              {filters.map((filter) => (
+              {statusOptions.map((filter) => (
                 <button
                   key={filter.value}
                   type="button"
-                  onClick={() => changeStatus(filter.value)}
+                  onClick={() => changeStatus(filter.value as ProjectFilter)}
                   className={`rounded-lg px-3 py-2 text-xs font-medium transition ${
                     status === filter.value
                       ? "bg-blue-50 text-blue-700"

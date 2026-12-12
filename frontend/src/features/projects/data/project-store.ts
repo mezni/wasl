@@ -92,3 +92,67 @@ export function updateProject(
   return updatedProject;
 }
 
+export function archiveProject(projectId: string) {
+  const projects = getProjects();
+
+  const projectIndex = projects.findIndex(
+    (project) => project.id === projectId,
+  );
+
+  if (projectIndex === -1) return null;
+
+  const project = projects[projectIndex];
+
+  if (project.status === "archived") return project;
+
+  const now = new Date().toISOString();
+
+  const updatedProject = {
+    ...project,
+    statusBeforeArchive: project.status,
+    status: "archived" as const,
+    archivedAt: now,
+    updatedAt: now,
+  };
+
+  const updatedProjects = [...projects];
+  updatedProjects[projectIndex] = updatedProject;
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedProjects));
+  window.dispatchEvent(new Event("wasl:projects-updated"));
+
+  return updatedProject;
+}
+
+export function restoreProject(projectId: string) {
+  const projects = getProjects();
+
+  const projectIndex = projects.findIndex(
+    (project) => project.id === projectId,
+  );
+
+  if (projectIndex === -1) return null;
+
+  const project = projects[projectIndex];
+
+  if (project.status !== "archived") return project;
+
+  const now = new Date().toISOString();
+
+  const updatedProject = {
+    ...project,
+    status: project.statusBeforeArchive ?? "draft",
+    statusBeforeArchive: undefined,
+    archivedAt: undefined,
+    updatedAt: now,
+  };
+
+  const updatedProjects = [...projects];
+  updatedProjects[projectIndex] = updatedProject;
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedProjects));
+  window.dispatchEvent(new Event("wasl:projects-updated"));
+
+  return updatedProject;
+}
+

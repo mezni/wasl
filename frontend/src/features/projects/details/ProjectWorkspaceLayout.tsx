@@ -1,6 +1,8 @@
 
 import { Link, NavLink, Outlet, useParams } from "react-router";
 import { useState } from "react";
+import { useNavigate } from "react-router";
+import { toast } from "sonner";
 import {
   ArrowLeft,
   Blocks,
@@ -16,6 +18,10 @@ import ProjectStatusBadge from "@/features/dashboard/components/ProjectStatusBad
 import ProjectNotFoundPage from "./pages/ProjectNotFoundPage";
 import { projectTypeLabels } from "./project-labels";
 import { EditProjectDialog } from "@/features/projects/components/EditProjectDialog";
+import {
+  archiveProject,
+  restoreProject,
+} from "@/features/projects/data/project-store";
 
 const sections = [
   {
@@ -62,11 +68,51 @@ export default function ProjectWorkspaceLayout() {
   const { projectId } = useParams();
   const projects = useProjects();
   const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const navigate = useNavigate();
 
   const project = projects.find((item) => item.id === projectId);
 
   if (!project) {
     return <ProjectNotFoundPage />;
+  }
+
+  function handleArchive() {
+    if (!project) return;
+
+    const confirmed = window.confirm(
+      `Archive "${project.name}"? You can restore it later.`,
+    );
+
+    if (!confirmed) return;
+
+    const archived = archiveProject(project.id);
+
+    if (!archived) {
+      toast.error("Unable to archive this project.");
+      return;
+    }
+
+    toast.success("Project archived.");
+    navigate("/projects");
+  }
+
+  function handleRestore() {
+    if (!project) return;
+
+    const confirmed = window.confirm(
+      `Restore "${project.name}"?`,
+    );
+
+    if (!confirmed) return;
+
+    const restored = restoreProject(project.id);
+
+    if (!restored) {
+      toast.error("Unable to restore this project.");
+      return;
+    }
+
+    toast.success("Project restored.");
   }
 
   return (
@@ -120,13 +166,33 @@ export default function ProjectWorkspaceLayout() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setEditDialogOpen(true)}
-            className="rounded-md border px-4 py-2 text-sm"
-          >
-            Edit project
-          </button>
+          {project.status !== "archived" && (
+            <button
+              type="button"
+              onClick={() => setEditDialogOpen(true)}
+              className="rounded-md border px-4 py-2 text-sm"
+            >
+              Edit project
+            </button>
+          )}
+
+          {project.status !== "archived" ? (
+            <button
+              type="button"
+              onClick={handleArchive}
+              className="rounded-md border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+            >
+              Archive project
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleRestore}
+              className="rounded-md border px-4 py-2 text-sm"
+            >
+              Restore project
+            </button>
+          )}
         </div>
       </section>
 
@@ -155,11 +221,13 @@ export default function ProjectWorkspaceLayout() {
 
       <Outlet context={{ project }} />
 
-      <EditProjectDialog
-        project={project}
-        open={editDialogOpen}
-        onOpenChange={setEditDialogOpen}
-      />
+      {project.status !== "archived" && (
+        <EditProjectDialog
+          project={project}
+          open={editDialogOpen}
+          onOpenChange={setEditDialogOpen}
+        />
+      )}
     </div>
   );
 }
