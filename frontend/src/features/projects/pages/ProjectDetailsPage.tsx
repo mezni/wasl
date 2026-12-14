@@ -22,102 +22,9 @@ import {
   PageHeader,
   StatusBadge,
 } from '../../../components/common'
-
-const projectData = {
-  'PRJ-001': {
-    id: 'PRJ-001',
-    name: 'Customer Portal',
-    description:
-      'A digital customer self-service platform that allows customers to manage their accounts, access services, and communicate with support teams.',
-    status: 'In Progress',
-    priority: 'High',
-    owner: 'Mohamed Ali',
-    sponsor: 'Business Operations',
-    startDate: 'December 1, 2026',
-    targetDate: 'March 31, 2027',
-    lastUpdated: 'December 14, 2026',
-    objectives: [
-      'Provide a unified customer experience.',
-      'Reduce manual customer service activities.',
-      'Integrate with existing enterprise systems.',
-    ],
-  },
-  'PRJ-002': {
-    id: 'PRJ-002',
-    name: 'AI Knowledge Assistant',
-    description:
-      'An enterprise knowledge assistant using retrieval-augmented generation to help employees find trusted organizational information.',
-    status: 'Planning',
-    priority: 'Critical',
-    owner: 'Mohamed Ali',
-    sponsor: 'Technology Office',
-    startDate: 'December 10, 2026',
-    targetDate: 'April 30, 2027',
-    lastUpdated: 'December 13, 2026',
-    objectives: [
-      'Improve access to enterprise knowledge.',
-      'Provide source-grounded answers.',
-      'Apply security and governance controls to AI interactions.',
-    ],
-  },
-  'PRJ-003': {
-    id: 'PRJ-003',
-    name: 'Payment Modernization',
-    description:
-      'Modernize payment services to improve reliability, scalability, and integration with external payment providers.',
-    status: 'Completed',
-    priority: 'High',
-    owner: 'Sarah Johnson',
-    sponsor: 'Finance',
-    startDate: 'June 1, 2026',
-    targetDate: 'December 10, 2026',
-    lastUpdated: 'December 10, 2026',
-    objectives: [
-      'Modernize payment processing capabilities.',
-      'Improve transaction reliability.',
-      'Simplify external payment integrations.',
-    ],
-  },
-  'PRJ-004': {
-    id: 'PRJ-004',
-    name: 'Enterprise Data Platform',
-    description:
-      'A centralized data platform to improve enterprise data integration, quality, and analytics capabilities.',
-    status: 'On Hold',
-    priority: 'Medium',
-    owner: 'David Chen',
-    sponsor: 'Data Office',
-    startDate: 'November 1, 2026',
-    targetDate: 'June 30, 2027',
-    lastUpdated: 'December 8, 2026',
-    objectives: [
-      'Centralize data integration.',
-      'Improve data quality and governance.',
-      'Enable trusted enterprise analytics.',
-    ],
-  },
-  'PRJ-005': {
-    id: 'PRJ-005',
-    name: 'Supplier Integration',
-    description:
-      'An integration platform to exchange business information securely with external suppliers.',
-    status: 'In Progress',
-    priority: 'Low',
-    owner: 'Sarah Johnson',
-    sponsor: 'Procurement',
-    startDate: 'October 1, 2026',
-    targetDate: 'May 31, 2027',
-    lastUpdated: 'December 7, 2026',
-    objectives: [
-      'Standardize supplier integrations.',
-      'Improve data exchange reliability.',
-      'Reduce manual integration effort.',
-    ],
-  },
-}
-
-type ProjectStatus = 'In Progress' | 'Planning' | 'Completed' | 'On Hold'
-type ProjectPriority = 'Critical' | 'High' | 'Medium' | 'Low'
+import { useProjects } from '../context/ProjectsContext'
+import ProjectFormDrawer from '../components/ProjectFormDrawer'
+import type { ProjectPriority, ProjectStatus } from '../types/project'
 
 const statusTone: Record<
   ProjectStatus,
@@ -148,12 +55,11 @@ const tabs = [
 ]
 
 function ProjectDetailsPage() {
-  const { projectId } = useParams()
+  const { projectId } = useParams<{ projectId: string }>()
+  const { getProject, updateProject } = useProjects()
+  const project = projectId ? getProject(projectId) : undefined
+  const [isEditOpen, setIsEditOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('overview')
-
-  const project = projectId
-    ? projectData[projectId as keyof typeof projectData]
-    : undefined
 
   if (!project) {
     return (
@@ -176,6 +82,12 @@ function ProjectDetailsPage() {
     )
   }
 
+  const objectives = [
+    `Deliver ${project.name} in line with the defined project scope.`,
+    `Coordinate ${project.sponsor || 'key stakeholders'} and project execution.`,
+    'Track architecture, security, and delivery decisions in one workspace.',
+  ]
+
   return (
     <div className="mx-auto max-w-[1600px]">
       {/* Breadcrumb */}
@@ -197,8 +109,7 @@ function ProjectDetailsPage() {
           <Button
             variant="secondary"
             leftIcon={<Pencil size={15} />}
-            disabled
-            title="Project editing will be available in Step 9"
+            onClick={() => setIsEditOpen(true)}
           >
             Edit Project
           </Button>
@@ -220,7 +131,7 @@ function ProjectDetailsPage() {
           <span className="text-xs text-[#9699a6]">Status</span>
           <StatusBadge
             label={project.status}
-            tone={statusTone[project.status as ProjectStatus]}
+            tone={statusTone[project.status]}
           />
         </div>
 
@@ -230,7 +141,7 @@ function ProjectDetailsPage() {
           <span className="text-xs text-[#9699a6]">Priority</span>
           <StatusBadge
             label={project.priority}
-            tone={priorityTone[project.priority as ProjectPriority]}
+            tone={priorityTone[project.priority]}
           />
         </div>
 
@@ -278,7 +189,7 @@ function ProjectDetailsPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-[#676879]">
-                {project.description}
+                {project.description || 'No description provided yet.'}
               </p>
 
               <div className="mt-6">
@@ -287,7 +198,7 @@ function ProjectDetailsPage() {
                 </h3>
 
                 <ul className="mt-3 space-y-3">
-                  {project.objectives.map((objective) => (
+                  {objectives.map((objective) => (
                     <li
                       key={objective}
                       className="flex items-start gap-3 text-sm text-[#676879]"
@@ -315,7 +226,7 @@ function ProjectDetailsPage() {
                     Project information updated
                   </p>
                   <p className="mt-1 text-xs text-[#9699a6]">
-                    {project.lastUpdated}
+                    {project.updatedAt}
                   </p>
                 </div>
               </div>
@@ -327,7 +238,7 @@ function ProjectDetailsPage() {
                     Project workspace created
                   </p>
                   <p className="mt-1 text-xs text-[#9699a6]">
-                    {project.startDate}
+                    {project.startDate || 'Start date not set'}
                   </p>
                 </div>
               </div>
@@ -359,7 +270,7 @@ function ProjectDetailsPage() {
                   <div>
                     <p className="text-xs text-[#9699a6]">Business Sponsor</p>
                     <p className="mt-1 text-sm font-medium text-[#323338]">
-                      {project.sponsor}
+                      {project.sponsor || 'Not specified'}
                     </p>
                   </div>
                 </div>
@@ -369,7 +280,7 @@ function ProjectDetailsPage() {
                   <div>
                     <p className="text-xs text-[#9699a6]">Start Date</p>
                     <p className="mt-1 text-sm font-medium text-[#323338]">
-                      {project.startDate}
+                      {project.startDate || 'Not set'}
                     </p>
                   </div>
                 </div>
@@ -379,7 +290,7 @@ function ProjectDetailsPage() {
                   <div>
                     <p className="text-xs text-[#9699a6]">Target Date</p>
                     <p className="mt-1 text-sm font-medium text-[#323338]">
-                      {project.targetDate}
+                      {project.targetDate || 'Not set'}
                     </p>
                   </div>
                 </div>
@@ -387,7 +298,7 @@ function ProjectDetailsPage() {
                 <div className="border-t border-[#e6e9ef] pt-3">
                   <p className="text-xs text-[#9699a6]">Last Updated</p>
                   <p className="mt-1 text-sm text-[#676879]">
-                    {project.lastUpdated}
+                    {project.updatedAt}
                   </p>
                 </div>
               </div>
@@ -414,9 +325,18 @@ function ProjectDetailsPage() {
         </Card>
       )}
 
+      <ProjectFormDrawer
+        isOpen={isEditOpen}
+        project={project}
+        onClose={() => setIsEditOpen(false)}
+        onSubmit={(data) => {
+          updateProject(project.id, data)
+        }}
+      />
+
       <div className="mt-5 text-xs text-[#9699a6]">
         <FolderKanban className="mr-1 inline" size={13} />
-        Project information is currently illustrative mock data.
+        Project information is currently stored in local UI state.
       </div>
     </div>
   )

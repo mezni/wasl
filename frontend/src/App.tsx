@@ -3,6 +3,7 @@ import AppShell from './components/layout/AppShell'
 import DashboardPage from './features/dashboard/pages/DashboardPage'
 import ProjectsPage from './features/projects/pages/ProjectsPage'
 import ProjectDetailsPage from './features/projects/pages/ProjectDetailsPage'
+import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 
 const pages = [
   { path: 'requirements', title: 'Requirements' },
@@ -16,32 +17,34 @@ const pages = [
 function App() {
   return (
     <BrowserRouter>
-      <AppShell>
-        <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
+      <ProjectsProvider>
+        <AppShell>
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
 
-          {pages.map((page) => (
-            <Route
-              key={page.path}
-              path={`/${page.path}`}
-              element={
-                <div>
-                  <h1 className="text-2xl font-bold text-[#323338]">
-                    {page.title}
-                  </h1>
-                  <p className="mt-2 text-sm text-[#676879]">
-                    The {page.title.toLowerCase()} workspace will be built in
-                    a future implementation step.
-                  </p>
-                </div>
-              }
-            />
-          ))}
-        </Routes>
-      </AppShell>
+            {pages.map((page) => (
+              <Route
+                key={page.path}
+                path={`/${page.path}`}
+                element={
+                  <div>
+                    <h1 className="text-2xl font-bold text-[#323338]">
+                      {page.title}
+                    </h1>
+                    <p className="mt-2 text-sm text-[#676879]">
+                      The {page.title.toLowerCase()} workspace will be built in
+                      a future implementation step.
+                    </p>
+                  </div>
+                }
+              />
+            ))}
+          </Routes>
+        </AppShell>
+      </ProjectsProvider>
     </BrowserRouter>
   )
 }

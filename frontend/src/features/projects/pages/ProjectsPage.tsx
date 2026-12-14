@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   FolderKanban,
   Plus,
@@ -16,67 +16,9 @@ import {
   PageHeader,
   StatusBadge,
 } from '../../../components/common'
-
-type ProjectStatus = 'In Progress' | 'Planning' | 'Completed' | 'On Hold'
-type ProjectPriority = 'Critical' | 'High' | 'Medium' | 'Low'
-
-interface Project {
-  id: string
-  name: string
-  description: string
-  owner: string
-  status: ProjectStatus
-  priority: ProjectPriority
-  updated: string
-}
-
-const projects: Project[] = [
-  {
-    id: 'PRJ-001',
-    name: 'Customer Portal',
-    description: 'Digital customer self-service platform',
-    owner: 'Mohamed Ali',
-    status: 'In Progress',
-    priority: 'High',
-    updated: 'Dec 14, 2026',
-  },
-  {
-    id: 'PRJ-002',
-    name: 'AI Knowledge Assistant',
-    description: 'Enterprise RAG-based knowledge platform',
-    owner: 'Mohamed Ali',
-    status: 'Planning',
-    priority: 'Critical',
-    updated: 'Dec 13, 2026',
-  },
-  {
-    id: 'PRJ-003',
-    name: 'Payment Modernization',
-    description: 'Modernization of payment services',
-    owner: 'Sarah Johnson',
-    status: 'Completed',
-    priority: 'High',
-    updated: 'Dec 10, 2026',
-  },
-  {
-    id: 'PRJ-004',
-    name: 'Enterprise Data Platform',
-    description: 'Centralized enterprise data platform',
-    owner: 'David Chen',
-    status: 'On Hold',
-    priority: 'Medium',
-    updated: 'Dec 8, 2026',
-  },
-  {
-    id: 'PRJ-005',
-    name: 'Supplier Integration',
-    description: 'Integration platform for external suppliers',
-    owner: 'Sarah Johnson',
-    status: 'In Progress',
-    priority: 'Low',
-    updated: 'Dec 7, 2026',
-  },
-]
+import { useProjects } from '../context/ProjectsContext'
+import ProjectFormDrawer from '../components/ProjectFormDrawer'
+import type { ProjectPriority, ProjectStatus } from '../types/project'
 
 const statusTone: Record<
   ProjectStatus,
@@ -99,6 +41,9 @@ const priorityTone: Record<
 }
 
 function ProjectsPage() {
+  const { projects, addProject } = useProjects()
+  const navigate = useNavigate()
+  const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
   const [priorityFilter, setPriorityFilter] = useState('All')
@@ -121,7 +66,7 @@ function ProjectsPage() {
 
       return matchesSearch && matchesStatus && matchesPriority
     })
-  }, [search, statusFilter, priorityFilter])
+  }, [projects, search, statusFilter, priorityFilter])
 
   return (
     <div className="mx-auto max-w-[1600px]">
@@ -129,7 +74,7 @@ function ProjectsPage() {
         title="Projects"
         description="Create, organize, and manage your solution architecture projects."
         actions={
-          <Button leftIcon={<Plus size={16} />} disabled title="Available in Step 9">
+          <Button leftIcon={<Plus size={16} />} onClick={() => setIsCreateOpen(true)}>
             New Project
           </Button>
         }
@@ -275,7 +220,7 @@ function ProjectsPage() {
                   </td>
 
                   <td className="px-4 py-4 text-xs text-[#676879]">
-                    {project.updated}
+                    {project.updatedAt}
                   </td>
 
                   <td className="px-4 py-4">
@@ -320,6 +265,15 @@ function ProjectsPage() {
           </table>
         </div>
       </Card>
+
+      <ProjectFormDrawer
+        isOpen={isCreateOpen}
+        onClose={() => setIsCreateOpen(false)}
+        onSubmit={(data) => {
+          const newProject = addProject(data)
+          navigate(`/projects/${newProject.id}`)
+        }}
+      />
     </div>
   )
 }
