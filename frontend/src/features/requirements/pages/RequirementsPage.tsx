@@ -8,7 +8,7 @@ import {
   Clock,
   AlertCircle,
   Eye,
-  MoreHorizontal,
+  Pencil,
 } from 'lucide-react'
 
 import PageHeader from '../../../components/common/PageHeader'
@@ -16,7 +16,6 @@ import Card from '../../../components/common/Card'
 import StatusBadge from '../../../components/common/StatusBadge'
 import EmptyState from '../../../components/common/EmptyState'
 
-import { mockRequirements } from '../data/mockRequirements'
 import type {
   Requirement,
   RequirementPriority,
@@ -24,6 +23,8 @@ import type {
   RequirementType,
 } from '../types/requirement'
 import RequirementDetailsDrawer from '../components/RequirementDetailsDrawer'
+import { useRequirements } from '../context/useRequirements'
+import RequirementFormDrawer from '../components/RequirementFormDrawer'
 
 const statusOptions: RequirementStatus[] = [
   'Draft',
@@ -83,12 +84,19 @@ export default function RequirementsPage() {
   const [selectedRequirement, setSelectedRequirement] =
     useState<Requirement | null>(null)
 
+  const { requirements, addRequirement, updateRequirement } =
+    useRequirements()
+
+  const [isCreateOpen, setIsCreateOpen] = useState(false)
+  const [editingRequirement, setEditingRequirement] =
+    useState<Requirement | null>(null)
+
   const projectRequirements = useMemo(
     () =>
-      mockRequirements.filter(
+      requirements.filter(
         (requirement) => requirement.projectId === projectId,
       ),
-    [projectId],
+    [requirements, projectId],
   )
 
   const filteredRequirements = useMemo(() => {
@@ -145,8 +153,8 @@ export default function RequirementsPage() {
         actions={
           <button
             type="button"
-            disabled
-            className="inline-flex cursor-not-allowed items-center gap-2 rounded-md bg-[#0073EA] px-4 py-2 text-sm font-medium text-white opacity-60"
+            onClick={() => setIsCreateOpen(true)}
+            className="inline-flex items-center gap-2 rounded-md bg-[#0073EA] px-4 py-2 text-sm font-medium text-white hover:bg-[#0060B9]"
           >
             <Plus size={16} />
             Add requirement
@@ -298,11 +306,11 @@ export default function RequirementsPage() {
                         </button>
                         <button
                           type="button"
-                          disabled
-                          aria-label={`More actions for ${requirement.id}`}
-                          className="rounded p-2 text-[#676879] opacity-50"
+                          onClick={() => setEditingRequirement(requirement)}
+                          aria-label={`Edit ${requirement.id}`}
+                          className="rounded p-2 text-[#676879] hover:bg-[#E6E9EF] hover:text-[#0073EA]"
                         >
-                          <MoreHorizontal size={16} />
+                          <Pencil size={16} />
                         </button>
                       </div>
                     </td>
@@ -331,6 +339,40 @@ export default function RequirementsPage() {
         requirement={selectedRequirement}
         onClose={() => setSelectedRequirement(null)}
       />
+
+      {isCreateOpen && (
+        <RequirementFormDrawer
+          isOpen
+          projectId={projectId ?? ''}
+          onClose={() => setIsCreateOpen(false)}
+          onSubmit={(data) => {
+            if (!projectId) return
+
+            addRequirement({
+              ...data,
+              projectId,
+            })
+          }}
+        />
+      )}
+
+      {editingRequirement && (
+        <RequirementFormDrawer
+          key={editingRequirement.id}
+          isOpen
+          projectId={projectId ?? ''}
+          requirement={editingRequirement}
+          onClose={() => setEditingRequirement(null)}
+          onSubmit={(data) => {
+            if (!editingRequirement) return
+
+            updateRequirement(editingRequirement.id, {
+              ...data,
+              projectId: editingRequirement.projectId,
+            })
+          }}
+        />
+      )}
     </div>
   )
 }
