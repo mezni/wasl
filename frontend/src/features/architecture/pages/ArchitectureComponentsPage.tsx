@@ -8,6 +8,7 @@ import Input from '../../../components/common/Input';
 import EmptyState from '../../../components/common/EmptyState';
 import ComponentStatusBadge from '../components/ComponentStatusBadge';
 import ComponentFormDrawer from '../components/ComponentFormDrawer';
+import ComponentDetailsDrawer from '../components/ComponentDetailsDrawer';
 
 import { useArchitectureComponents } from '../context/useArchitectureComponents';
 import type { ArchitectureComponent, ComponentType } from '../types/component';
@@ -39,6 +40,8 @@ export default function ArchitectureComponentsPage() {
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [editingComponent, setEditingComponent] =
+    useState<ArchitectureComponent | null>(null);
+  const [viewingComponent, setViewingComponent] =
     useState<ArchitectureComponent | null>(null);
 
   const components = useMemo(
@@ -227,7 +230,7 @@ export default function ArchitectureComponentsPage() {
                           type="button"
                           title="View component"
                           aria-label={`View ${component.name}`}
-                          onClick={() => {}}
+                          onClick={() => setViewingComponent(component)}
                           className="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-blue-700"
                         >
                           <Eye size={16} />
@@ -282,6 +285,18 @@ export default function ArchitectureComponentsPage() {
 
             setIsDrawerOpen(false);
             setEditingComponent(null);
+          }}
+        />
+      )}
+
+      {viewingComponent && (
+        <ComponentDetailsDrawer
+          component={viewingComponent}
+          onClose={() => setViewingComponent(null)}
+          onEdit={(component) => {
+            setViewingComponent(null);
+            setEditingComponent(component);
+            setIsDrawerOpen(true);
           }}
         />
       )}
