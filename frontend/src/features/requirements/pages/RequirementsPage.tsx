@@ -23,6 +23,7 @@ import type {
   RequirementStatus,
   RequirementType,
 } from '../types/requirement'
+import RequirementDetailsDrawer from '../components/RequirementDetailsDrawer'
 
 const statusOptions: RequirementStatus[] = [
   'Draft',
@@ -79,6 +80,8 @@ export default function RequirementsPage() {
   const [typeFilter, setTypeFilter] = useState('All')
   const [statusFilter, setStatusFilter] = useState('All')
   const [priorityFilter, setPriorityFilter] = useState('All')
+  const [selectedRequirement, setSelectedRequirement] =
+    useState<Requirement | null>(null)
 
   const projectRequirements = useMemo(
     () =>
@@ -287,9 +290,9 @@ export default function RequirementsPage() {
                       <div className="inline-flex gap-1">
                         <button
                           type="button"
-                          disabled
+                          onClick={() => setSelectedRequirement(requirement)}
                           aria-label={`View ${requirement.id}`}
-                          className="rounded p-2 text-[#676879] opacity-50"
+                          className="rounded p-2 text-[#676879] hover:bg-[#E6E9EF] hover:text-[#0073EA]"
                         >
                           <Eye size={16} />
                         </button>
@@ -323,6 +326,11 @@ export default function RequirementsPage() {
           Showing {filteredRequirements.length} of {total} requirements
         </div>
       </Card>
+
+      <RequirementDetailsDrawer
+        requirement={selectedRequirement}
+        onClose={() => setSelectedRequirement(null)}
+      />
     </div>
   )
 }
