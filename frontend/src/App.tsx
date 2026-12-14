@@ -4,6 +4,7 @@ import DashboardPage from './features/dashboard/pages/DashboardPage'
 import ProjectsPage from './features/projects/pages/ProjectsPage'
 import ProjectDetailsPage from './features/projects/pages/ProjectDetailsPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
+import FeaturePlaceholder from './components/common/FeaturePlaceholder'
 
 const pages = [
   { path: 'requirements', title: 'Requirements' },
@@ -23,7 +24,28 @@ function App() {
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
+            <Route path="/projects/:projectId" element={<ProjectDetailsPage />}>
+              <Route
+                path="requirements"
+                element={<FeaturePlaceholder title="Requirements" />}
+              />
+              <Route
+                path="architecture"
+                element={<FeaturePlaceholder title="Architecture" />}
+              />
+              <Route
+                path="security"
+                element={<FeaturePlaceholder title="Security" />}
+              />
+              <Route
+                path="costing"
+                element={<FeaturePlaceholder title="Cost Estimation" />}
+              />
+              <Route
+                path="documents"
+                element={<FeaturePlaceholder title="Documents" />}
+              />
+            </Route>
 
             {pages.map((page) => (
               <Route

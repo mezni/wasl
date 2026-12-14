@@ -9,7 +9,6 @@ import type {
 } from '../types/project'
 
 interface ProjectFormDrawerProps {
-  isOpen: boolean
   project?: Project
   onClose: () => void
   onSubmit: (data: Omit<Project, 'id' | 'updatedAt'>) => void
@@ -42,34 +41,28 @@ const fieldClass =
 
 const labelClass = 'block text-sm font-medium text-[#323338]'
 
+function getInitialForm(project?: Project): FormValues {
+  if (!project) return emptyForm
+
+  return {
+    name: project.name,
+    description: project.description,
+    owner: project.owner,
+    sponsor: project.sponsor,
+    status: project.status,
+    priority: project.priority,
+    startDate: project.startDate,
+    targetDate: project.targetDate,
+  }
+}
+
 export default function ProjectFormDrawer({
-  isOpen,
   project,
   onClose,
   onSubmit,
 }: ProjectFormDrawerProps) {
-  const [form, setForm] = useState<FormValues>(emptyForm)
+  const [form, setForm] = useState<FormValues>(() => getInitialForm(project))
   const [errors, setErrors] = useState<Record<string, string>>({})
-
-  useEffect(() => {
-    if (isOpen) {
-      setForm(
-        project
-          ? {
-              name: project.name,
-              description: project.description,
-              owner: project.owner,
-              sponsor: project.sponsor,
-              status: project.status,
-              priority: project.priority,
-              startDate: project.startDate,
-              targetDate: project.targetDate,
-            }
-          : emptyForm,
-      )
-      setErrors({})
-    }
-  }, [isOpen, project])
 
   useEffect(() => {
     if (!isOpen) return

@@ -16,7 +16,7 @@ import {
   PageHeader,
   StatusBadge,
 } from '../../../components/common'
-import { useProjects } from '../context/ProjectsContext'
+import { useProjects } from '../context/useProjects'
 import ProjectFormDrawer from '../components/ProjectFormDrawer'
 import type { ProjectPriority, ProjectStatus } from '../types/project'
 
@@ -267,6 +267,7 @@ function ProjectsPage() {
       </Card>
 
       <ProjectFormDrawer
+        key={isCreateOpen ? 'create-open' : 'create-closed'}
         isOpen={isCreateOpen}
         onClose={() => setIsCreateOpen(false)}
         onSubmit={(data) => {

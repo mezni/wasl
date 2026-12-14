@@ -1,26 +1,8 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { mockProjects } from '../data/mockProjects'
 import type { Project } from '../types/project'
-
-interface ProjectsContextValue {
-  projects: Project[]
-  getProject: (id: string) => Project | undefined
-  addProject: (project: Omit<Project, 'id' | 'updatedAt'>) => Project
-  updateProject: (
-    id: string,
-    updates: Omit<Project, 'id' | 'updatedAt'>,
-  ) => void
-}
-
-const ProjectsContext = createContext<ProjectsContextValue | undefined>(
-  undefined,
-)
+import { ProjectsContext } from './projectsContext'
 
 export function ProjectsProvider({ children }: { children: ReactNode }) {
   const [projects, setProjects] = useState<Project[]>(mockProjects)
@@ -69,14 +51,4 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
       {children}
     </ProjectsContext.Provider>
   )
-}
-
-export function useProjects() {
-  const context = useContext(ProjectsContext)
-
-  if (!context) {
-    throw new Error('useProjects must be used within ProjectsProvider')
-  }
-
-  return context
 }
