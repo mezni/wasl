@@ -13,7 +13,6 @@ import {
 
 import PageHeader from '../../../components/common/PageHeader'
 import Card from '../../../components/common/Card'
-import StatusBadge from '../../../components/common/StatusBadge'
 import EmptyState from '../../../components/common/EmptyState'
 
 import type {
@@ -25,6 +24,8 @@ import type {
 import RequirementDetailsDrawer from '../components/RequirementDetailsDrawer'
 import { useRequirements } from '../context/useRequirements'
 import RequirementFormDrawer from '../components/RequirementFormDrawer'
+import RequirementTypeBadge from '../components/RequirementTypeBadge'
+import RequirementPriorityBadge from '../components/RequirementPriorityBadge'
 
 const statusOptions: RequirementStatus[] = [
   'Draft',
@@ -47,6 +48,13 @@ const priorityOptions: RequirementPriority[] = [
   'High',
   'Critical',
 ]
+
+const priorityRank: Record<RequirementPriority, number> = {
+  Critical: 4,
+  High: 3,
+  Medium: 2,
+  Low: 1,
+}
 
 function SummaryCard({
   title,
@@ -81,6 +89,7 @@ export default function RequirementsPage() {
   const [typeFilter, setTypeFilter] = useState('All')
   const [statusFilter, setStatusFilter] = useState('All')
   const [priorityFilter, setPriorityFilter] = useState('All')
+  const [sortOrder, setSortOrder] = useState('default')
   const [selectedRequirement, setSelectedRequirement] =
     useState<Requirement | null>(null)
 
@@ -102,7 +111,7 @@ export default function RequirementsPage() {
   const filteredRequirements = useMemo(() => {
     const normalizedSearch = search.toLowerCase().trim()
 
-    return projectRequirements.filter((requirement) => {
+    const filtered = projectRequirements.filter((requirement) => {
       const matchesSearch =
         requirement.id.toLowerCase().includes(normalizedSearch) ||
         requirement.title.toLowerCase().includes(normalizedSearch)
@@ -124,12 +133,29 @@ export default function RequirementsPage() {
         matchesPriority
       )
     })
+
+    if (sortOrder === 'priority-desc') {
+      return [...filtered].sort(
+        (a, b) =>
+          priorityRank[b.priority] - priorityRank[a.priority],
+      )
+    }
+
+    if (sortOrder === 'priority-asc') {
+      return [...filtered].sort(
+        (a, b) =>
+          priorityRank[a.priority] - priorityRank[b.priority],
+      )
+    }
+
+    return filtered
   }, [
     projectRequirements,
     search,
     typeFilter,
     statusFilter,
     priorityFilter,
+    sortOrder,
   ])
 
   const total = projectRequirements.length
@@ -239,6 +265,17 @@ export default function RequirementsPage() {
                 </option>
               ))}
             </select>
+
+            <select
+              value={sortOrder}
+              onChange={(event) => setSortOrder(event.target.value)}
+              aria-label="Sort requirements"
+              className="rounded-md border border-[#D0D4E4] bg-white px-3 py-2 text-sm"
+            >
+              <option value="default">Default order</option>
+              <option value="priority-desc">Highest priority first</option>
+              <option value="priority-asc">Lowest priority first</option>
+            </select>
           </div>
         </div>
 
@@ -272,18 +309,34 @@ export default function RequirementsPage() {
                       </div>
                     </td>
 
-                    <td className="px-4 py-3 text-sm text-[#676879]">
-                      {requirement.type}
+                    <td className="px-4 py-3">
+                      <RequirementTypeBadge type={requirement.type} />
                     </td>
 
                     <td className="px-4 py-3">
-                      <StatusBadge status={requirement.status} />
+                      <select
+                        value={requirement.status}
+                        aria-label={`Change status for ${requirement.id}`}
+                        onChange={(event) => {
+                          const updatedStatus = event.target.value as RequirementStatus
+
+                          updateRequirement(requirement.id, {
+                            ...requirement,
+                            status: updatedStatus,
+                          })
+                        }}
+                        className="max-w-[140px] rounded-md border border-[#E6E9EF] bg-white px-2 py-1.5 text-xs font-medium text-[#323338] outline-none focus:border-[#0073EA]"
+                      >
+                        {statusOptions.map((status) => (
+                          <option key={status} value={status}>
+                            {status}
+                          </option>
+                        ))}
+                      </select>
                     </td>
 
                     <td className="px-4 py-3">
-                      <span className="text-sm font-medium text-[#323338]">
-                        {requirement.priority}
-                      </span>
+                      <RequirementPriorityBadge priority={requirement.priority} />
                     </td>
 
                     <td className="px-4 py-3 text-sm text-[#676879]">
