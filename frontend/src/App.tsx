@@ -5,6 +5,7 @@ import ProjectsPage from './features/projects/pages/ProjectsPage'
 import ProjectDetailsPage from './features/projects/pages/ProjectDetailsPage'
 import RequirementsPage from './features/requirements/pages/RequirementsPage'
 import ArchitectureOverviewPage from './features/architecture/pages/ArchitectureOverviewPage'
+import ArchitectureComponentsPage from './features/architecture/pages/ArchitectureComponentsPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 import { RequirementsProvider } from './features/requirements/context/RequirementsContext'
 import FeaturePlaceholder from './components/common/FeaturePlaceholder'
@@ -33,6 +34,10 @@ function App() {
                 <Route
                   path="architecture"
                   element={<ArchitectureOverviewPage />}
+                />
+                <Route
+                  path="architecture/components"
+                  element={<ArchitectureComponentsPage />}
                 />
                 <Route
                   path="security"

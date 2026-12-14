@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   Calculator,
   FileText,
+  Boxes,
 } from 'lucide-react'
 
 interface ProjectWorkspaceNavProps {
@@ -49,32 +50,52 @@ export default function ProjectWorkspaceNav({
   projectId,
 }: ProjectWorkspaceNavProps) {
   const basePath = `/projects/${projectId}`
+  const componentsPath = `${basePath}/architecture/components`
 
   return (
-    <nav className="flex gap-1 overflow-x-auto border-b border-[#E6E9EF]">
-      {sections.map((section) => {
-        const Icon = section.icon
-        const destination = `${basePath}${section.path}`
+    <div className="border-b border-[#E6E9EF]">
+      <nav className="flex gap-1 overflow-x-auto">
+        {sections.map((section) => {
+          const Icon = section.icon
+          const destination = `${basePath}${section.path}`
 
-        return (
-          <NavLink
-            key={section.label}
-            to={destination}
-            end={section.path === ''}
-            className={({ isActive }) =>
-              [
-                'flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition-colors',
-                isActive
-                  ? 'border-[#0073EA] text-[#0073EA]'
-                  : 'border-transparent text-[#676879] hover:bg-[#F6F7FB] hover:text-[#323338]',
-              ].join(' ')
-            }
-          >
-            <Icon size={16} />
-            {section.label}
-          </NavLink>
-        )
-      })}
-    </nav>
+          return (
+            <NavLink
+              key={section.label}
+              to={destination}
+              end={section.path === ''}
+              className={({ isActive }) =>
+                [
+                  'flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition-colors',
+                  isActive
+                    ? 'border-[#0073EA] text-[#0073EA]'
+                    : 'border-transparent text-[#676879] hover:bg-[#F6F7FB] hover:text-[#323338]',
+                ].join(' ')
+              }
+            >
+              <Icon size={16} />
+              {section.label}
+            </NavLink>
+          )
+        })}
+      </nav>
+
+      <div className="px-4 pb-2">
+        <NavLink
+          to={componentsPath}
+          className={({ isActive }) =>
+            [
+              'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-[#E5F4FF] text-[#0073EA]'
+                : 'text-[#676879] hover:bg-[#F6F7FB] hover:text-[#323338]',
+            ].join(' ')
+          }
+        >
+          <Boxes size={14} />
+          Components
+        </NavLink>
+      </div>
+    </div>
   )
 }
