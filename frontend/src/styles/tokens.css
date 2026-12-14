@@ -1,0 +1,46 @@
+
+:root {
+  /* Brand */
+  --color-primary: #0073ea;
+  --color-primary-hover: #0060b9;
+
+  /* Backgrounds */
+  --color-background: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #fafbfd;
+
+  /* Text */
+  --color-text-primary: #323338;
+  --color-text-secondary: #676879;
+
+  /* Borders */
+  --color-border: #d0d4e4;
+  --color-border-light: #e6e9ef;
+
+  /* Status */
+  --color-success: #00c875;
+  --color-warning: #fdab3d;
+  --color-danger: #e2445c;
+  --color-info: #0086c0;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Typography */
+  --font-family: 'Figtree', sans-serif;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --topbar-height: 48px;
+}
+
