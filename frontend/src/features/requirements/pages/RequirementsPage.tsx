@@ -26,6 +26,7 @@ import { useRequirements } from '../context/useRequirements'
 import RequirementFormDrawer from '../components/RequirementFormDrawer'
 import RequirementTypeBadge from '../components/RequirementTypeBadge'
 import RequirementPriorityBadge from '../components/RequirementPriorityBadge'
+import RequirementTraceabilityView from '../components/RequirementTraceabilityView'
 
 const statusOptions: RequirementStatus[] = [
   'Draft',
@@ -90,6 +91,9 @@ export default function RequirementsPage() {
   const [statusFilter, setStatusFilter] = useState('All')
   const [priorityFilter, setPriorityFilter] = useState('All')
   const [sortOrder, setSortOrder] = useState('default')
+  const [activeView, setActiveView] = useState<'list' | 'traceability'>(
+    'list',
+  )
   const [selectedRequirement, setSelectedRequirement] =
     useState<Requirement | null>(null)
 
@@ -212,7 +216,33 @@ export default function RequirementsPage() {
       </div>
 
       <Card>
-        <div className="flex flex-col gap-3 border-b border-[#E6E9EF] pb-4 lg:flex-row lg:items-center">
+        <div className="flex items-center gap-2 border-b border-gray-200">
+          <button
+            type="button"
+            onClick={() => setActiveView('list')}
+            className={`border-b-2 px-4 py-3 text-sm font-medium ${
+              activeView === 'list'
+                ? 'border-blue-600 text-blue-700'
+                : 'border-transparent text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            Requirements
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveView('traceability')}
+            className={`border-b-2 px-4 py-3 text-sm font-medium ${
+              activeView === 'traceability'
+                ? 'border-blue-600 text-blue-700'
+                : 'border-transparent text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            Traceability
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-3 border-b border-[#E6E9EF] pb-4 pt-4 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search
               size={17}
@@ -279,113 +309,119 @@ export default function RequirementsPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          {hasRequirements ? (
-            <table className="w-full min-w-[850px] border-collapse text-left">
-              <thead>
-                <tr className="border-b border-[#E6E9EF] text-xs text-[#676879]">
-                  <th className="px-4 py-3 font-medium">Requirement</th>
-                  <th className="px-4 py-3 font-medium">Type</th>
-                  <th className="px-4 py-3 font-medium">Status</th>
-                  <th className="px-4 py-3 font-medium">Priority</th>
-                  <th className="px-4 py-3 font-medium">Owner</th>
-                  <th className="px-4 py-3 font-medium">Created</th>
-                  <th className="px-4 py-3 text-right font-medium">Actions</th>
-                </tr>
-              </thead>
+        {activeView === 'list' ? (
+          <div>
+            <div className="overflow-x-auto">
+              {hasRequirements ? (
+                <table className="w-full min-w-[850px] border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-[#E6E9EF] text-xs text-[#676879]">
+                      <th className="px-4 py-3 font-medium">Requirement</th>
+                      <th className="px-4 py-3 font-medium">Type</th>
+                      <th className="px-4 py-3 font-medium">Status</th>
+                      <th className="px-4 py-3 font-medium">Priority</th>
+                      <th className="px-4 py-3 font-medium">Owner</th>
+                      <th className="px-4 py-3 font-medium">Created</th>
+                      <th className="px-4 py-3 text-right font-medium">Actions</th>
+                    </tr>
+                  </thead>
 
-              <tbody>
-                {filteredRequirements.map((requirement: Requirement) => (
-                  <tr
-                    key={requirement.id}
-                    className="border-b border-[#E6E9EF] last:border-0 hover:bg-[#F6F7FB]"
-                  >
-                    <td className="px-4 py-3">
-                      <div className="font-medium text-[#323338]">
-                        {requirement.title}
-                      </div>
-                      <div className="mt-1 text-xs text-[#92929D]">
-                        {requirement.id}
-                      </div>
-                    </td>
-
-                    <td className="px-4 py-3">
-                      <RequirementTypeBadge type={requirement.type} />
-                    </td>
-
-                    <td className="px-4 py-3">
-                      <select
-                        value={requirement.status}
-                        aria-label={`Change status for ${requirement.id}`}
-                        onChange={(event) => {
-                          const updatedStatus = event.target.value as RequirementStatus
-
-                          updateRequirement(requirement.id, {
-                            ...requirement,
-                            status: updatedStatus,
-                          })
-                        }}
-                        className="max-w-[140px] rounded-md border border-[#E6E9EF] bg-white px-2 py-1.5 text-xs font-medium text-[#323338] outline-none focus:border-[#0073EA]"
+                  <tbody>
+                    {filteredRequirements.map((requirement: Requirement) => (
+                      <tr
+                        key={requirement.id}
+                        className="border-b border-[#E6E9EF] last:border-0 hover:bg-[#F6F7FB]"
                       >
-                        {statusOptions.map((status) => (
-                          <option key={status} value={status}>
-                            {status}
-                          </option>
-                        ))}
-                      </select>
-                    </td>
+                        <td className="px-4 py-3">
+                          <div className="font-medium text-[#323338]">
+                            {requirement.title}
+                          </div>
+                          <div className="mt-1 text-xs text-[#92929D]">
+                            {requirement.id}
+                          </div>
+                        </td>
 
-                    <td className="px-4 py-3">
-                      <RequirementPriorityBadge priority={requirement.priority} />
-                    </td>
+                        <td className="px-4 py-3">
+                          <RequirementTypeBadge type={requirement.type} />
+                        </td>
 
-                    <td className="px-4 py-3 text-sm text-[#676879]">
-                      {requirement.owner}
-                    </td>
+                        <td className="px-4 py-3">
+                          <select
+                            value={requirement.status}
+                            aria-label={`Change status for ${requirement.id}`}
+                            onChange={(event) => {
+                              const updatedStatus = event.target.value as RequirementStatus
 
-                    <td className="px-4 py-3 text-sm text-[#676879]">
-                      {requirement.createdAt}
-                    </td>
+                              updateRequirement(requirement.id, {
+                                ...requirement,
+                                status: updatedStatus,
+                              })
+                            }}
+                            className="max-w-[140px] rounded-md border border-[#E6E9EF] bg-white px-2 py-1.5 text-xs font-medium text-[#323338] outline-none focus:border-[#0073EA]"
+                          >
+                            {statusOptions.map((status) => (
+                              <option key={status} value={status}>
+                                {status}
+                              </option>
+                            ))}
+                          </select>
+                        </td>
 
-                    <td className="px-4 py-3 text-right">
-                      <div className="inline-flex gap-1">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedRequirement(requirement)}
-                          aria-label={`View ${requirement.id}`}
-                          className="rounded p-2 text-[#676879] hover:bg-[#E6E9EF] hover:text-[#0073EA]"
-                        >
-                          <Eye size={16} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingRequirement(requirement)}
-                          aria-label={`Edit ${requirement.id}`}
-                          className="rounded p-2 text-[#676879] hover:bg-[#E6E9EF] hover:text-[#0073EA]"
-                        >
-                          <Pencil size={16} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <EmptyState
-              title="No requirements found"
-              description={
-                projectRequirements.length === 0
-                  ? 'This project does not have any requirements yet.'
-                  : 'Try changing your search or filters.'
-              }
-            />
-          )}
-        </div>
+                        <td className="px-4 py-3">
+                          <RequirementPriorityBadge priority={requirement.priority} />
+                        </td>
 
-        <div className="border-t border-[#E6E9EF] pt-3 text-xs text-[#92929D]">
-          Showing {filteredRequirements.length} of {total} requirements
-        </div>
+                        <td className="px-4 py-3 text-sm text-[#676879]">
+                          {requirement.owner}
+                        </td>
+
+                        <td className="px-4 py-3 text-sm text-[#676879]">
+                          {requirement.createdAt}
+                        </td>
+
+                        <td className="px-4 py-3 text-right">
+                          <div className="inline-flex gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedRequirement(requirement)}
+                              aria-label={`View ${requirement.id}`}
+                              className="rounded p-2 text-[#676879] hover:bg-[#E6E9EF] hover:text-[#0073EA]"
+                            >
+                              <Eye size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingRequirement(requirement)}
+                              aria-label={`Edit ${requirement.id}`}
+                              className="rounded p-2 text-[#676879] hover:bg-[#E6E9EF] hover:text-[#0073EA]"
+                            >
+                              <Pencil size={16} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <EmptyState
+                  title="No requirements found"
+                  description={
+                    projectRequirements.length === 0
+                      ? 'This project does not have any requirements yet.'
+                      : 'Try changing your search or filters.'
+                  }
+                />
+              )}
+            </div>
+
+            <div className="border-t border-[#E6E9EF] pt-3 text-xs text-[#92929D]">
+              Showing {filteredRequirements.length} of {total} requirements
+            </div>
+          </div>
+        ) : (
+          <RequirementTraceabilityView requirements={filteredRequirements} />
+        )}
       </Card>
 
       <RequirementDetailsDrawer
