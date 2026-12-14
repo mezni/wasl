@@ -266,15 +266,16 @@ function ProjectsPage() {
         </div>
       </Card>
 
-      <ProjectFormDrawer
-        key={isCreateOpen ? 'create-open' : 'create-closed'}
-        isOpen={isCreateOpen}
-        onClose={() => setIsCreateOpen(false)}
-        onSubmit={(data) => {
-          const newProject = addProject(data)
-          navigate(`/projects/${newProject.id}`)
-        }}
-      />
+      {isCreateOpen && (
+        <ProjectFormDrawer
+          isOpen
+          onClose={() => setIsCreateOpen(false)}
+          onSubmit={(data) => {
+            const newProject = addProject(data)
+            navigate(`/projects/${newProject.id}`)
+          }}
+        />
+      )}
     </div>
   )
 }

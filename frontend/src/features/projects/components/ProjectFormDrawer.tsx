@@ -9,6 +9,7 @@ import type {
 } from '../types/project'
 
 interface ProjectFormDrawerProps {
+  isOpen: boolean
   project?: Project
   onClose: () => void
   onSubmit: (data: Omit<Project, 'id' | 'updatedAt'>) => void
@@ -56,26 +57,28 @@ function getInitialForm(project?: Project): FormValues {
   }
 }
 
-export default function ProjectFormDrawer({
+interface DrawerContentProps {
+  project?: Project
+  onClose: () => void
+  onSubmit: (data: Omit<Project, 'id' | 'updatedAt'>) => void
+}
+
+function ProjectFormDrawerContent({
   project,
   onClose,
   onSubmit,
-}: ProjectFormDrawerProps) {
+}: DrawerContentProps) {
   const [form, setForm] = useState<FormValues>(() => getInitialForm(project))
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   useEffect(() => {
-    if (!isOpen) return
-
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
-
-  if (!isOpen) return null
+  }, [onClose])
 
   const updateField = (field: keyof FormValues, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
@@ -316,5 +319,22 @@ export default function ProjectFormDrawer({
         </form>
       </section>
     </div>
+  )
+}
+
+export default function ProjectFormDrawer({
+  isOpen,
+  project,
+  onClose,
+  onSubmit,
+}: ProjectFormDrawerProps) {
+  if (!isOpen) return null
+
+  return (
+    <ProjectFormDrawerContent
+      project={project}
+      onClose={onClose}
+      onSubmit={onSubmit}
+    />
   )
 }

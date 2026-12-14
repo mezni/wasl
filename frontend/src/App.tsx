@@ -3,6 +3,7 @@ import AppShell from './components/layout/AppShell'
 import DashboardPage from './features/dashboard/pages/DashboardPage'
 import ProjectsPage from './features/projects/pages/ProjectsPage'
 import ProjectDetailsPage from './features/projects/pages/ProjectDetailsPage'
+import RequirementsPage from './features/requirements/pages/RequirementsPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 import FeaturePlaceholder from './components/common/FeaturePlaceholder'
 
@@ -25,10 +26,7 @@ function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:projectId" element={<ProjectDetailsPage />}>
-              <Route
-                path="requirements"
-                element={<FeaturePlaceholder title="Requirements" />}
-              />
+              <Route path="requirements" element={<RequirementsPage />} />
               <Route
                 path="architecture"
                 element={<FeaturePlaceholder title="Architecture" />}
