@@ -7,9 +7,10 @@ import Button from '../../../components/common/Button';
 import Input from '../../../components/common/Input';
 import EmptyState from '../../../components/common/EmptyState';
 import ComponentStatusBadge from '../components/ComponentStatusBadge';
+import ComponentFormDrawer from '../components/ComponentFormDrawer';
 
-import { mockComponents } from '../data/mockComponents';
-import type { ComponentType } from '../types/component';
+import { useArchitectureComponents } from '../context/useArchitectureComponents';
+import type { ArchitectureComponent, ComponentType } from '../types/component';
 
 const componentTypes: ComponentType[] = [
   'Frontend',
@@ -30,11 +31,20 @@ export default function ArchitectureComponentsPage() {
 
   const [isLoading] = useState(false);
 
-  const components = useMemo(() => {
-    return mockComponents.filter(
-      (component) => component.projectId === projectId,
-    );
-  }, [projectId]);
+  const {
+    components: allComponents,
+    addComponent,
+    updateComponent,
+  } = useArchitectureComponents();
+
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [editingComponent, setEditingComponent] =
+    useState<ArchitectureComponent | null>(null);
+
+  const components = useMemo(
+    () => allComponents.filter((item) => item.projectId === projectId),
+    [allComponents, projectId],
+  );
 
   const filteredComponents = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
@@ -59,7 +69,13 @@ export default function ArchitectureComponentsPage() {
         title="Architecture Components"
         description="Manage the building blocks of your solution architecture."
         actions={
-          <Button variant="primary" onClick={() => {}}>
+          <Button
+            variant="primary"
+            onClick={() => {
+              setEditingComponent(null);
+              setIsDrawerOpen(true);
+            }}
+          >
             <Plus size={16} />
             Add component
           </Button>
@@ -221,7 +237,10 @@ export default function ArchitectureComponentsPage() {
                           type="button"
                           title="Edit component"
                           aria-label={`Edit ${component.name}`}
-                          onClick={() => {}}
+                          onClick={() => {
+                            setEditingComponent(component);
+                            setIsDrawerOpen(true);
+                          }}
                           className="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-blue-700"
                         >
                           <Pencil size={16} />
@@ -244,6 +263,27 @@ export default function ArchitectureComponentsPage() {
             </table>
           </div>
         </div>
+      )}
+
+      {isDrawerOpen && projectId && (
+        <ComponentFormDrawer
+          projectId={projectId}
+          component={editingComponent}
+          onClose={() => {
+            setIsDrawerOpen(false);
+            setEditingComponent(null);
+          }}
+          onSave={(values) => {
+            if (editingComponent) {
+              updateComponent(editingComponent.id, values);
+            } else {
+              addComponent(values);
+            }
+
+            setIsDrawerOpen(false);
+            setEditingComponent(null);
+          }}
+        />
       )}
     </div>
   );

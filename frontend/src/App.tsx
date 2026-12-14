@@ -8,6 +8,9 @@ import ArchitectureOverviewPage from './features/architecture/pages/Architecture
 import ArchitectureComponentsPage from './features/architecture/pages/ArchitectureComponentsPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 import { RequirementsProvider } from './features/requirements/context/RequirementsContext'
+import {
+  ArchitectureComponentsProvider,
+} from './features/architecture/context/ArchitectureComponentsContext'
 import FeaturePlaceholder from './components/common/FeaturePlaceholder'
 
 const pages = [
@@ -24,8 +27,9 @@ function App() {
     <BrowserRouter>
       <ProjectsProvider>
         <RequirementsProvider>
-          <AppShell>
-            <Routes>
+          <ArchitectureComponentsProvider>
+            <AppShell>
+              <Routes>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
@@ -71,7 +75,8 @@ function App() {
                 />
               ))}
             </Routes>
-          </AppShell>
+            </AppShell>
+          </ArchitectureComponentsProvider>
         </RequirementsProvider>
       </ProjectsProvider>
     </BrowserRouter>
