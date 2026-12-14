@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import AppShell from './components/layout/AppShell'
 import DashboardPage from './features/dashboard/pages/DashboardPage'
 import ProjectsPage from './features/projects/pages/ProjectsPage'
+import ProjectDetailsPage from './features/projects/pages/ProjectDetailsPage'
 
 const pages = [
   { path: 'requirements', title: 'Requirements' },
@@ -18,24 +19,9 @@ function App() {
       <AppShell>
         <Routes>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
-
           <Route path="/dashboard" element={<DashboardPage />} />
-
           <Route path="/projects" element={<ProjectsPage />} />
-
-          <Route
-            path="/projects/:projectId"
-            element={
-              <div>
-                <h1 className="text-2xl font-bold text-[#323338]">
-                  Project Details
-                </h1>
-                <p className="mt-2 text-sm text-[#676879]">
-                  The project details workspace will be implemented in Step 8.
-                </p>
-              </div>
-            }
-          />
+          <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
 
           {pages.map((page) => (
             <Route
