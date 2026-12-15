@@ -8,6 +8,7 @@ export type ProjectPriority = 'Low' | 'Medium' | 'High' | 'Critical'
 
 export interface Project {
   id: string
+  code: string
   name: string
   description: string
   owner: string
@@ -17,4 +18,26 @@ export interface Project {
   startDate: string
   targetDate: string
   updatedAt: string
+}
+
+export interface CreateProjectPayload {
+  name: string
+  description?: string
+  owner: string
+  sponsor?: string
+  status: ProjectStatus
+  priority: ProjectPriority
+  startDate?: string
+  targetDate?: string
+}
+
+export interface UpdateProjectPayload {
+  name: string
+  description?: string
+  owner: string
+  sponsor?: string
+  status: ProjectStatus
+  priority: ProjectPriority
+  startDate?: string
+  targetDate?: string
 }

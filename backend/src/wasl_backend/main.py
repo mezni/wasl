@@ -20,6 +20,10 @@ def create_application() -> FastAPI:
         allow_headers=["Content-Type", "Authorization"],
     )
 
+    @application.get("/health", tags=["Health"], include_in_schema=False)
+    async def health() -> dict[str, str]:
+        return {"status": "healthy", "service": "wasl-api"}
+
     application.include_router(
         api_router,
         prefix=settings.api_v1_prefix,
