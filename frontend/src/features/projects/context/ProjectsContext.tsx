@@ -31,23 +31,49 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const refreshProjects = useCallback(async () => {
-    setLoading(true)
-    setError(null)
+  const loadProjects = useCallback(async (showLoading: boolean) => {
+    if (showLoading) {
+      setLoading(true)
+      setError(null)
+    }
     try {
       const data = await projectsApi.getAll()
       setProjects(data)
+      setError(null)
     } catch (err) {
       // Preserve existing project collection on failed refreshes.
       setError(getErrorMessage(err))
     } finally {
-      setLoading(false)
+      if (showLoading) setLoading(false)
     }
   }, [])
 
   useEffect(() => {
-    void refreshProjects()
-  }, [refreshProjects])
+    let active = true
+
+    async function load() {
+      try {
+        const data = await projectsApi.getAll()
+        if (!active) return
+        setProjects(data)
+        setError(null)
+      } catch (err) {
+        if (!active) return
+        setError(getErrorMessage(err))
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+
+    void load()
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const refreshProjects = useCallback(async () => {
+    await loadProjects(true)
+  }, [loadProjects])
 
   const getProject = (id: string) => projects.find((project) => project.id === id)
 

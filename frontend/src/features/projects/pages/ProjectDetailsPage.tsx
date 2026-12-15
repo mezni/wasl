@@ -23,13 +23,13 @@ function getErrorMessage(error: unknown): string {
   return 'Unable to load this project. Please try again.'
 }
 
+type FetchState = { id: string; project?: Project; error?: string }
+
 function ProjectDetailsPage() {
   const { projectId } = useParams<{ projectId: string }>()
-  const { getProject, updateProject, deleteProject } = useProjects()
+  const { getProject, updateProject, deleteProject, loading: projectsLoading } = useProjects()
   const projectFromContext = projectId ? getProject(projectId) : undefined
-  const [project, setProject] = useState<Project | undefined>(projectFromContext)
-  const [loading, setLoading] = useState(!projectFromContext)
-  const [error, setError] = useState<string | null>(null)
+  const [fetchState, setFetchState] = useState<FetchState | null>(null)
   const [isEditOpen, setIsEditOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -45,34 +45,27 @@ function ProjectDetailsPage() {
   }, [notice])
 
   useEffect(() => {
-    if (projectFromContext) {
-      setProject(projectFromContext)
-      setLoading(false)
-      setError(null)
-      return
-    }
-
-    if (!projectId) return
+    if (projectFromContext || !projectId) return
 
     let cancelled = false
-    setLoading(true)
-    setError(null)
-    projectsApi
+    void projectsApi
       .getById(projectId)
       .then((data) => {
-        if (!cancelled) setProject(data)
+        if (!cancelled) setFetchState({ id: projectId, project: data })
       })
       .catch((err) => {
-        if (!cancelled) setError(getErrorMessage(err))
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
+        if (!cancelled) setFetchState({ id: projectId, error: getErrorMessage(err) })
       })
 
     return () => {
       cancelled = true
     }
   }, [projectId, projectFromContext])
+
+  const fetchedForCurrentId = fetchState?.id === projectId ? fetchState : null
+  const project = projectFromContext ?? fetchedForCurrentId?.project
+  const error = fetchedForCurrentId?.error ?? null
+  const loading = !projectFromContext && !!projectId && !fetchedForCurrentId && projectsLoading
 
   if (loading) {
     return (
@@ -105,6 +98,30 @@ function ProjectDetailsPage() {
               <Button onClick={() => window.location.reload()}>Retry</Button>
             </div>
           </div>
+        </Card>
+      </div>
+    )
+  }
+
+  if (!project) {
+    // If context finished loading and no direct fetch result exists, fall back to a direct fetch on demand.
+    // Render not-found only when we have a definitive miss.
+    if (!projectFromContext && projectId && !projectsLoading && !fetchedForCurrentId) {
+      // Trigger fetch by rendering a lightweight loader; effect above handles actual fetch when no context match.
+      // This branch is transient.
+    }
+    if (!project && !projectId) {
+      return null
+    }
+  }
+
+  // When project isn't in context and context finished loading, fetch result may still be pending.
+  if (!project && projectId && !error) {
+    return (
+      <div className="mx-auto max-w-[1000px]">
+        <PageHeader title="Project" description="Loading project..." />
+        <Card>
+          <p className="text-sm text-[#676879]">Loading project details...</p>
         </Card>
       </div>
     )

@@ -22,21 +22,29 @@ if not DATABASE_URL:
 # Ensure app settings see the selected DB before importing app modules.
 os.environ["DATABASE_URL"] = DATABASE_URL
 
+from wasl_backend.core.config import get_settings  # noqa: E402
 from wasl_backend.db.session import get_db  # noqa: E402
 from wasl_backend.main import create_application  # noqa: E402
+
+get_settings.cache_clear()
 
 
 @pytest.fixture()
 def client():
     engine = create_engine(DATABASE_URL)
-    connection = engine.connect()
-    transaction = connection.begin()
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=connection)
+    # Verify connectivity / schema exists.
+    try:
+        with engine.begin() as conn:
+            conn.execute(text("DELETE FROM projects"))
+    except Exception as exc:
+        engine.dispose()
+        pytest.skip(f"Integration test database unavailable or missing schema: {exc}")
 
+    TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     app = create_application()
 
     def override_get_db():
-        db = SessionLocal()
+        db = TestingSessionLocal()
         try:
             yield db
         finally:
@@ -44,13 +52,11 @@ def client():
 
     app.dependency_overrides[get_db] = override_get_db
 
-    # Ensure schema exists (no-op if migrations already applied).
-    # We do not create/drop tables here; migrations manage schema.
     with TestClient(app) as test_client:
         yield test_client
 
-    transaction.rollback()
-    connection.close()
+    with engine.begin() as conn:
+        conn.execute(text("DELETE FROM projects"))
     engine.dispose()
 
 
@@ -73,8 +79,8 @@ def test_list_projects(client):
     response = client.get("/api/v1/projects")
     assert response.status_code == 200
     body = response.json()
-    assert "total" in body
-    assert isinstance(body["items"], list)
+    assert body["total"] == 0
+    assert body["items"] == []
 
 
 def test_create_project(client):
