@@ -4,13 +4,14 @@ import { Link, Outlet, useLocation, useNavigate, useParams } from 'react-router-
 import { AlertCircle, ArrowLeft } from 'lucide-react'
 
 import { Button, Card, EmptyState, PageHeader } from '../../../components/common'
-import { ProjectMetadata, ProjectNotFound } from '../components/details'
+import { ProjectMetadata } from '../components/details/ProjectMetadata'
+import { ProjectNotFound } from '../components/details/ProjectNotFound'
 import { useProjects } from '../context/useProjects'
 import ProjectFormDrawer from '../components/ProjectFormDrawer'
 import ProjectWorkspaceNav from '../components/ProjectWorkspaceNav'
 import ProjectOverview from '../components/ProjectOverview'
 import { projectsApi } from '../api/projectsApi'
-import type { Project } from '../types/project'
+
 
 type ProjectError = 'not-found' | 'invalid-id' | 'server-error'
 
@@ -50,10 +51,10 @@ function ProjectDetailsPage() {
     async function loadProject() {
       try {
         setError(null)
-        const result = await projectsApi.getById(projectId)
+        await projectsApi.getById(projectId as string)
 
         if (!cancelled) {
-          // Store project result - the context already has it from getProject
+          // Project fetched successfully - context already has it from getProject
           // just clear any error state
           setError(null)
         }
@@ -73,7 +74,6 @@ function ProjectDetailsPage() {
   }, [projectId, projectFromContext])
 
   const hasProjectId = !!projectId
-  const project = projectFromContext ?? (error === null ? undefined : undefined)
   const loading = hasProjectId && error === null && !projectFromContext
 
   if (loading) {
