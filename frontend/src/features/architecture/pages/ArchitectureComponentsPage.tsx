@@ -9,6 +9,7 @@ import EmptyState from '../../../components/common/EmptyState';
 import ComponentStatusBadge from '../components/ComponentStatusBadge';
 import ComponentFormDrawer from '../components/ComponentFormDrawer';
 import ComponentDetailsDrawer from '../components/ComponentDetailsDrawer';
+import ConfirmDialog from '../../../components/common/ConfirmDialog';
 
 import { useArchitectureComponents } from '../context/useArchitectureComponents';
 import type { ArchitectureComponent, ComponentType } from '../types/component';
@@ -36,6 +37,8 @@ export default function ArchitectureComponentsPage() {
     components: allComponents,
     addComponent,
     updateComponent,
+    deleteComponent,
+    canDeleteComponent,
   } = useArchitectureComponents();
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -43,6 +46,10 @@ export default function ArchitectureComponentsPage() {
     useState<ArchitectureComponent | null>(null);
   const [viewingComponent, setViewingComponent] =
     useState<ArchitectureComponent | null>(null);
+  const [deletingComponent, setDeletingComponent] =
+    useState<ArchitectureComponent | null>(null);
+
+  const [deleteError, setDeleteError] = useState('');
 
   const components = useMemo(
     () => allComponents.filter((item) => item.projectId === projectId),
@@ -253,7 +260,10 @@ export default function ArchitectureComponentsPage() {
                           type="button"
                           title="Delete component"
                           aria-label={`Delete ${component.name}`}
-                          onClick={() => {}}
+                          onClick={() => {
+                            setDeletingComponent(component);
+                            setDeleteError('');
+                          }}
                           className="rounded-md p-2 text-gray-500 hover:bg-red-50 hover:text-red-600"
                         >
                           <Trash2 size={16} />
@@ -299,6 +309,53 @@ export default function ArchitectureComponentsPage() {
             setIsDrawerOpen(true);
           }}
         />
+      )}
+
+      {deletingComponent && (
+        <ConfirmDialog
+          title="Delete architecture component?"
+          description={`Are you sure you want to delete "${deletingComponent.name}" (${deletingComponent.id})? This action cannot be undone.`}
+          confirmLabel="Delete component"
+          isDangerous
+          onCancel={() => {
+            setDeletingComponent(null);
+            setDeleteError('');
+          }}
+          onConfirm={() => {
+            const result = canDeleteComponent(deletingComponent.id);
+
+            if (!result.allowed) {
+              setDeleteError(
+                `This component is used by: ${result.dependents
+                  .map((item) => item.name)
+                  .join(', ')}. Remove those dependencies before deleting it.`,
+              );
+              return;
+            }
+
+            deleteComponent(deletingComponent.id);
+            setDeletingComponent(null);
+            setDeleteError('');
+          }}
+        />
+      )}
+
+      {deleteError && (
+        <div
+          role="alert"
+          className="fixed bottom-5 right-5 z-[70] max-w-md rounded-lg border border-red-200 bg-white p-4 text-sm text-red-700 shadow-lg"
+        >
+          <p className="font-semibold">Component cannot be deleted</p>
+          <p className="mt-1">{deleteError}</p>
+
+          <button
+            type="button"
+            onClick={() => setDeleteError('')}
+            className="mt-2 font-medium underline"
+          >
+            Dismiss
+          </button>
+        </div>
       )}
     </div>
   );

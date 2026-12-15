@@ -144,7 +144,7 @@ export default function ComponentDetailsDrawer({
               <div>
                 <div className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
                   <ArrowDownRight size={16} />
-                  Depends on
+                  Upstream dependencies
                 </div>
 
                 {relationship?.dependencies.length ? (
@@ -166,7 +166,7 @@ export default function ComponentDetailsDrawer({
               <div className="border-t border-gray-100 pt-3">
                 <div className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
                   <ArrowUpRight size={16} />
-                  Depended on by
+                  Downstream dependents
                 </div>
 
                 {relationship?.dependents.length ? (

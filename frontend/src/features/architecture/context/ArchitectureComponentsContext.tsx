@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 
 import { mockComponents } from '../data/mockComponents';
+import { mockComponentRelationships } from '../data/mockComponentRelationships';
 import type { ArchitectureComponent } from '../types/component';
 import { ArchitectureComponentsContext } from './architectureComponentsContext';
 
@@ -51,6 +52,21 @@ export function ArchitectureComponentsProvider({
     );
   };
 
+  const canDeleteComponent = (id: string) => {
+    const dependents = components.filter((item) => {
+      const relationship = mockComponentRelationships.find(
+        (entry) => entry.componentId === item.id,
+      );
+
+      return relationship?.dependencies.includes(id);
+    });
+
+    return {
+      allowed: dependents.length === 0,
+      dependents,
+    };
+  };
+
   return (
     <ArchitectureComponentsContext.Provider
       value={{
@@ -58,6 +74,7 @@ export function ArchitectureComponentsProvider({
         addComponent,
         updateComponent,
         deleteComponent,
+        canDeleteComponent,
       }}
     >
       {children}

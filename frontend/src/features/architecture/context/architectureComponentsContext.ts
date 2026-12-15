@@ -12,6 +12,10 @@ export interface ArchitectureComponentsContextValue {
     updates: Partial<ArchitectureComponent>,
   ) => void;
   deleteComponent: (id: string) => void;
+  canDeleteComponent: (id: string) => {
+    allowed: boolean;
+    dependents: ArchitectureComponent[];
+  };
 }
 
 export const ArchitectureComponentsContext =
