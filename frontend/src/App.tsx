@@ -11,6 +11,7 @@ import { ArchitectureDecisionsPage } from './features/architecture/pages/Archite
 import { SecurityAssessmentPage } from './features/security/pages/SecurityAssessmentPage'
 import { SecurityFindingsPage } from './features/security/pages/SecurityFindingsPage'
 import CostEstimationPage from './features/costing/pages/CostEstimationPage'
+import CostComparisonPage from './features/costing/pages/CostComparisonPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 import { RequirementsProvider } from './features/requirements/context/RequirementsContext'
 import {
@@ -65,6 +66,7 @@ function App() {
                   element={<SecurityFindingsPage />}
                 />
                 <Route path="costing" element={<CostEstimationPage />} />
+                <Route path="costing/comparison" element={<CostComparisonPage />} />
                 <Route
                   path="documents"
                   element={<FeaturePlaceholder title="Documents" />}

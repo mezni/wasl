@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import {
   DollarSign,
   TrendingUp,
@@ -119,6 +119,15 @@ export default function CostEstimationPage() {
         title="Cost Estimation"
         description="Review infrastructure, platform and AI service costs for this project."
       />
+
+      <div className="flex justify-end">
+        <Link
+          to={`/projects/${projectId}/costing/comparison`}
+          className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+        >
+          Compare cloud providers
+        </Link>
+      </div>
 
       {/* Estimate status */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4">
