@@ -5,10 +5,19 @@ import {
   Flag,
   Clock3,
   Activity,
+  ClipboardList,
+  Boxes,
+  ShieldCheck,
+  DollarSign,
+  FileText,
+  Network,
 } from 'lucide-react'
+import { useParams } from 'react-router-dom'
 
 import Card from '../../../components/common/Card'
 import StatusBadge from '../../../components/common/StatusBadge'
+import ProjectFeatureCard from './ProjectFeatureCard'
+import { projectRoutes } from '../utils/projectRoutes'
 import type { Project, ProjectStatus } from '../types/project'
 
 interface ProjectOverviewProps {
@@ -51,6 +60,53 @@ function formatDate(date: string) {
 export default function ProjectOverview({
   project,
 }: ProjectOverviewProps) {
+  const { projectId = '' } = useParams<{ projectId: string }>()
+
+  const projectFeatures = [
+    {
+      title: 'Requirements',
+      description: 'Capture, classify and prioritize project requirements.',
+      icon: ClipboardList,
+      to: projectRoutes.requirements(projectId),
+      color: 'bg-violet-50 text-violet-600',
+    },
+    {
+      title: 'Architecture',
+      description: 'Explore architecture components, diagrams and decisions.',
+      icon: Boxes,
+      to: projectRoutes.architecture(projectId),
+      color: 'bg-blue-50 text-blue-600',
+    },
+    {
+      title: 'Security',
+      description: 'Review security assessments and manage findings.',
+      icon: ShieldCheck,
+      to: projectRoutes.security(projectId),
+      color: 'bg-rose-50 text-rose-600',
+    },
+    {
+      title: 'Cost Estimation',
+      description: 'Review infrastructure costs and provider comparisons.',
+      icon: DollarSign,
+      to: projectRoutes.costing(projectId),
+      color: 'bg-amber-50 text-amber-600',
+    },
+    {
+      title: 'Documents',
+      description: 'Browse project specifications and architecture deliverables.',
+      icon: FileText,
+      to: projectRoutes.documents(projectId),
+      color: 'bg-emerald-50 text-emerald-600',
+    },
+    {
+      title: 'Architecture Diagrams',
+      description: 'View the visual architecture models for this project.',
+      icon: Network,
+      to: projectRoutes.diagrams(projectId),
+      color: 'bg-cyan-50 text-cyan-600',
+    },
+  ]
+
   return (
     <div className="space-y-6 py-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -110,6 +166,23 @@ export default function ProjectOverview({
           </div>
         </Card>
       </div>
+
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold text-slate-800">
+            Project workspaces
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Navigate to the different areas of your solution design.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {projectFeatures.map((feature) => (
+            <ProjectFeatureCard key={feature.title} {...feature} />
+          ))}
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">

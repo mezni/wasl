@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { projectRoutes } from '../../projects/utils/projectRoutes';
 import {
   DollarSign,
   TrendingUp,
@@ -122,7 +123,7 @@ export default function CostEstimationPage() {
 
       <div className="flex justify-end">
         <Link
-          to={`/projects/${projectId}/costing/comparison`}
+          to={projectRoutes.costComparison(projectId ?? '')}
           className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
         >
           Compare cloud providers

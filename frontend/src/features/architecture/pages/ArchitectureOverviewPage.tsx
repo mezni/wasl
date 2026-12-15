@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { projectRoutes } from '../../projects/utils/projectRoutes';
 import {
   Boxes,
   GitBranch,
@@ -167,38 +168,44 @@ export default function ArchitectureOverviewPage() {
         </h2>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <Card className="space-y-3">
-            <Boxes className="text-blue-600" size={22} />
-            <h3 className="font-semibold">Components</h3>
-            <p className="text-sm text-gray-500">
-              Manage application services, databases, APIs and infrastructure.
-            </p>
-            <p className="text-sm font-medium text-blue-700">
-              {architecture.componentsCount} components
-            </p>
-          </Card>
+          <Link to={projectRoutes.components(projectId ?? '')} className="block">
+            <Card className="h-full space-y-3 transition hover:border-blue-300 hover:shadow-sm">
+              <Boxes className="text-blue-600" size={22} />
+              <h3 className="font-semibold">Components</h3>
+              <p className="text-sm text-gray-500">
+                Manage application services, databases, APIs and infrastructure.
+              </p>
+              <p className="text-sm font-medium text-blue-700">
+                {architecture.componentsCount} components
+              </p>
+            </Card>
+          </Link>
 
-          <Card className="space-y-3">
-            <GitBranch className="text-blue-600" size={22} />
-            <h3 className="font-semibold">Architecture decisions</h3>
-            <p className="text-sm text-gray-500">
-              Record architecture decisions, alternatives and rationale.
-            </p>
-            <p className="text-sm font-medium text-blue-700">
-              {architecture.decisionsCount} decisions
-            </p>
-          </Card>
+          <Link to={projectRoutes.decisions(projectId ?? '')} className="block">
+            <Card className="h-full space-y-3 transition hover:border-blue-300 hover:shadow-sm">
+              <GitBranch className="text-blue-600" size={22} />
+              <h3 className="font-semibold">Architecture decisions</h3>
+              <p className="text-sm text-gray-500">
+                Record architecture decisions, alternatives and rationale.
+              </p>
+              <p className="text-sm font-medium text-blue-700">
+                {architecture.decisionsCount} decisions
+              </p>
+            </Card>
+          </Link>
 
-          <Card className="space-y-3">
-            <Workflow className="text-blue-600" size={22} />
-            <h3 className="font-semibold">Diagrams</h3>
-            <p className="text-sm text-gray-500">
-              Visualize the system structure and component relationships.
-            </p>
-            <p className="text-sm font-medium text-blue-700">
-              {architecture.diagramsCount} diagrams
-            </p>
-          </Card>
+          <Link to={projectRoutes.diagrams(projectId ?? '')} className="block">
+            <Card className="h-full space-y-3 transition hover:border-blue-300 hover:shadow-sm">
+              <Workflow className="text-blue-600" size={22} />
+              <h3 className="font-semibold">Diagrams</h3>
+              <p className="text-sm text-gray-500">
+                Visualize the system structure and component relationships.
+              </p>
+              <p className="text-sm font-medium text-blue-700">
+                {architecture.diagramsCount} diagrams
+              </p>
+            </Card>
+          </Link>
         </div>
       </section>
     </div>

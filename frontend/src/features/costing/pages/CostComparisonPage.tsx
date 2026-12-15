@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { projectRoutes } from '../../projects/utils/projectRoutes';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -79,7 +80,7 @@ export default function CostComparisonPage() {
           There are no provider comparison scenarios for this project yet.
         </p>
         <Link
-          to={`/projects/${projectId}/costing`}
+          to={projectRoutes.costing(projectId ?? '')}
           className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700"
         >
           <ArrowLeft size={16} />
@@ -103,7 +104,7 @@ export default function CostComparisonPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
-          to={`/projects/${projectId}/costing`}
+          to={projectRoutes.costing(projectId ?? '')}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-600"
         >
           <ArrowLeft size={16} />

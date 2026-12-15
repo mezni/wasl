@@ -12,6 +12,8 @@ import {
   ShieldAlert,
 } from 'lucide-react'
 
+import { projectRoutes } from '../utils/projectRoutes'
+
 interface ProjectWorkspaceNavProps {
   projectId: string
 }
@@ -19,57 +21,52 @@ interface ProjectWorkspaceNavProps {
 const sections = [
   {
     label: 'Overview',
-    path: '',
     icon: LayoutDashboard,
+    getTo: (projectId: string) => projectRoutes.overview(projectId),
+    end: true,
   },
   {
     label: 'Requirements',
-    path: '/requirements',
     icon: ClipboardList,
+    getTo: (projectId: string) => projectRoutes.requirements(projectId),
   },
   {
     label: 'Architecture',
-    path: '/architecture',
     icon: Network,
+    getTo: (projectId: string) => projectRoutes.architecture(projectId),
   },
   {
     label: 'Security',
-    path: '/security',
     icon: ShieldCheck,
+    getTo: (projectId: string) => projectRoutes.security(projectId),
   },
   {
     label: 'Cost Estimation',
-    path: '/costing',
     icon: Calculator,
+    getTo: (projectId: string) => projectRoutes.costing(projectId),
   },
   {
     label: 'Documents',
-    path: '/documents',
     icon: FileText,
+    getTo: (projectId: string) => projectRoutes.documents(projectId),
   },
 ]
 
 export default function ProjectWorkspaceNav({
   projectId,
 }: ProjectWorkspaceNavProps) {
-  const basePath = `/projects/${projectId}`
-  const componentsPath = `${basePath}/architecture/components`
-  const diagramsPath = `${basePath}/architecture/diagrams`
-  const decisionsPath = `${basePath}/architecture/decisions`
-  const findingsPath = `${basePath}/security/findings`
-
   return (
     <div className="border-b border-[#E6E9EF]">
       <nav className="flex gap-1 overflow-x-auto">
         {sections.map((section) => {
           const Icon = section.icon
-          const destination = `${basePath}${section.path}`
+          const destination = section.getTo(projectId)
 
           return (
             <NavLink
               key={section.label}
               to={destination}
-              end={section.path === ''}
+              end={section.end}
               className={({ isActive }) =>
                 [
                   'flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition-colors',
@@ -88,7 +85,7 @@ export default function ProjectWorkspaceNav({
 
       <div className="flex items-center gap-2 px-4 pb-2">
         <NavLink
-          to={componentsPath}
+          to={projectRoutes.components(projectId)}
           className={({ isActive }) =>
             [
               'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
@@ -103,7 +100,7 @@ export default function ProjectWorkspaceNav({
         </NavLink>
 
         <NavLink
-          to={diagramsPath}
+          to={projectRoutes.diagrams(projectId)}
           className={({ isActive }) =>
             [
               'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
@@ -118,7 +115,7 @@ export default function ProjectWorkspaceNav({
         </NavLink>
 
         <NavLink
-          to={decisionsPath}
+          to={projectRoutes.decisions(projectId)}
           className={({ isActive }) =>
             [
               'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
@@ -133,7 +130,7 @@ export default function ProjectWorkspaceNav({
         </NavLink>
 
         <NavLink
-          to={findingsPath}
+          to={projectRoutes.findings(projectId)}
           className={({ isActive }) =>
             [
               'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
