@@ -10,6 +10,7 @@ import { ArchitectureDiagramsPage } from './features/architecture/pages/Architec
 import { ArchitectureDecisionsPage } from './features/architecture/pages/ArchitectureDecisionsPage'
 import { SecurityAssessmentPage } from './features/security/pages/SecurityAssessmentPage'
 import { SecurityFindingsPage } from './features/security/pages/SecurityFindingsPage'
+import CostEstimationPage from './features/costing/pages/CostEstimationPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 import { RequirementsProvider } from './features/requirements/context/RequirementsContext'
 import {
@@ -63,10 +64,7 @@ function App() {
                   path="security/findings"
                   element={<SecurityFindingsPage />}
                 />
-                <Route
-                  path="costing"
-                  element={<FeaturePlaceholder title="Cost Estimation" />}
-                />
+                <Route path="costing" element={<CostEstimationPage />} />
                 <Route
                   path="documents"
                   element={<FeaturePlaceholder title="Documents" />}
