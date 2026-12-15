@@ -8,6 +8,7 @@ import {
   FileText,
   Boxes,
   FileImage,
+  BookOpen,
 } from 'lucide-react'
 
 interface ProjectWorkspaceNavProps {
@@ -53,6 +54,7 @@ export default function ProjectWorkspaceNav({
   const basePath = `/projects/${projectId}`
   const componentsPath = `${basePath}/architecture/components`
   const diagramsPath = `${basePath}/architecture/diagrams`
+  const decisionsPath = `${basePath}/architecture/decisions`
 
   return (
     <div className="border-b border-[#E6E9EF]">
@@ -111,6 +113,21 @@ export default function ProjectWorkspaceNav({
         >
           <FileImage size={14} />
           Diagrams
+        </NavLink>
+
+        <NavLink
+          to={decisionsPath}
+          className={({ isActive }) =>
+            [
+              'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-[#E5F4FF] text-[#0073EA]'
+                : 'text-[#676879] hover:bg-[#F6F7FB] hover:text-[#323338]',
+            ].join(' ')
+          }
+        >
+          <BookOpen size={14} />
+          Decisions (ADRs)
         </NavLink>
       </div>
     </div>
