@@ -177,13 +177,8 @@ function ProjectDetailsPage() {
         project={project}
         onClose={() => setIsEditOpen(false)}
         onSubmit={async (data) => {
-          try {
-            await updateProject(project.id, data)
-            setNotice({ type: 'success', message: 'Project updated successfully.' })
-          } catch {
-            setNotice({ type: 'error', message: 'Unable to update project. Please try again.' })
-            throw new Error('Update failed')
-          }
+          await updateProject(project.id, data)
+          setNotice({ type: 'success', message: 'Project updated successfully.' })
         }}
       />
 
