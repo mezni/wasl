@@ -12,12 +12,12 @@ import { SecurityAssessmentPage } from './features/security/pages/SecurityAssess
 import { SecurityFindingsPage } from './features/security/pages/SecurityFindingsPage'
 import CostEstimationPage from './features/costing/pages/CostEstimationPage'
 import CostComparisonPage from './features/costing/pages/CostComparisonPage'
+import DocumentsPage from './features/documents/pages/DocumentsPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 import { RequirementsProvider } from './features/requirements/context/RequirementsContext'
 import {
   ArchitectureComponentsProvider,
 } from './features/architecture/context/ArchitectureComponentsContext'
-import FeaturePlaceholder from './components/common/FeaturePlaceholder'
 
 const pages = [
   { path: 'requirements', title: 'Requirements' },
@@ -67,10 +67,7 @@ function App() {
                 />
                 <Route path="costing" element={<CostEstimationPage />} />
                 <Route path="costing/comparison" element={<CostComparisonPage />} />
-                <Route
-                  path="documents"
-                  element={<FeaturePlaceholder title="Documents" />}
-                />
+                <Route path="documents" element={<DocumentsPage />} />
               </Route>
 
               {pages.map((page) => (
