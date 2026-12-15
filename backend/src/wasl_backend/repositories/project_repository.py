@@ -54,10 +54,7 @@ class ProjectRepository:
         total = self.db.scalar(count_statement) or 0
 
         statement = (
-            statement
-            .order_by(Project.created_at.desc(), Project.id)
-            .offset(skip)
-            .limit(limit)
+            statement.order_by(Project.created_at.desc(), Project.id).offset(skip).limit(limit)
         )
 
         projects = list(self.db.scalars(statement).all())
@@ -65,9 +62,7 @@ class ProjectRepository:
         return projects, total
 
     def next_project_code(self) -> str:
-        sequence_value = self.db.execute(
-            text("SELECT nextval('project_code_seq')")
-        ).scalar_one()
+        sequence_value = self.db.execute(text("SELECT nextval('project_code_seq')")).scalar_one()
 
         return f"PRJ-{sequence_value:03d}"
 

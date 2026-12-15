@@ -3,9 +3,12 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from wasl_backend.api.v1.endpoints.projects import router as projects_router
 from wasl_backend.db.session import get_db
 
 api_router = APIRouter()
+
+api_router.include_router(projects_router)
 
 
 @api_router.get("/health", tags=["Health"])
@@ -22,11 +25,11 @@ def readiness_check(
 ) -> dict[str, str]:
     try:
         db.execute(text("SELECT 1"))
-    except SQLAlchemyError:
+    except SQLAlchemyError as exc:
         raise HTTPException(
             status_code=503,
             detail="Database is unavailable",
-        )
+        ) from exc
 
     return {
         "status": "ready",

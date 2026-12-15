@@ -24,9 +24,7 @@ class ProjectService:
         project = self.repository.get_by_id(project_id)
 
         if project is None:
-            raise ProjectNotFoundError(
-                f"Project '{project_id}' was not found"
-            )
+            raise ProjectNotFoundError(f"Project '{project_id}' was not found")
 
         return project
 
@@ -76,9 +74,7 @@ class ProjectService:
 
             for field in ("name", "owner"):
                 if field in updates and updates[field] is None:
-                    raise ProjectValidationError(
-                        f"Project {field} cannot be null"
-                    )
+                    raise ProjectValidationError(f"Project {field} cannot be null")
 
             merged_start_date = updates.get(
                 "start_date",
@@ -94,9 +90,7 @@ class ProjectService:
                 and merged_target_date is not None
                 and merged_target_date < merged_start_date
             ):
-                raise ProjectValidationError(
-                    "Target date cannot be before start date"
-                )
+                raise ProjectValidationError("Target date cannot be before start date")
 
             for field, value in updates.items():
                 setattr(project, field, value)

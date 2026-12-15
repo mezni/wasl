@@ -1,9 +1,19 @@
 from datetime import date, datetime
+from typing import Generic, TypeVar
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from wasl_backend.models.project import ProjectPriority, ProjectStatus
+
+T = TypeVar("T")
+
+
+class PaginatedResponse(BaseModel, Generic[T]):
+    items: list[T]
+    total: int
+    skip: int
+    limit: int
 
 
 class ProjectBase(BaseModel):
