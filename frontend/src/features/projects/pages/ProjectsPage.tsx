@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   FolderKanban,
@@ -7,7 +7,6 @@ import {
   SlidersHorizontal,
   ArrowUpDown,
   Trash2,
-  AlertCircle,
 } from 'lucide-react'
 
 import {
@@ -19,6 +18,9 @@ import {
 } from '../../../components/common'
 import { useProjects } from '../context/useProjects'
 import ProjectFormDrawer from '../components/ProjectFormDrawer'
+import { ProjectsEmpty } from '../components/states/ProjectsEmpty'
+import { ProjectsError } from '../components/states/ProjectsError'
+import { ProjectsLoading } from '../components/states/ProjectsLoading'
 import type { ProjectPriority, ProjectStatus } from '../types/project'
 
 const statusTone: Record<ProjectStatus, 'primary' | 'warning' | 'success' | 'neutral'> = {
@@ -35,6 +37,8 @@ const priorityTone: Record<ProjectPriority, 'danger' | 'warning' | 'primary' | '
   Low: 'neutral',
 }
 
+type Notice = { type: 'success' | 'error'; message: string } | null
+
 function ProjectsPage() {
   const { projects, loading, error, refreshProjects, createProject, deleteProject } = useProjects()
   const [isCreateOpen, setIsCreateOpen] = useState(false)
@@ -44,6 +48,13 @@ function ProjectsPage() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
   const [priorityFilter, setPriorityFilter] = useState('All')
+  const [notice, setNotice] = useState<Notice>(null)
+
+  useEffect(() => {
+    if (!notice || notice.type !== 'success') return
+    const timer = window.setTimeout(() => setNotice(null), 3500)
+    return () => window.clearTimeout(timer)
+  }, [notice])
 
   const filteredProjects = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase()
@@ -59,6 +70,10 @@ function ProjectsPage() {
     })
   }, [projects, search, statusFilter, priorityFilter])
 
+  const showLoadError = !loading && !!error && projects.length === 0
+  const showEmpty = !loading && !error && projects.length === 0
+  const showList = !loading && projects.length > 0
+
   return (
     <div className="mx-auto max-w-[1600px]">
       <PageHeader
@@ -70,6 +85,29 @@ function ProjectsPage() {
           </Button>
         }
       />
+
+      {notice && (
+        <div
+          className={`mb-4 rounded-md border px-4 py-3 text-sm ${
+            notice.type === 'success'
+              ? 'border-[#bfe5c8] bg-[#edf9f0] text-[#1f7a43]'
+              : 'border-[#f3c7cd] bg-[#fdebed] text-[#b63546]'
+          }`}
+          role={notice.type === 'error' ? 'alert' : 'status'}
+          aria-live="polite"
+        >
+          {notice.message}
+        </div>
+      )}
+
+      {!loading && error && projects.length > 0 && (
+        <div className="mb-4 rounded-md border border-[#f3c7cd] bg-[#fdebed] px-4 py-3 text-sm text-[#b63546]" role="alert">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>{error}</span>
+            <Button variant="secondary" size="sm" onClick={() => void refreshProjects()}>Try again</Button>
+          </div>
+        </div>
+      )}
 
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
@@ -127,21 +165,13 @@ function ProjectsPage() {
           </div>
         </div>
 
-        {error ? (
-          <div className="px-5 py-10">
-            <div className="mx-auto max-w-lg rounded-lg border border-[#f3c7cd] bg-[#fff7f8] p-6 text-center">
-              <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#fdebed] text-[#e2445c]">
-                <AlertCircle size={20} />
-              </div>
-              <h3 className="text-sm font-semibold text-[#323338]">Could not load projects</h3>
-              <p className="mt-2 text-sm text-[#676879]">{error}</p>
-              <p className="mt-2 text-xs text-[#9699a6]">No mock data is shown. PostgreSQL via the API is the source of truth.</p>
-              <div className="mt-4 flex justify-center">
-                <Button variant="secondary" size="sm" onClick={() => void refreshProjects()}>Retry</Button>
-              </div>
-            </div>
-          </div>
-        ) : (
+        {loading ? (
+          <ProjectsLoading />
+        ) : showLoadError ? (
+          <ProjectsError message={error ?? 'Unable to load projects.'} onRetry={() => void refreshProjects()} />
+        ) : showEmpty ? (
+          <ProjectsEmpty onCreate={() => setIsCreateOpen(true)} />
+        ) : showList ? (
           <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[900px] text-left">
               <thead>
@@ -157,15 +187,7 @@ function ProjectsPage() {
                 </tr>
               </thead>
               <tbody>
-                {loading && (
-                  <tr>
-                    <td colSpan={6} className="px-5 py-10 text-center text-sm text-[#676879]">
-                      Loading projects from the server...
-                    </td>
-                  </tr>
-                )}
-
-                {!loading && filteredProjects.map((project) => (
+                {filteredProjects.map((project) => (
                   <tr key={project.id} className="border-b border-[#e6e9ef] last:border-0 hover:bg-[#fafbfd]">
                     <td className="px-5 py-4">
                       <div className="flex items-start gap-3">
@@ -201,12 +223,12 @@ function ProjectsPage() {
                   </tr>
                 ))}
 
-                {!loading && filteredProjects.length === 0 && (
+                {filteredProjects.length === 0 && (
                   <tr>
                     <td colSpan={6} className="px-5">
                       <EmptyState
                         title="No projects found"
-                        description="No projects were returned by the API for the current filters."
+                        description="No projects match the current search or filters."
                         icon={<FolderKanban size={22} />}
                         action={
                           <Button variant="secondary" size="sm" onClick={() => { setSearch(''); setStatusFilter('All'); setPriorityFilter('All') }}>
@@ -220,7 +242,7 @@ function ProjectsPage() {
               </tbody>
             </table>
           </div>
-        )}
+        ) : null}
       </Card>
 
       <ProjectFormDrawer
@@ -228,6 +250,7 @@ function ProjectsPage() {
         onClose={() => setIsCreateOpen(false)}
         onSubmit={async (payload) => {
           await createProject(payload)
+          setNotice({ type: 'success', message: 'Project created successfully.' })
         }}
       />
 
@@ -265,6 +288,7 @@ function ProjectsPage() {
                   try {
                     await deleteProject(projectToDelete.id)
                     setProjectToDelete(null)
+                    setNotice({ type: 'success', message: 'Project deleted successfully.' })
                   } catch (err) {
                     const message =
                       typeof err === 'object' && err !== null && 'response' in err &&
@@ -274,6 +298,7 @@ function ProjectsPage() {
                           ? err.message
                           : 'Unable to delete project. Please try again.'
                     setDeleteError(message)
+                    setNotice({ type: 'error', message })
                   } finally {
                     setIsDeleting(false)
                   }

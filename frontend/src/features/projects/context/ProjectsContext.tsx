@@ -38,7 +38,7 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
       const data = await projectsApi.getAll()
       setProjects(data)
     } catch (err) {
-      setProjects([])
+      // Preserve existing project collection on failed refreshes.
       setError(getErrorMessage(err))
     } finally {
       setLoading(false)
@@ -60,6 +60,7 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
       return createdProject
     } catch (err) {
       console.error('Failed to create project:', err)
+      // Propagate to calling form so it can stay open and show feedback.
       throw err
     }
   }

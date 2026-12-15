@@ -34,8 +34,15 @@ function ProjectDetailsPage() {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
   const [isDeleting, setIsDeleting] = useState(false)
+  const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
   const navigate = useNavigate()
   const location = useLocation()
+
+  useEffect(() => {
+    if (!notice || notice.type !== 'success') return
+    const timer = window.setTimeout(() => setNotice(null), 3500)
+    return () => window.clearTimeout(timer)
+  }, [notice])
 
   useEffect(() => {
     if (projectFromContext) {
@@ -150,6 +157,16 @@ function ProjectDetailsPage() {
         </div>
       </div>
 
+      {notice && (
+        <div
+          className={`rounded-md border px-4 py-3 text-sm ${notice.type === 'success' ? 'border-[#bfe5c8] bg-[#edf9f0] text-[#1f7a43]' : 'border-[#f3c7cd] bg-[#fdebed] text-[#b63546]'}`}
+          role={notice.type === 'error' ? 'alert' : 'status'}
+          aria-live="polite"
+        >
+          {notice.message}
+        </div>
+      )}
+
       <ProjectWorkspaceNav projectId={project.id} />
 
       {isProjectOverview ? <ProjectOverview project={project} /> : <Outlet />}
@@ -160,7 +177,13 @@ function ProjectDetailsPage() {
         project={project}
         onClose={() => setIsEditOpen(false)}
         onSubmit={async (data) => {
-          await updateProject(project.id, data)
+          try {
+            await updateProject(project.id, data)
+            setNotice({ type: 'success', message: 'Project updated successfully.' })
+          } catch {
+            setNotice({ type: 'error', message: 'Unable to update project. Please try again.' })
+            throw new Error('Update failed')
+          }
         }}
       />
 
