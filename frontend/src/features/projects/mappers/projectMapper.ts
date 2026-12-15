@@ -84,6 +84,7 @@ export function mapProjectFromApi(response: ProjectApiResponse): Project {
     priority: priorityFromApi[response.priority],
     startDate: toDateInput(response.start_date),
     targetDate: toDateInput(response.target_date),
+    createdAt: response.created_at,
     updatedAt: toDateInput(response.updated_at),
   }
 }

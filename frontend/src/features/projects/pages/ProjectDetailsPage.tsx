@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useNavigate, useParams } from 'react-router-
 import { AlertCircle, ArrowLeft } from 'lucide-react'
 
 import { Button, Card, EmptyState, PageHeader } from '../../../components/common'
+import { ProjectMetadata } from '../components/details/ProjectMetadata'
 import { useProjects } from '../context/useProjects'
 import ProjectFormDrawer from '../components/ProjectFormDrawer'
 import ProjectWorkspaceNav from '../components/ProjectWorkspaceNav'
@@ -190,10 +191,9 @@ function ProjectDetailsPage() {
             ← Back to projects
           </button>
 
+          <ProjectMetadata project={project} />
+
           <h1 className="text-2xl font-semibold text-[#323338]">{project.name}</h1>
-          <p className="mt-1 text-sm text-[#676879]">
-            {project.code} · {project.description || 'No description'}
-          </p>
         </div>
 
         <div className="flex items-center gap-2">

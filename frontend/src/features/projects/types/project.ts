@@ -17,6 +17,7 @@ export interface Project {
   priority: ProjectPriority
   startDate: string
   targetDate: string
+  createdAt: string
   updatedAt: string
 }
 
