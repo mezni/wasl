@@ -272,11 +272,11 @@ export default function DocumentsPage() {
                   ? 'Project deliverables will appear here when they are created.'
                   : 'Try changing your search terms or filters.'
               }
-              icon={FileText}
+              icon={<FileText size={22} />}
             />
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>

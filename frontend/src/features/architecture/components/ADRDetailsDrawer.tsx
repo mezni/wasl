@@ -29,7 +29,7 @@ export function ADRDetailsDrawer({
         onClick={onClose}
       />
 
-      <aside className="relative flex h-full w-full max-w-2xl flex-col bg-white shadow-xl">
+      <aside className="relative flex h-full w-full max-w-2xl flex-col overflow-y-auto bg-white shadow-xl">
         <div className="flex items-start justify-between border-b border-slate-200 p-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-blue-600">

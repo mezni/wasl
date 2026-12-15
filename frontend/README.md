@@ -1,75 +1,101 @@
-# React + TypeScript + Vite
+# Wasl Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend workspace for the **Wasl** solution-design platform.
 
-Currently, two official plugins are available:
+Wasl helps architecture and delivery teams structure project work across:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Project workspace and overview
+- Requirements management
+- Architecture (components, diagrams, ADRs)
+- Security assessment and findings
+- Cost estimation and provider comparison
+- Document management
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19 + TypeScript**
+- **Vite** (build/dev)
+- **Tailwind CSS v4**
+- **React Router** (client routing)
+- **Lucide React** (icons)
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+frontend/
+  src/
+    components/
+      common/        # Reusable UI primitives (Button, Card, PageHeader, drawers, etc.)
+      layout/        # App shell, top nav, sidebar, mobile nav
+    features/
+      dashboard/
+      projects/
+      requirements/
+      architecture/
+      security/
+      costing/
+      documents/
+    types/
+    utils/
+    App.tsx          # Route composition and providers
+    main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Feature folders follow a simple convention:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `pages/` – route-level screens
+- `components/` – feature UI components
+- `context/` – feature state providers/hooks (where used)
+- `data/` – mock data used by the current frontend
+- `types/` / `utils/` – feature-local models/helpers
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
 
+```bash
+cd frontend
+npm install
+npm run dev
 ```
+
+The dev server will print a local URL (typically `http://localhost:5173`).
+
+## Available Scripts
+
+- `npm run dev` – start the Vite dev server
+- `npm run build` – type-check and build for production (`tsc -b && vite build`)
+- `npm run lint` – run ESLint
+- `npm run preview` – preview the production build locally
+
+## Routing (Current)
+
+Main routes (nested under the app shell):
+
+- `/dashboard`
+- `/projects`
+- `/projects/:projectId` (project overview)
+- `/projects/:projectId/requirements`
+- `/projects/:projectId/architecture`
+- `/projects/:projectId/architecture/components`
+- `/projects/:projectId/architecture/diagrams`
+- `/projects/:projectId/architecture/decisions`
+- `/projects/:projectId/security`
+- `/projects/:projectId/security/findings`
+- `/projects/:projectId/costing`
+- `/projects/:projectId/costing/comparison`
+- `/projects/:projectId/documents`
+- `/settings` (placeholder)
+
+## Responsive Behavior
+
+The UI is designed to work on desktop, tablet, and mobile:
+
+- Desktop sidebar is hidden on small screens; a mobile bottom navigation is shown on small screens.
+- Main content uses responsive padding and prevents page-level horizontal overflow.
+- Page headers stack on small screens.
+- Data tables are wrapped in horizontal scroll containers for narrow viewports.
+- Drawers use full width on mobile and a constrained max width on larger screens.
+
+## Notes
+
+- The app currently uses **mock/in-memory data** for feature modules (no backend integration yet).
+- Some areas (e.g. settings / some actions) are placeholders pending future implementation.

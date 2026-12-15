@@ -125,7 +125,7 @@ export default function RequirementFormDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="requirement-form-title"
-        className="absolute right-0 top-0 flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
+        className="absolute right-0 top-0 flex h-full w-full max-w-xl flex-col overflow-y-auto bg-white shadow-2xl"
       >
         <header className="flex items-center justify-between border-b border-[#E6E9EF] px-6 py-4">
           <div>

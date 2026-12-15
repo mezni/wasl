@@ -159,7 +159,7 @@ function ProjectsPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="w-full overflow-x-auto">
           <table className="w-full min-w-[900px] text-left">
             <thead>
               <tr className="border-b border-[#e6e9ef] bg-[#fafbfd] text-xs text-[#676879]">

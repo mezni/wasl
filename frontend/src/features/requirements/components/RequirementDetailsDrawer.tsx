@@ -1,7 +1,7 @@
 import { X, ClipboardList, CalendarDays, User, FolderKanban } from 'lucide-react'
 
 import StatusBadge from '../../../components/common/StatusBadge'
-import type { Requirement } from '../types/requirement'
+import type { Requirement, RequirementStatus } from '../types/requirement'
 
 interface RequirementDetailsDrawerProps {
   requirement: Requirement | null
@@ -25,6 +25,14 @@ function DetailField({
   )
 }
 
+const statusTone: Record<RequirementStatus, 'neutral' | 'warning' | 'success' | 'primary'> = {
+  Draft: 'neutral',
+  'Under Review': 'warning',
+  Approved: 'success',
+  Implemented: 'primary',
+}
+
+
 export default function RequirementDetailsDrawer({
   requirement,
   onClose,
@@ -42,7 +50,7 @@ export default function RequirementDetailsDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="requirement-drawer-title"
-        className="absolute right-0 top-0 flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
+        className="absolute right-0 top-0 flex h-full w-full max-w-xl flex-col overflow-y-auto bg-white shadow-2xl"
       >
         <header className="flex items-center justify-between border-b border-[#E6E9EF] px-6 py-4">
           <div>
@@ -97,7 +105,7 @@ export default function RequirementDetailsDrawer({
                 <p className="mb-2 text-xs font-medium text-[#92929D]">
                   Status
                 </p>
-                <StatusBadge status={requirement.status} />
+                <StatusBadge label={requirement.status} tone={statusTone[requirement.status]} />
               </div>
 
               <DetailField label="Priority" value={requirement.priority} />

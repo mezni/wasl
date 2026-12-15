@@ -117,7 +117,7 @@ export default function ComponentFormDrawer({
         className="absolute inset-0 bg-black/30"
       />
 
-      <aside className="relative flex h-full w-full max-w-xl flex-col bg-white shadow-xl">
+      <aside className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto bg-white shadow-xl">
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">

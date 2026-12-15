@@ -311,7 +311,7 @@ export default function RequirementsPage() {
 
         {activeView === 'list' ? (
           <div>
-            <div className="overflow-x-auto">
+            <div className="w-full overflow-x-auto">
               {hasRequirements ? (
                 <table className="w-full min-w-[850px] border-collapse text-left">
                   <thead>

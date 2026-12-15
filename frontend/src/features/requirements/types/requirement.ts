@@ -3,6 +3,7 @@ export type RequirementType =
   | 'Functional'
   | 'Non-Functional'
   | 'Technical'
+  | 'Security'
 
 export type RequirementStatus =
   | 'Draft'
