@@ -3,6 +3,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+import wasl_backend.models  # noqa: F401
 from wasl_backend.core.config import settings
 from wasl_backend.db.base import Base
 
