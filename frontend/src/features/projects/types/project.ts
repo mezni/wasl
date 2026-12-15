@@ -32,12 +32,12 @@ export interface CreateProjectPayload {
 }
 
 export interface UpdateProjectPayload {
-  name: string
+  name?: string
   description?: string
-  owner: string
+  owner?: string
   sponsor?: string
-  status: ProjectStatus
-  priority: ProjectPriority
+  status?: ProjectStatus
+  priority?: ProjectPriority
   startDate?: string
   targetDate?: string
 }

@@ -25,12 +25,15 @@ function getErrorMessage(error: unknown): string {
 
 function ProjectDetailsPage() {
   const { projectId } = useParams<{ projectId: string }>()
-  const { getProject, updateProject } = useProjects()
+  const { getProject, updateProject, deleteProject } = useProjects()
   const projectFromContext = projectId ? getProject(projectId) : undefined
   const [project, setProject] = useState<Project | undefined>(projectFromContext)
   const [loading, setLoading] = useState(!projectFromContext)
   const [error, setError] = useState<string | null>(null)
   const [isEditOpen, setIsEditOpen] = useState(false)
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+  const [isDeleting, setIsDeleting] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -141,7 +144,10 @@ function ProjectDetailsPage() {
           </p>
         </div>
 
-        <Button onClick={() => setIsEditOpen(true)}>Edit Project</Button>
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" onClick={() => { setDeleteError(null); setIsDeleteOpen(true) }}>Delete</Button>
+          <Button onClick={() => setIsEditOpen(true)}>Edit Project</Button>
+        </div>
       </div>
 
       <ProjectWorkspaceNav projectId={project.id} />
@@ -157,6 +163,61 @@ function ProjectDetailsPage() {
           await updateProject(project.id, data)
         }}
       />
+
+      {isDeleteOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !isDeleting) {
+              setIsDeleteOpen(false)
+              setDeleteError(null)
+            }
+          }}
+        >
+          <div role="dialog" aria-modal="true" aria-labelledby="delete-project-title" className="w-full max-w-md rounded-lg bg-white p-6 shadow-2xl">
+            <h2 id="delete-project-title" className="text-lg font-semibold text-[#323338]">Delete project</h2>
+            <p className="mt-2 text-sm text-[#676879]">
+              Are you sure you want to delete <span className="font-medium text-[#323338]">{project.name}</span>? This action cannot be undone.
+            </p>
+            {deleteError && (
+              <div className="mt-4 rounded-md border border-[#f3c7cd] bg-[#fdebed] px-3 py-2 text-sm text-[#b63546]">
+                {deleteError}
+              </div>
+            )}
+            <div className="mt-6 flex justify-end gap-3">
+              <Button variant="secondary" type="button" disabled={isDeleting} onClick={() => { setIsDeleteOpen(false); setDeleteError(null) }}>
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                disabled={isDeleting}
+                className="bg-[#e2445c] hover:bg-[#c93b50] text-white"
+                onClick={async () => {
+                  setIsDeleting(true)
+                  setDeleteError(null)
+                  try {
+                    await deleteProject(project.id)
+                    navigate('/projects')
+                  } catch (err) {
+                    const message =
+                      typeof err === 'object' && err !== null && 'response' in err &&
+                      typeof (err as { response?: { data?: { detail?: unknown } } }).response?.data?.detail === 'string'
+                        ? (err as { response: { data: { detail: string } } }).response.data.detail
+                        : err instanceof Error && err.message
+                          ? err.message
+                          : 'Unable to delete project. Please try again.'
+                    setDeleteError(message)
+                  } finally {
+                    setIsDeleting(false)
+                  }
+                }}
+              >
+                {isDeleting ? 'Deleting...' : 'Delete'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

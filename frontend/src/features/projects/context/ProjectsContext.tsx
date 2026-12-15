@@ -51,18 +51,50 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
 
   const getProject = (id: string) => projects.find((project) => project.id === id)
 
-  const addProject = async (projectData: CreateProjectPayload) => {
-    const created = await projectsApi.create(projectData)
-    setProjects((current) => [created, ...current])
-    return created
+  const createProject = async (
+    payload: CreateProjectPayload,
+  ): Promise<Project> => {
+    try {
+      const createdProject = await projectsApi.create(payload)
+      setProjects((currentProjects) => [createdProject, ...currentProjects])
+      return createdProject
+    } catch (err) {
+      console.error('Failed to create project:', err)
+      throw err
+    }
   }
 
-  const updateProject = async (id: string, updates: UpdateProjectPayload) => {
-    const updated = await projectsApi.update(id, updates)
-    setProjects((current) =>
-      current.map((project) => (project.id === id ? updated : project)),
-    )
-    return updated
+  const updateProject = async (
+    id: string,
+    payload: UpdateProjectPayload,
+  ): Promise<Project> => {
+    try {
+      const updatedProject = await projectsApi.update(id, payload)
+
+      setProjects((currentProjects) =>
+        currentProjects.map((project) =>
+          project.id === id ? updatedProject : project,
+        ),
+      )
+
+      return updatedProject
+    } catch (err) {
+      console.error('Failed to update project:', err)
+      throw err
+    }
+  }
+
+  const deleteProject = async (id: string): Promise<void> => {
+    try {
+      await projectsApi.delete(id)
+
+      setProjects((currentProjects) =>
+        currentProjects.filter((project) => project.id !== id),
+      )
+    } catch (err) {
+      console.error('Failed to delete project:', err)
+      throw err
+    }
   }
 
   return (
@@ -73,8 +105,9 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
         error,
         refreshProjects,
         getProject,
-        addProject,
+        createProject,
         updateProject,
+        deleteProject,
       }}
     >
       {children}

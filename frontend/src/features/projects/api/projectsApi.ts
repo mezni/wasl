@@ -10,6 +10,7 @@ import {
   toProjectCreateRequest,
   toProjectUpdateRequest,
   type PaginatedProjectsResponse,
+  type ProjectApiResponse,
 } from '../mappers/projectMapper'
 
 const PROJECTS_ENDPOINT = '/projects'
@@ -23,23 +24,25 @@ export const projectsApi = {
   },
 
   async getById(id: string): Promise<Project> {
-    const response = await apiClient.get(`${PROJECTS_ENDPOINT}/${id}`)
+    const response = await apiClient.get<ProjectApiResponse>(`${PROJECTS_ENDPOINT}/${id}`)
     return mapProjectFromApi(response.data)
   },
 
   async create(payload: CreateProjectPayload): Promise<Project> {
-    const response = await apiClient.post(
+    const response = await apiClient.post<ProjectApiResponse>(
       PROJECTS_ENDPOINT,
       toProjectCreateRequest(payload),
     )
+
     return mapProjectFromApi(response.data)
   },
 
   async update(id: string, payload: UpdateProjectPayload): Promise<Project> {
-    const response = await apiClient.patch(
+    const response = await apiClient.patch<ProjectApiResponse>(
       `${PROJECTS_ENDPOINT}/${id}`,
       toProjectUpdateRequest(payload),
     )
+
     return mapProjectFromApi(response.data)
   },
 

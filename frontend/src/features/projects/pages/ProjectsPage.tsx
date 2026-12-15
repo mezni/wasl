@@ -6,7 +6,7 @@ import {
   Search,
   SlidersHorizontal,
   ArrowUpDown,
-  MoreHorizontal,
+  Trash2,
   AlertCircle,
 } from 'lucide-react'
 
@@ -36,8 +36,11 @@ const priorityTone: Record<ProjectPriority, 'danger' | 'warning' | 'primary' | '
 }
 
 function ProjectsPage() {
-  const { projects, loading, error, refreshProjects, addProject } = useProjects()
+  const { projects, loading, error, refreshProjects, createProject, deleteProject } = useProjects()
   const [isCreateOpen, setIsCreateOpen] = useState(false)
+  const [projectToDelete, setProjectToDelete] = useState<{ id: string; name: string } | null>(null)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+  const [isDeleting, setIsDeleting] = useState(false)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
   const [priorityFilter, setPriorityFilter] = useState('All')
@@ -182,8 +185,17 @@ function ProjectsPage() {
                     <td className="px-4 py-4"><StatusBadge label={project.priority} tone={priorityTone[project.priority]} /></td>
                     <td className="px-4 py-4 text-xs text-[#676879]">{project.updatedAt || '—'}</td>
                     <td className="px-4 py-4">
-                      <button type="button" disabled aria-label={`More actions for ${project.name}`} title="Project actions will be added in a later step" className="flex h-8 w-8 items-center justify-center rounded-md text-[#9699a6] hover:bg-[#f0f2f5] disabled:cursor-not-allowed disabled:opacity-40">
-                        <MoreHorizontal size={17} />
+                      <button
+                        type="button"
+                        aria-label={`Delete ${project.name}`}
+                        title="Delete project"
+                        onClick={() => {
+                          setDeleteError(null)
+                          setProjectToDelete({ id: project.id, name: project.name })
+                        }}
+                        className="flex h-8 w-8 items-center justify-center rounded-md text-[#9699a6] hover:bg-[#fdebed] hover:text-[#e2445c]"
+                      >
+                        <Trash2 size={16} />
                       </button>
                     </td>
                   </tr>
@@ -214,10 +226,65 @@ function ProjectsPage() {
       <ProjectFormDrawer
         isOpen={isCreateOpen}
         onClose={() => setIsCreateOpen(false)}
-        onSubmit={async (data) => {
-          await addProject(data)
+        onSubmit={async (payload) => {
+          await createProject(payload)
         }}
       />
+
+      {projectToDelete && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !isDeleting) {
+              setProjectToDelete(null)
+              setDeleteError(null)
+            }
+          }}
+        >
+          <div role="dialog" aria-modal="true" aria-labelledby="delete-project-title" className="w-full max-w-md rounded-lg bg-white p-6 shadow-2xl">
+            <h2 id="delete-project-title" className="text-lg font-semibold text-[#323338]">Delete project</h2>
+            <p className="mt-2 text-sm text-[#676879]">
+              Are you sure you want to delete <span className="font-medium text-[#323338]">{projectToDelete.name}</span>? This action cannot be undone.
+            </p>
+            {deleteError && (
+              <div className="mt-4 rounded-md border border-[#f3c7cd] bg-[#fdebed] px-3 py-2 text-sm text-[#b63546]">
+                {deleteError}
+              </div>
+            )}
+            <div className="mt-6 flex justify-end gap-3">
+              <Button variant="secondary" type="button" disabled={isDeleting} onClick={() => { setProjectToDelete(null); setDeleteError(null) }}>
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                disabled={isDeleting}
+                className="bg-[#e2445c] hover:bg-[#c93b50] text-white"
+                onClick={async () => {
+                  setIsDeleting(true)
+                  setDeleteError(null)
+                  try {
+                    await deleteProject(projectToDelete.id)
+                    setProjectToDelete(null)
+                  } catch (err) {
+                    const message =
+                      typeof err === 'object' && err !== null && 'response' in err &&
+                      typeof (err as { response?: { data?: { detail?: unknown } } }).response?.data?.detail === 'string'
+                        ? (err as { response: { data: { detail: string } } }).response.data.detail
+                        : err instanceof Error && err.message
+                          ? err.message
+                          : 'Unable to delete project. Please try again.'
+                    setDeleteError(message)
+                  } finally {
+                    setIsDeleting(false)
+                  }
+                }}
+              >
+                {isDeleting ? 'Deleting...' : 'Delete'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

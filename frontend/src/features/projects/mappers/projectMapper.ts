@@ -108,5 +108,22 @@ export function toProjectCreateRequest(payload: CreateProjectPayload) {
 }
 
 export function toProjectUpdateRequest(payload: UpdateProjectPayload) {
-  return toProjectCreateRequest(payload)
+  return {
+    ...(payload.name !== undefined ? { name: payload.name.trim() } : {}),
+    ...(payload.description !== undefined
+      ? { description: toNullableString(payload.description) }
+      : {}),
+    ...(payload.status !== undefined ? { status: statusToApi[payload.status] } : {}),
+    ...(payload.priority !== undefined
+      ? { priority: priorityToApi[payload.priority] }
+      : {}),
+    ...(payload.owner !== undefined ? { owner: payload.owner.trim() } : {}),
+    ...(payload.sponsor !== undefined ? { sponsor: toNullableString(payload.sponsor) } : {}),
+    ...(payload.startDate !== undefined
+      ? { start_date: toNullableDate(payload.startDate) }
+      : {}),
+    ...(payload.targetDate !== undefined
+      ? { target_date: toNullableDate(payload.targetDate) }
+      : {}),
+  }
 }
