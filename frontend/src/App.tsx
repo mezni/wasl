@@ -8,6 +8,7 @@ import ArchitectureOverviewPage from './features/architecture/pages/Architecture
 import ArchitectureComponentsPage from './features/architecture/pages/ArchitectureComponentsPage'
 import { ArchitectureDiagramsPage } from './features/architecture/pages/ArchitectureDiagramsPage'
 import { ArchitectureDecisionsPage } from './features/architecture/pages/ArchitectureDecisionsPage'
+import { SecurityAssessmentPage } from './features/security/pages/SecurityAssessmentPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 import { RequirementsProvider } from './features/requirements/context/RequirementsContext'
 import {
@@ -55,7 +56,7 @@ function App() {
                 />
                 <Route
                   path="security"
-                  element={<FeaturePlaceholder title="Security" />}
+                  element={<SecurityAssessmentPage />}
                 />
                 <Route
                   path="costing"
