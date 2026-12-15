@@ -9,6 +9,7 @@ import {
   Boxes,
   FileImage,
   BookOpen,
+  ShieldAlert,
 } from 'lucide-react'
 
 interface ProjectWorkspaceNavProps {
@@ -55,6 +56,7 @@ export default function ProjectWorkspaceNav({
   const componentsPath = `${basePath}/architecture/components`
   const diagramsPath = `${basePath}/architecture/diagrams`
   const decisionsPath = `${basePath}/architecture/decisions`
+  const findingsPath = `${basePath}/security/findings`
 
   return (
     <div className="border-b border-[#E6E9EF]">
@@ -128,6 +130,21 @@ export default function ProjectWorkspaceNav({
         >
           <BookOpen size={14} />
           Decisions (ADRs)
+        </NavLink>
+
+        <NavLink
+          to={findingsPath}
+          className={({ isActive }) =>
+            [
+              'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-[#E5F4FF] text-[#0073EA]'
+                : 'text-[#676879] hover:bg-[#F6F7FB] hover:text-[#323338]',
+            ].join(' ')
+          }
+        >
+          <ShieldAlert size={14} />
+          Findings
         </NavLink>
       </div>
     </div>
