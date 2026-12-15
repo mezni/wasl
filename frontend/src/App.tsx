@@ -6,6 +6,7 @@ import ProjectDetailsPage from './features/projects/pages/ProjectDetailsPage'
 import RequirementsPage from './features/requirements/pages/RequirementsPage'
 import ArchitectureOverviewPage from './features/architecture/pages/ArchitectureOverviewPage'
 import ArchitectureComponentsPage from './features/architecture/pages/ArchitectureComponentsPage'
+import { ArchitectureDiagramsPage } from './features/architecture/pages/ArchitectureDiagramsPage'
 import { ProjectsProvider } from './features/projects/context/ProjectsContext'
 import { RequirementsProvider } from './features/requirements/context/RequirementsContext'
 import {
@@ -42,6 +43,10 @@ function App() {
                 <Route
                   path="architecture/components"
                   element={<ArchitectureComponentsPage />}
+                />
+                <Route
+                  path="architecture/diagrams"
+                  element={<ArchitectureDiagramsPage />}
                 />
                 <Route
                   path="security"

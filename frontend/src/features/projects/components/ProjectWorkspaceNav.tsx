@@ -7,6 +7,7 @@ import {
   Calculator,
   FileText,
   Boxes,
+  FileImage,
 } from 'lucide-react'
 
 interface ProjectWorkspaceNavProps {
@@ -51,6 +52,7 @@ export default function ProjectWorkspaceNav({
 }: ProjectWorkspaceNavProps) {
   const basePath = `/projects/${projectId}`
   const componentsPath = `${basePath}/architecture/components`
+  const diagramsPath = `${basePath}/architecture/diagrams`
 
   return (
     <div className="border-b border-[#E6E9EF]">
@@ -80,7 +82,7 @@ export default function ProjectWorkspaceNav({
         })}
       </nav>
 
-      <div className="px-4 pb-2">
+      <div className="flex items-center gap-2 px-4 pb-2">
         <NavLink
           to={componentsPath}
           className={({ isActive }) =>
@@ -94,6 +96,21 @@ export default function ProjectWorkspaceNav({
         >
           <Boxes size={14} />
           Components
+        </NavLink>
+
+        <NavLink
+          to={diagramsPath}
+          className={({ isActive }) =>
+            [
+              'inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-[#E5F4FF] text-[#0073EA]'
+                : 'text-[#676879] hover:bg-[#F6F7FB] hover:text-[#323338]',
+            ].join(' ')
+          }
+        >
+          <FileImage size={14} />
+          Diagrams
         </NavLink>
       </div>
     </div>
