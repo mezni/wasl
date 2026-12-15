@@ -7,6 +7,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     Enum,
+    ForeignKey,
     Index,
     String,
     Uuid,
@@ -108,6 +109,111 @@ class Project(Base):
     target_date: Mapped[date | None] = mapped_column(
         Date,
         nullable=True,
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
+    )
+
+
+class RequirementType(str, enum.Enum):
+    BUSINESS = "business"
+    FUNCTIONAL = "functional"
+    NON_FUNCTIONAL = "non_functional"
+    TECHNICAL = "technical"
+    SECURITY = "security"
+
+
+class RequirementStatus(str, enum.Enum):
+    DRAFT = "draft"
+    APPROVED = "approved"
+    IMPLEMENTED = "implemented"
+
+
+class RequirementPriority(str, enum.Enum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+    CRITICAL = "critical"
+
+
+class Requirement(Base):
+    __tablename__ = "requirements"
+
+    __table_args__ = (
+        Index("ix_requirements_project_id", "project_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        primary_key=True,
+        default=uuid.uuid4,
+    )
+
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("projects.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+
+    title: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False,
+    )
+
+    description: Mapped[str | None] = mapped_column(
+        String(4000),
+        nullable=True,
+    )
+
+    type: Mapped[RequirementType] = mapped_column(
+        Enum(
+            RequirementType,
+            name="requirement_type",
+            native_enum=False,
+            values_callable=lambda enum_class: [item.value for item in enum_class],
+        ),
+        default=RequirementType.FUNCTIONAL,
+        server_default=RequirementType.FUNCTIONAL.value,
+        nullable=False,
+    )
+
+    status: Mapped[RequirementStatus] = mapped_column(
+        Enum(
+            RequirementStatus,
+            name="requirement_status",
+            native_enum=False,
+            values_callable=lambda enum_class: [item.value for item in enum_class],
+        ),
+        default=RequirementStatus.DRAFT,
+        server_default=RequirementStatus.DRAFT.value,
+        nullable=False,
+    )
+
+    priority: Mapped[RequirementPriority] = mapped_column(
+        Enum(
+            RequirementPriority,
+            name="requirement_priority",
+            native_enum=False,
+            values_callable=lambda enum_class: [item.value for item in enum_class],
+        ),
+        default=RequirementPriority.MEDIUM,
+        server_default=RequirementPriority.MEDIUM.value,
+        nullable=False,
+    )
+
+    owner: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False,
     )
 
     created_at: Mapped[datetime] = mapped_column(
