@@ -7,19 +7,24 @@ import {
   Clock3,
   FileEdit,
   Archive,
+  Eye,
 } from 'lucide-react';
 
 import PageHeader from '../../../components/common/PageHeader';
 import EmptyState from '../../../components/common/EmptyState';
 
 import { mockDocuments } from '../data/mockDocuments';
+import { mockDocumentVersions } from '../data/mockDocumentVersions';
 import DocumentStatusBadge from '../components/DocumentStatusBadge';
 import DocumentCategoryBadge from '../components/DocumentCategoryBadge';
+import DocumentDetailsDrawer from '../components/DocumentDetailsDrawer';
 
 import type {
+  ProjectDocument,
   DocumentCategory,
   DocumentStatus,
 } from '../types/document';
+import type { DocumentVersion } from '../types/documentVersion';
 
 const categories: DocumentCategory[] = [
   'Requirements',
@@ -44,9 +49,29 @@ export default function DocumentsPage() {
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
 
+  const [allDocuments, setAllDocuments] = useState<ProjectDocument[]>(
+    mockDocuments,
+  );
+
+  const [allVersions, setAllVersions] = useState<DocumentVersion[]>(
+    mockDocumentVersions,
+  );
+
+  const [selectedDocumentId, setSelectedDocumentId] = useState<string | null>(
+    null,
+  );
+
   const documents = useMemo(
-    () => mockDocuments.filter((document) => document.projectId === projectId),
-    [projectId],
+    () => allDocuments.filter((document) => document.projectId === projectId),
+    [allDocuments, projectId],
+  );
+
+  const selectedDocument = allDocuments.find(
+    (document) => document.id === selectedDocumentId,
+  );
+
+  const selectedVersions = allVersions.filter(
+    (version) => version.documentId === selectedDocumentId,
   );
 
   const filteredDocuments = useMemo(() => {
@@ -71,6 +96,34 @@ export default function DocumentsPage() {
       return matchesSearch && matchesCategory && matchesStatus;
     });
   }, [documents, search, categoryFilter, statusFilter]);
+
+  const handleStatusChange = (newStatus: DocumentStatus) => {
+    if (!selectedDocument) return;
+
+    const documentId = selectedDocument.id;
+    const currentDate = new Date().toISOString().slice(0, 10);
+
+    setAllDocuments((current) =>
+      current.map((document) =>
+        document.id === documentId
+          ? {
+              ...document,
+              status: newStatus,
+              updatedAt: currentDate,
+            }
+          : document,
+      ),
+    );
+
+    setAllVersions((current) =>
+      current.map((version) =>
+        version.documentId === documentId &&
+        version.version === selectedDocument.version
+          ? { ...version, status: newStatus }
+          : version,
+      ),
+    );
+  };
 
   const stats = [
     {
@@ -234,6 +287,7 @@ export default function DocumentsPage() {
                   <th className="px-5 py-3 font-medium">Owner</th>
                   <th className="px-5 py-3 font-medium">Last updated</th>
                   <th className="px-5 py-3 font-medium">Format</th>
+                  <th className="px-5 py-3 text-right font-medium">Actions</th>
                 </tr>
               </thead>
 
@@ -258,27 +312,42 @@ export default function DocumentsPage() {
                         </div>
                       </div>
                     </td>
+
                     <td className="px-5 py-4">
                       <DocumentCategoryBadge category={document.category} />
                     </td>
+
                     <td className="px-5 py-4">
                       <DocumentStatusBadge status={document.status} />
                     </td>
+
                     <td className="px-5 py-4 font-medium text-slate-700">
                       v{document.version}
                     </td>
+
                     <td className="px-5 py-4 text-slate-600">
                       {document.owner}
                     </td>
+
                     <td className="px-5 py-4 text-slate-600">
                       {new Date(
                         `${document.updatedAt}T00:00:00`,
                       ).toLocaleDateString()}
                     </td>
-                    <td className="px-5 py-4">
-                      <span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600">
-                        {document.format}
-                      </span>
+
+                    <td className="px-5 py-4 text-slate-600">
+                      {document.format}
+                    </td>
+
+                    <td className="px-5 py-4 text-right">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDocumentId(document.id)}
+                        className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50"
+                      >
+                        <Eye size={16} />
+                        View
+                      </button>
                     </td>
                   </tr>
                 ))}
@@ -287,6 +356,15 @@ export default function DocumentsPage() {
           </div>
         )}
       </section>
+
+      {selectedDocument && (
+        <DocumentDetailsDrawer
+          document={selectedDocument}
+          versions={selectedVersions}
+          onClose={() => setSelectedDocumentId(null)}
+          onStatusChange={handleStatusChange}
+        />
+      )}
     </div>
   );
 }
