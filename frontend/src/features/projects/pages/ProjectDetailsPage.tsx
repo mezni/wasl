@@ -23,11 +23,20 @@ function getErrorMessage(error: unknown): string {
   return 'Unable to load this project. Please try again.'
 }
 
-type FetchState = { id: string; project?: Project; error?: string }
+function isNotFoundError(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'response' in error &&
+    (error as { response?: { status?: unknown } }).response?.status === 404
+  )
+}
+
+type FetchState = { id: string; project?: Project; error?: string; notFound?: boolean }
 
 function ProjectDetailsPage() {
   const { projectId } = useParams<{ projectId: string }>()
-  const { getProject, updateProject, deleteProject, loading: projectsLoading } = useProjects()
+  const { getProject, updateProject, deleteProject } = useProjects()
   const projectFromContext = projectId ? getProject(projectId) : undefined
   const [fetchState, setFetchState] = useState<FetchState | null>(null)
   const [isEditOpen, setIsEditOpen] = useState(false)
@@ -54,7 +63,13 @@ function ProjectDetailsPage() {
         if (!cancelled) setFetchState({ id: projectId, project: data })
       })
       .catch((err) => {
-        if (!cancelled) setFetchState({ id: projectId, error: getErrorMessage(err) })
+        if (!cancelled) {
+          setFetchState({
+            id: projectId,
+            error: getErrorMessage(err),
+            notFound: isNotFoundError(err),
+          })
+        }
       })
 
     return () => {
@@ -65,7 +80,10 @@ function ProjectDetailsPage() {
   const fetchedForCurrentId = fetchState?.id === projectId ? fetchState : null
   const project = projectFromContext ?? fetchedForCurrentId?.project
   const error = fetchedForCurrentId?.error ?? null
-  const loading = !projectFromContext && !!projectId && !fetchedForCurrentId && projectsLoading
+  const notFound = fetchedForCurrentId?.notFound ?? false
+  // Loading when we have no context hit and either the list is still loading
+  // or we don't have a fetch result for this id yet.
+  const loading = !projectFromContext && !!projectId && !fetchedForCurrentId
 
   if (loading) {
     return (
@@ -73,6 +91,27 @@ function ProjectDetailsPage() {
         <PageHeader title="Project" description="Loading project..." />
         <Card>
           <p className="text-sm text-[#676879]">Loading project details...</p>
+        </Card>
+      </div>
+    )
+  }
+
+  if (notFound) {
+    return (
+      <div className="mx-auto max-w-[1000px]">
+        <PageHeader title="Project not found" />
+        <Card>
+          <EmptyState
+            title="We couldn't find this project"
+            description="The project may not exist, may have been removed, or the link may be incorrect."
+            action={
+              <Link to="/projects">
+                <Button variant="secondary" leftIcon={<ArrowLeft size={15} />}>
+                  Back to Projects
+                </Button>
+              </Link>
+            }
+          />
         </Card>
       </div>
     )
@@ -104,30 +143,19 @@ function ProjectDetailsPage() {
   }
 
   if (!project) {
-    // If context finished loading and no direct fetch result exists, fall back to a direct fetch on demand.
-    // Render not-found only when we have a definitive miss.
-    if (!projectFromContext && projectId && !projectsLoading && !fetchedForCurrentId) {
-      // Trigger fetch by rendering a lightweight loader; effect above handles actual fetch when no context match.
-      // This branch is transient.
+    // No project in context and no fetch result for this id yet (e.g. fetch in flight
+    // while the projects list already finished loading). Show a loading state.
+    if (projectId) {
+      return (
+        <div className="mx-auto max-w-[1000px]">
+          <PageHeader title="Project" description="Loading project..." />
+          <Card>
+            <p className="text-sm text-[#676879]">Loading project details...</p>
+          </Card>
+        </div>
+      )
     }
-    if (!project && !projectId) {
-      return null
-    }
-  }
 
-  // When project isn't in context and context finished loading, fetch result may still be pending.
-  if (!project && projectId && !error) {
-    return (
-      <div className="mx-auto max-w-[1000px]">
-        <PageHeader title="Project" description="Loading project..." />
-        <Card>
-          <p className="text-sm text-[#676879]">Loading project details...</p>
-        </Card>
-      </div>
-    )
-  }
-
-  if (!project) {
     return (
       <div className="mx-auto max-w-[1000px]">
         <PageHeader title="Project not found" />
