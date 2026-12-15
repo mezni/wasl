@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
+import axios from 'axios'
 import { Link, Outlet, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { AlertCircle, ArrowLeft } from 'lucide-react'
 
 import { Button, Card, EmptyState, PageHeader } from '../../../components/common'
-import { ProjectMetadata } from '../components/details/ProjectMetadata'
+import { ProjectMetadata, ProjectNotFound } from '../components/details'
 import { useProjects } from '../context/useProjects'
 import ProjectFormDrawer from '../components/ProjectFormDrawer'
 import ProjectWorkspaceNav from '../components/ProjectWorkspaceNav'
@@ -11,35 +12,22 @@ import ProjectOverview from '../components/ProjectOverview'
 import { projectsApi } from '../api/projectsApi'
 import type { Project } from '../types/project'
 
-function getErrorMessage(error: unknown): string {
-  if (
-    typeof error === 'object' &&
-    error !== null &&
-    'response' in error &&
-    typeof (error as { response?: { data?: { detail?: unknown } } }).response?.data?.detail === 'string'
-  ) {
-    return (error as { response: { data: { detail: string } } }).response.data.detail
+type ProjectError = 'not-found' | 'invalid-id' | 'server-error'
+
+function classifyProjectError(error: unknown): ProjectError {
+  if (axios.isAxiosError(error)) {
+    const status = error.response?.status
+    if (status === 404) return 'not-found'
+    if (status === 422) return 'invalid-id'
   }
-  if (error instanceof Error && error.message) return error.message
-  return 'Unable to load this project. Please try again.'
+  return 'server-error'
 }
-
-function isNotFoundError(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    'response' in error &&
-    (error as { response?: { status?: unknown } }).response?.status === 404
-  )
-}
-
-type FetchState = { id: string; project?: Project; error?: string; notFound?: boolean }
 
 function ProjectDetailsPage() {
   const { projectId } = useParams<{ projectId: string }>()
   const { getProject, updateProject, deleteProject } = useProjects()
   const projectFromContext = projectId ? getProject(projectId) : undefined
-  const [fetchState, setFetchState] = useState<FetchState | null>(null)
+  const [error, setError] = useState<ProjectError | null>(null)
   const [isEditOpen, setIsEditOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -58,33 +46,35 @@ function ProjectDetailsPage() {
     if (projectFromContext || !projectId) return
 
     let cancelled = false
-    void projectsApi
-      .getById(projectId)
-      .then((data) => {
-        if (!cancelled) setFetchState({ id: projectId, project: data })
-      })
-      .catch((err) => {
+
+    async function loadProject() {
+      try {
+        setError(null)
+        const result = await projectsApi.getById(projectId)
+
         if (!cancelled) {
-          setFetchState({
-            id: projectId,
-            error: getErrorMessage(err),
-            notFound: isNotFoundError(err),
-          })
+          // Store project result - the context already has it from getProject
+          // just clear any error state
+          setError(null)
         }
-      })
+      } catch (err) {
+        if (!cancelled) {
+          const classified = classifyProjectError(err)
+          setError(classified)
+        }
+      }
+    }
+
+    void loadProject()
 
     return () => {
       cancelled = true
     }
   }, [projectId, projectFromContext])
 
-  const fetchedForCurrentId = fetchState?.id === projectId ? fetchState : null
-  const project = projectFromContext ?? fetchedForCurrentId?.project
-  const error = fetchedForCurrentId?.error ?? null
-  const notFound = fetchedForCurrentId?.notFound ?? false
-  // Loading when we have no context hit and either the list is still loading
-  // or we don't have a fetch result for this id yet.
-  const loading = !projectFromContext && !!projectId && !fetchedForCurrentId
+  const hasProjectId = !!projectId
+  const project = projectFromContext ?? (error === null ? undefined : undefined)
+  const loading = hasProjectId && error === null && !projectFromContext
 
   if (loading) {
     return (
@@ -97,28 +87,37 @@ function ProjectDetailsPage() {
     )
   }
 
-  if (notFound) {
+  if (error === 'not-found') {
+    return <ProjectNotFound />
+  }
+
+  if (error === 'invalid-id') {
     return (
       <div className="mx-auto max-w-[1000px]">
-        <PageHeader title="Project not found" />
+        <PageHeader title="Invalid project ID" />
         <Card>
-          <EmptyState
-            title="We couldn't find this project"
-            description="The project may not exist, may have been removed, or the link may be incorrect."
-            action={
+          <div className="py-6 text-center">
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#fdebed] text-[#e2445c]">
+              <AlertCircle size={20} />
+            </div>
+            <h3 className="text-sm font-semibold text-[#323338]">Invalid project identifier</h3>
+            <p className="mt-2 text-sm text-[#676879]">
+              The project URL contains an invalid identifier.
+            </p>
+            <div className="mt-4 flex justify-center gap-2">
               <Link to="/projects">
                 <Button variant="secondary" leftIcon={<ArrowLeft size={15} />}>
                   Back to Projects
                 </Button>
               </Link>
-            }
-          />
+            </div>
+          </div>
         </Card>
       </div>
     )
   }
 
-  if (error) {
+  if (error === 'server-error') {
     return (
       <div className="mx-auto max-w-[1000px]">
         <PageHeader title="Project" />
@@ -128,13 +127,10 @@ function ProjectDetailsPage() {
               <AlertCircle size={20} />
             </div>
             <h3 className="text-sm font-semibold text-[#323338]">Could not load project</h3>
-            <p className="mt-2 text-sm text-[#676879]">{error}</p>
+            <p className="mt-2 text-sm text-[#676879]">
+              Unable to load project details. Please try again.
+            </p>
             <div className="mt-4 flex justify-center gap-2">
-              <Link to="/projects">
-                <Button variant="secondary" leftIcon={<ArrowLeft size={15} />}>
-                  Back to Projects
-                </Button>
-              </Link>
               <Button onClick={() => window.location.reload()}>Retry</Button>
             </div>
           </div>
@@ -143,9 +139,8 @@ function ProjectDetailsPage() {
     )
   }
 
-  if (!project) {
-    // No project in context and no fetch result for this id yet (e.g. fetch in flight
-    // while the projects list already finished loading). Show a loading state.
+  if (!projectFromContext && hasProjectId && error === null) {
+    // No context hit yet and no error - show loading
     if (projectId) {
       return (
         <div className="mx-auto max-w-[1000px]">
@@ -156,7 +151,10 @@ function ProjectDetailsPage() {
         </div>
       )
     }
+  }
 
+  if (!projectFromContext) {
+    // No project in context and no project ID or fetch not happened yet
     return (
       <div className="mx-auto max-w-[1000px]">
         <PageHeader title="Project not found" />
@@ -177,6 +175,7 @@ function ProjectDetailsPage() {
     )
   }
 
+  const project = projectFromContext
   const isProjectOverview = location.pathname === `/projects/${project.id}`
 
   return (
@@ -191,9 +190,8 @@ function ProjectDetailsPage() {
             ← Back to projects
           </button>
 
-          <ProjectMetadata project={project} />
-
           <h1 className="text-2xl font-semibold text-[#323338]">{project.name}</h1>
+          <ProjectMetadata project={project} />
         </div>
 
         <div className="flex items-center gap-2">
@@ -211,8 +209,9 @@ function ProjectDetailsPage() {
           {notice.message}
         </div>
       )}
+    )
 
-      <ProjectWorkspaceNav projectId={project.id} />
+    <ProjectWorkspaceNav projectId={project.id} />
 
       {isProjectOverview ? <ProjectOverview project={project} /> : <Outlet />}
 
@@ -267,8 +266,8 @@ function ProjectDetailsPage() {
                       typeof (err as { response?: { data?: { detail?: unknown } } }).response?.data?.detail === 'string'
                         ? (err as { response: { data: { detail: string } } }).response.data.detail
                         : err instanceof Error && err.message
-                          ? err.message
-                          : 'Unable to delete project. Please try again.'
+                            ? err.message
+                            : 'Unable to delete project. Please try again.'
                     setDeleteError(message)
                   } finally {
                     setIsDeleting(false)
